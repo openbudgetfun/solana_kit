@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## solana_kit_token_2022 [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token_2022/v0.10.2) (2026-11-29)
+
+### Fixes
+
+- **Track `solana-program/token-2022` `js@v0.20.1`.** The reference pin advances to `js@v0.20.1`. The upstream patch release updates the Rust program and CLI without changing the program's `idl.json` (byte-identical between pins), so no generated Dart code changes. Generating the Dart package at both pins produces identical output — verified directly. See `docs/agents/upstream-audit-solana_kit_token_2022-js@v0.20.1.md`. _Owner:_ Ifiok Jr. · _Introduced in:_ [8f91472](https://github.com/openbudgetfun/solana_kit/commit/8f91472ae914907f91edcf98e7f4a887854cf812)
+- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes. _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)
+
 ## solana_kit_token_2022 [0.10.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token_2022/v0.10.1) (2026-11-01)
 
 ### Fixes
