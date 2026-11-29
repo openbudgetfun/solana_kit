@@ -2424,6 +2424,14 @@ Package groups scaffolded:
 - Fragment-based code generation with automatic import tracking
 - Comprehensive test suite with 261 tests
 
+## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)
+
+Grouped release for `main`.
+
+### Changed
+
+- **No package-specific changes were recorded; group `main` was updated to 0.11.2.**
+
 ## [0.11.1](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.1) (2026-11-01)
 
 Grouped release for `main`.

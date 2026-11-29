@@ -1,5 +1,11 @@
 # Changelog
 
+## solana_kit_loader [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_loader/v0.6.2) (2026-11-29)
+
+### Fixes
+
+- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes. _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)
+
 ## solana_kit_loader [0.6.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_loader/v0.6.1) (2026-11-01)
 
 ### Fixes

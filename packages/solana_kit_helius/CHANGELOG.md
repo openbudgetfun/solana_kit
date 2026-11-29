@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## solana_kit_helius [0.9.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_helius/v0.9.0) (2026-11-29)
+
+### Features
+
+#### Track `helius-labs/helius-sdk` `v3.5.0`
+
+_Owner:_ Ifiok Jr. · _Introduced in:_ [4b6d47d](https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167)
+
+The reference pin advances to `v3.5.0`.
+
+- **New beta Historical Account State reads** on `helius.rpcV2`: `getHistoricalAccountInfo` returns an account as it was at a past slot or transaction (null when it did not exist there), and `getHistoricalTokenAccountsByOwner` returns a page of the token accounts a wallet owned, with cursor pagination whose null `paginationKey` ends the scan. Typed requests and responses model the positional params (`[address, query, config]` with `{}` defaults), encodings, data slices, `mint`/`programId` filtering, and the corrected 25,000-account page limit (#403, #405). Mainnet only, from slot 444959999 onward.
+- **Parsed Streams `onDisconnect`**: reports the close code and last delivered slot as soon as the connection drops — once per outage, never on an explicit `close()` — so backfill windows are known before `onReconnect` fires (#398).
+- **Parsed Events request options**: `HeliusConfig.parsedEventsUrl` sends requests to another host (a proxy's query string survives next to the api key) and `HeliusConfig.parsedEventsTimeoutMs` time-limits every request with a `TimeoutException`; each method takes a per-call `timeout` that wins over the config default (#399).
+
+Each upstream change is mapped to its Dart counterpart in `docs/agents/upstream-audit-solana_kit_helius-v3.5.0.md`.
+
+### Fixes
+
+- **Track `helius-labs/helius-sdk` `v3.4.1`.** The reference pin advances to `v3.4.1`. The upstream patch release carries one behavioral fix that the Dart package implements: `createSmartTransaction` now applies every supplied signer to the user instructions — one signer per address, fee payer first — so an account an instruction references that a signer also owns is promoted to a required signer (keeping its writable bit). Previously supplied signers were only used to resolve the fee payer, so a multi-signer transaction compiled without the extra signature slots and failed on send. Already-marked signer accounts keep their signer objects, accounts are never appended, and map-shaped draft instructions pass through unchanged. The remaining upstream changes are TypeScript packaging mechanics or fixes to send/websocket/header surfaces the Dart port does not expose; each is mapped in `docs/agents/upstream-audit-solana_kit_helius-v3.4.1.md`. _Owner:_ Ifiok Jr. · _Introduced in:_ [4b6d47d](https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167)
+- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes. _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)
+
 ## solana_kit_helius [0.8.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_helius/v0.8.1) (2026-11-01)
 
 ### Features
