@@ -36,6 +36,10 @@ class GetInflationRewardConfig {
 }
 
 /// Builds the JSON-RPC params list for `getInflationReward`.
+///
+/// Decode the result with `parseInflationRewards`. `amount` stays the
+/// combined inflation and block-revenue total; `blockRewardAmount` is the
+/// block-revenue portion and is null when that portion was not reported.
 List<Object?> getInflationRewardParams(
   List<Address> addresses, [
   GetInflationRewardConfig? config,

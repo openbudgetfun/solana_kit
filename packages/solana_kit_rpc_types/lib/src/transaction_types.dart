@@ -95,7 +95,47 @@ class AddressTableLookup {
 // ---------------------------------------------------------------------------
 // Reward
 // ---------------------------------------------------------------------------
-/// Represents a reward credited or debited to an account.
+/// Serde names for `solana_reward_info::RewardType`.
+///
+/// Agave writes the variant name (`Fee`, `BlockRevenueSharing`). The Display
+/// text (`fee`, `block-revenue-sharing`) is not the JSON value. The enum is
+/// `non_exhaustive` upstream, so `parseReward` keeps unrecognized names.
+enum RewardType {
+  /// Transaction fee reward.
+  fee('Fee'),
+
+  /// Rent reward.
+  rent('Rent'),
+
+  /// Inflation paid to a stake account.
+  staking('Staking'),
+
+  /// Inflation paid to a vote account.
+  voting('Voting'),
+
+  /// Inflation paid to a stake account that was deactivated this epoch.
+  deactivatedStake('DeactivatedStake'),
+
+  /// Validator admission ticket burn. Lamports are negative.
+  vatDebit('VATDebit'),
+
+  /// Block rewards shared with a stake account (SIMD-0123).
+  ///
+  /// Reported only while `block_revenue_sharing`
+  /// (`Crbnc267wkJvFhYakqwWWX57sx5bkrftJLekzy6yWKLT`) is active.
+  blockRevenueSharing('BlockRevenueSharing');
+
+  const RewardType(this.jsonValue);
+
+  /// The string Agave writes in `rewardType`.
+  final String jsonValue;
+}
+
+/// A reward entry from `getBlock` or transaction metadata.
+///
+/// When block revenue sharing is active, one stake account can appear twice:
+/// once as [RewardType.staking] and once as [RewardType.blockRevenueSharing].
+/// `parseRewards` keeps both entries.
 sealed class Reward {
   const Reward();
 
@@ -112,7 +152,11 @@ sealed class Reward {
   String get rewardType;
 }
 
-/// A fee or rent reward (no commission).
+/// A reward that did not include a commission integer.
+///
+/// This covers fee, rent, deactivated-stake, and validator-admission-ticket
+/// rewards, plus staking or voting rewards whose `commission` was null.
+/// Unrecognized future `rewardType` strings are preserved here as well.
 class RewardFeeOrRent extends Reward {
   /// Creates a fee or rent reward.
   const RewardFeeOrRent({
@@ -154,7 +198,7 @@ class RewardFeeOrRent extends Reward {
       'postBalance: $postBalance, pubkey: $pubkey, rewardType: $rewardType)';
 }
 
-/// A voting or staking reward (includes commission).
+/// A voting or staking reward that included a commission integer.
 class RewardVotingOrStaking extends Reward {
   /// Creates a voting or staking reward.
   const RewardVotingOrStaking({
@@ -163,6 +207,7 @@ class RewardVotingOrStaking extends Reward {
     required this.pubkey,
     required this.rewardType,
     required this.commission,
+    this.commissionBps,
   });
 
   @override
@@ -177,8 +222,13 @@ class RewardVotingOrStaking extends Reward {
   @override
   final String rewardType;
 
-  /// The vote account commission when the reward was credited.
+  /// The vote account commission, in percent, when the reward was credited.
   final int commission;
+
+  /// Vote-account commission in basis points (SIMD-0291), when reported.
+  ///
+  /// Null when the node omitted `commissionBps`. This is distinct from zero.
+  final int? commissionBps;
 
   @override
   bool operator ==(Object other) =>
@@ -189,7 +239,8 @@ class RewardVotingOrStaking extends Reward {
           postBalance == other.postBalance &&
           pubkey == other.pubkey &&
           rewardType == other.rewardType &&
-          commission == other.commission;
+          commission == other.commission &&
+          commissionBps == other.commissionBps;
 
   @override
   int get hashCode => Object.hash(
@@ -199,13 +250,65 @@ class RewardVotingOrStaking extends Reward {
     pubkey,
     rewardType,
     commission,
+    commissionBps,
   );
 
   @override
   String toString() =>
       'RewardVotingOrStaking(rewardLamports: $rewardLamports, '
       'postBalance: $postBalance, pubkey: $pubkey, rewardType: $rewardType, '
-      'commission: $commission)';
+      'commission: $commission, commissionBps: $commissionBps)';
+}
+
+/// Block-revenue lamports shared with a stake account (SIMD-0123).
+///
+/// Agave emits this separately from the account's staking reward, so one
+/// pubkey can appear twice in a block's reward list. The feature gate is
+/// `block_revenue_sharing` (`Crbnc267wkJvFhYakqwWWX57sx5bkrftJLekzy6yWKLT`).
+class RewardBlockRevenueSharing extends Reward {
+  /// Creates a block-revenue-sharing reward.
+  const RewardBlockRevenueSharing({
+    required this.rewardLamports,
+    required this.postBalance,
+    required this.pubkey,
+    this.rewardType = 'BlockRevenueSharing',
+  });
+
+  @override
+  final SignedLamports rewardLamports;
+
+  @override
+  final Lamports postBalance;
+
+  @override
+  final Address pubkey;
+
+  @override
+  final String rewardType;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is RewardBlockRevenueSharing &&
+          runtimeType == other.runtimeType &&
+          rewardLamports == other.rewardLamports &&
+          postBalance == other.postBalance &&
+          pubkey == other.pubkey &&
+          rewardType == other.rewardType;
+
+  @override
+  int get hashCode => Object.hash(
+    runtimeType,
+    rewardLamports,
+    postBalance,
+    pubkey,
+    rewardType,
+  );
+
+  @override
+  String toString() =>
+      'RewardBlockRevenueSharing(rewardLamports: $rewardLamports, '
+      'postBalance: $postBalance, pubkey: $pubkey, rewardType: $rewardType)';
 }
 
 // ---------------------------------------------------------------------------

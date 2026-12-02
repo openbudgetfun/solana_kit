@@ -146,6 +146,38 @@ void main() {
 }
 ```
 
+### Block rewards
+
+`parseRewards` decodes the `rewards` array from `getBlock` and from transaction metadata. Agave writes `rewardType` as the serde variant name (`Fee`, `Staking`, `BlockRevenueSharing`), not the display text (`fee`, `staking`, `block-revenue-sharing`).
+
+When block revenue sharing is active, one stake account can appear twice. The list keeps both entries. `BlockRevenueSharing` is reported only while `block_revenue_sharing` (`Crbnc267wkJvFhYakqwWWX57sx5bkrftJLekzy6yWKLT`) is active.
+
+```dart
+import 'package:solana_kit_rpc_types/solana_kit_rpc_types.dart';
+
+void main() {
+  final rewards = parseRewards([
+    {
+      'pubkey': '11111111111111111111111111111111',
+      'lamports': 5,
+      'postBalance': 6,
+      'rewardType': 'Staking',
+      'commission': 10,
+    },
+    {
+      'pubkey': '11111111111111111111111111111111',
+      'lamports': 7,
+      'postBalance': 13,
+      'rewardType': 'BlockRevenueSharing',
+      'commission': null,
+    },
+  ]);
+
+  print(rewards.length); // 2
+  print(rewards[1].rewardType); // BlockRevenueSharing
+}
+```
+
 ### Cluster URLs, slots, and timestamps
 
 ```dart
@@ -180,6 +212,7 @@ void main() {
 - `TokenAmount`: amount, decimals, uiAmountString.
 - `AccountInfoBase` and encoding variants (`AccountInfoWithBase64EncodedData`, etc.).
 - `TransactionError` / `InstructionError`: sealed error hierarchies.
+- `Reward`, `RewardBlockRevenueSharing`, and `parseRewards`: block and transaction reward JSON, including separate `BlockRevenueSharing` entries for one stake account.
 - `SolanaRpcResponse<T>`: context + value wrapper for RPC responses.
 - `Slot` / `Epoch` / `SignedLamports`: BigInt type aliases.
 

@@ -34,6 +34,8 @@ final instruction = getWriteInstruction(
 
 Prepare the buffer and program accounts before running the planning helpers. Their sequential plans allow buffer writes to span transactions. The final deploy or upgrade executes after all writes succeed, so normal program binaries work with the standard transaction planner and executor. If a write fails, the existing program remains unchanged and the prepared buffer can be reused or closed.
 
+The helpers upload the ELF bytes you supply. They do not rewrite the sBPF version header. Once `disable_sbpf_v0_v1_v2_deployment` (SIMD-0500, `B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g`) is active, a new Loader v3 deploy or upgrade, and Loader v4 finalization, must be an sBPF v3 program. Programs that are already deployed as sBPF v0, v1, or v2 keep executing. Build new programs with platform-tools that target sBPF v3 (`enable_sbpf_v3_deployment_and_execution`, `5cC3foj77CWun58pC51ebHFUWavHWKarWyR5UUik7dnC`).
+
 ## Upstream reference
 
 <!-- upstream-support:start -->

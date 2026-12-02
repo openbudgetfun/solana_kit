@@ -80,6 +80,7 @@ void main() {
 - Config classes: `GetBalanceConfig`, `GetLatestBlockhashConfig`, `GetAccountInfoConfig`, and the rest of the method configs.
 - Parameter builders: `getBalanceParams`, `getLatestBlockhashParams`, `getAccountInfoParams`, and so on.
 - `createSolanaRpcApi()`: the composed method map.
+- `parseInflationRewards`: decodes `getInflationReward`. `amount` is the combined inflation and block-revenue total. `blockRewardAmount` is the block-revenue portion, or null when the node did not report one. Null is not zero.
 
 <!-- {=packageExampleSection|replace:"__PACKAGE__":"solana_kit_rpc_api"|replace:"__EXAMPLE_PATH__":"example/main.dart"|replace:"__IMPORT_PATH__":"package:solana_kit_rpc_api/solana_kit_rpc_api.dart"} -->
 

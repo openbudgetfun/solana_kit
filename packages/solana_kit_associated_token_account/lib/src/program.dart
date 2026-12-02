@@ -19,4 +19,13 @@ enum AssociatedTokenInstruction {
 
   /// Recover lamports from a nested associated token account.
   recoverNestedAssociatedToken,
+
+  /// Create an associated token account with optional bump and length hints.
+  ///
+  /// This is discriminator 3 (SIMD-0567). The program address is unchanged.
+  /// The `replace_ata_with_p_ata` feature
+  /// (`pata6uFabFDejC1U7rpmFj9s1FhmiPyWk6D51U1ksx3`) must be active before
+  /// the cluster accepts it. [createAssociatedToken] and
+  /// [createAssociatedTokenIdempotent] stay valid.
+  createAssociatedTokenWithArgs,
 }

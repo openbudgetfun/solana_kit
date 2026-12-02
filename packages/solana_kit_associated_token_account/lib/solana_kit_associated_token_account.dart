@@ -8,6 +8,7 @@ library;
 export 'src/errors.dart';
 export 'src/instructions/create_associated_token.dart';
 export 'src/instructions/create_associated_token_idempotent.dart';
+export 'src/instructions/create_associated_token_with_args.dart';
 export 'src/instructions/recover_nested_associated_token.dart';
 export 'src/pdas.dart';
 export 'src/program.dart';
