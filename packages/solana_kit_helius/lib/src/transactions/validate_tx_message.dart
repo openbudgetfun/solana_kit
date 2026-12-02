@@ -53,9 +53,9 @@ String? _programAddressOf(Object? instruction) {
 /// SIMD-0385 drops lookup table support from the v1 format. Rather than
 /// failing, `@solana/kit` silently compiles a lookup account into a static
 /// address — so a transaction built to save space via a lookup table would
-/// quietly inline every address instead, and can then breach the 64-address
-/// cap or the size limit for reasons that are hard to trace back to the
-/// lookup table.
+/// quietly inline every address instead, and can then breach the account-lock
+/// cap or the 4096-byte size limit for reasons that are hard to trace back
+/// to the lookup table. SIMD-0596 raises that v1 lock cap from 64 to 96.
 void assertNoAddressLookupsOnV1(int version, List<Object?> instructions) {
   if (version != 1) return;
 
@@ -68,8 +68,9 @@ void assertNoAddressLookupsOnV1(int version, List<Object?> instructions) {
       'Version 1 transactions do not support address lookup tables '
       '(SIMD-0385), but an instruction for program '
       '${_programAddressOf(ix) ?? 'unknown'} sources an account from one. '
-      "Use version 0, or pass the account's address directly — v1 holds up "
-      'to 64 addresses inline.',
+      "Use version 0, or pass the account's address directly. Version 1 "
+      'holds up to 96 addresses inline (SIMD-0596) and is still bounded by '
+      'the 4096-byte size limit.',
     );
   }
 }

@@ -141,7 +141,12 @@ void main() {
             isA<StateError>().having(
               (e) => e.message,
               'message',
-              contains('SIMD-0385'),
+              allOf(
+                contains('SIMD-0385'),
+                contains('96'),
+                contains('4096'),
+                contains('SIMD-0596'),
+              ),
             ),
           ),
         );

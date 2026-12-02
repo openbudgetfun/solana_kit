@@ -56,6 +56,7 @@ export 'src/get_transaction_count.dart';
 export 'src/get_transactions_for_address.dart';
 export 'src/get_version.dart';
 export 'src/get_vote_accounts.dart';
+export 'src/inflation_reward.dart';
 export 'src/is_blockhash_valid.dart';
 export 'src/minimum_ledger_slot.dart';
 export 'src/request_airdrop.dart';

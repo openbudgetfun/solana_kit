@@ -14,6 +14,7 @@ export 'src/encoding.dart';
 export 'src/get_transactions_for_address_types.dart';
 export 'src/lamports.dart';
 export 'src/latest_blockhash_value.dart';
+export 'src/reward_json.dart';
 export 'src/rpc_response.dart';
 export 'src/sol.dart';
 export 'src/stringified_bigint.dart';

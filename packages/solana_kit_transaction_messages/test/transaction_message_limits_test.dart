@@ -89,6 +89,48 @@ void main() {
       );
     });
 
+    test('reports the account-lock limit for each transaction version', () {
+      expect(
+        maxTransactionAccountAddressesFor(TransactionVersion.legacy),
+        maxTransactionAccountAddresses,
+      );
+      expect(
+        maxTransactionAccountAddressesFor(TransactionVersion.v0),
+        maxTransactionAccountAddresses,
+      );
+      expect(
+        maxTransactionAccountAddressesFor(TransactionVersion.v1),
+        maxTransactionV1AccountAddresses,
+      );
+      expect(maxTransactionV1AccountAddresses, 96);
+    });
+
+    test('keeps the legacy account-lock limit at 64', () {
+      final message = _messageWithInstructions(
+        [
+          _instruction(
+            0,
+            accounts: List.generate(
+              maxTransactionAccountAddresses - 1,
+              _account,
+            ),
+          ),
+        ],
+        version: TransactionVersion.legacy,
+      );
+
+      expect(
+        () => assertTransactionMessageIsWithinLimits(message),
+        throwsA(
+          _solanaError(
+            SolanaErrorCode.transactionTooManyAccountAddresses,
+            actualCount: maxTransactionAccountAddresses + 1,
+            maxAllowed: maxTransactionAccountAddresses,
+          ),
+        ),
+      );
+    });
+
     test('throws when the message has too many account addresses', () {
       final message = _messageWithInstructions([
         _instruction(
@@ -104,6 +146,81 @@ void main() {
             SolanaErrorCode.transactionTooManyAccountAddresses,
             actualCount: maxTransactionAccountAddresses + 1,
             maxAllowed: maxTransactionAccountAddresses,
+          ),
+        ),
+      );
+    });
+
+    test('allows a version 1 message through 96 account addresses', () {
+      final atLegacyLimit = _messageWithInstructions(
+        [
+          _instruction(
+            0,
+            accounts: List.generate(
+              maxTransactionAccountAddresses - 1,
+              _account,
+            ),
+          ),
+        ],
+        version: TransactionVersion.v1,
+      );
+      final atV1Limit = _messageWithInstructions(
+        [
+          _instruction(
+            0,
+            accounts: List.generate(
+              maxTransactionV1AccountAddresses - 2,
+              _account,
+            ),
+          ),
+        ],
+        version: TransactionVersion.v1,
+      );
+
+      expect(
+        () => assertTransactionMessageIsWithinLimits(atLegacyLimit),
+        returnsNormally,
+      );
+      expect(
+        () => assertTransactionMessageIsWithinLimits(atV1Limit),
+        returnsNormally,
+      );
+      expect(
+        compileTransactionMessage(atV1Limit).staticAccounts,
+        hasLength(maxTransactionV1AccountAddresses),
+      );
+    });
+
+    test('rejects a version 1 message with 97 account addresses', () {
+      final message = _messageWithInstructions(
+        [
+          _instruction(
+            0,
+            accounts: List.generate(
+              maxTransactionV1AccountAddresses - 1,
+              _account,
+            ),
+          ),
+        ],
+        version: TransactionVersion.v1,
+      );
+
+      expect(
+        () => assertTransactionMessageIsWithinLimits(message),
+        throwsA(
+          _solanaError(
+            SolanaErrorCode.transactionTooManyAccountAddresses,
+            actualCount: maxTransactionV1AccountAddresses + 1,
+            maxAllowed: maxTransactionV1AccountAddresses,
+          ),
+        ),
+      );
+      expect(
+        () => compileTransactionMessage(message),
+        throwsA(
+          _solanaError(
+            SolanaErrorCode.transactionTooManyAccountAddresses,
+            maxAllowed: maxTransactionV1AccountAddresses,
           ),
         ),
       );
@@ -144,9 +261,12 @@ void main() {
   });
 }
 
-TransactionMessage _messageWithInstructions(List<Instruction> instructions) {
+TransactionMessage _messageWithInstructions(
+  List<Instruction> instructions, {
+  TransactionVersion version = TransactionVersion.v0,
+}) {
   return createTransactionMessage(
-    version: TransactionVersion.v0,
+    version: version,
   ).copyWith(feePayer: const Address('fee-payer'), instructions: instructions);
 }
 

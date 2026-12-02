@@ -90,6 +90,12 @@ Compilation is lossy: you cannot fully reconstruct a source message from a compi
 
 Signer accounts always remain static, even if an instruction supplies lookup metadata for them. Only v0 messages use address lookup tables; legacy and v1 messages materialize those accounts as static accounts while preserving their roles.
 
+### Account locks
+
+Legacy and version 0 messages lock at most 64 unique accounts (`maxTransactionAccountAddresses`). Version 1 messages lock at most 96 (`maxTransactionV1AccountAddresses`, SIMD-0596). `assertTransactionMessageIsWithinLimits` picks the limit from the message version.
+
+The version 1 size limit is still 4096 bytes, and a message can hit that before it reaches 96 accounts. Clusters reject a v1 message with more than 64 locked accounts until the `increase_tx_v1_account_lock_limit` feature (`8ZVMrzG6pPBREHMbHNyrErKJsXA7b1vg9e1iycSooCeY`) is active.
+
 ### Pipe extension
 
 The `Pipe<T>` extension adds a `.pipe()` method to every Dart value, enabling fluent left-to-right pipeline composition. This is the same extension previously exported from `solana_kit_functional` (now deprecated).

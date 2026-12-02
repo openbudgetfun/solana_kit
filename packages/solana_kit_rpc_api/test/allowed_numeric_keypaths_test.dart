@@ -77,6 +77,10 @@ void main() {
         keypaths['getInflationReward'],
         contains(equals([KEYPATH_WILDCARD, 'commission'])),
       );
+      expect(
+        keypaths['getInflationReward'],
+        contains(equals([KEYPATH_WILDCARD, 'commissionBps'])),
+      );
     });
 
     test('contains getMultipleAccounts keypaths', () {

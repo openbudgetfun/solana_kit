@@ -47,6 +47,14 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
         KEYPATH_WILDCARD,
         'commission',
       ],
+      [
+        'transactions',
+        KEYPATH_WILDCARD,
+        'meta',
+        'rewards',
+        KEYPATH_WILDCARD,
+        'commissionBps',
+      ],
       for (final c in innerInstructionsConfigs)
         [
           'transactions',
@@ -60,6 +68,7 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
         ['transactions', KEYPATH_WILDCARD, 'transaction', 'message', ...c],
       ['transactions', KEYPATH_WILDCARD, 'version'],
       ['rewards', KEYPATH_WILDCARD, 'commission'],
+      ['rewards', KEYPATH_WILDCARD, 'commissionBps'],
     ],
     'getClusterNodes': [
       [KEYPATH_WILDCARD, 'featureSet'],
@@ -79,6 +88,9 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
     ],
     'getInflationReward': [
       [KEYPATH_WILDCARD, 'commission'],
+      // SIMD-0291 u16. `amount`, `postBalance`, and `blockRewardAmount`
+      // stay BigInt.
+      [KEYPATH_WILDCARD, 'commissionBps'],
     ],
     'getMultipleAccounts': [
       for (final c in jsonParsedAccountsConfigs)
@@ -141,6 +153,14 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
         KEYPATH_WILDCARD,
         'commission',
       ],
+      [
+        'data',
+        KEYPATH_WILDCARD,
+        'meta',
+        'rewards',
+        KEYPATH_WILDCARD,
+        'commissionBps',
+      ],
       for (final c in innerInstructionsConfigs)
         [
           'data',
@@ -160,6 +180,7 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
         ['meta', 'postTokenBalances', KEYPATH_WILDCARD, ...c],
       ],
       ['meta', 'rewards', KEYPATH_WILDCARD, 'commission'],
+      ['meta', 'rewards', KEYPATH_WILDCARD, 'commissionBps'],
       for (final c in innerInstructionsConfigs)
         ['meta', 'innerInstructions', KEYPATH_WILDCARD, ...c],
       for (final c in messageConfig) ['transaction', 'message', ...c],

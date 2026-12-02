@@ -23,6 +23,8 @@ Artifact names follow `<package-name-minus-solana_kit>-<program-version>.so` (e.
 
 All artifacts are **compiled from the pinned source with `cargo build-sbf`** (agave 4.2.0 / platform-tools v1.54, provided by the devenv `agave` package) — not downloaded from mainnet. Building from the pinned reference makes the binaries reproducible and keeps them in sync with the generated Dart clients.
 
+These binaries are test fixtures, not a deployment target. The build script stays on that pinned toolchain so the historical programs still compile, and it does not retarget them to sBPF v3. A program deployed to a cluster where `disable_sbpf_v0_v1_v2_deployment` (SIMD-0500, `B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g`) is active must be built as sBPF v3. See the loader package README.
+
 Artifact metadata (program dir, crate name, program ID, patch requirements) lives in `config/programs/artifacts.json`; the reference pins live in `config/reference-repos.json`.
 
 ## Regeneration

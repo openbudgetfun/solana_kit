@@ -27,6 +27,44 @@ Future<void> main() async {
 }
 ```
 
+## CreateWithArgs
+
+`getCreateAssociatedTokenWithArgsInstruction` builds discriminator 3 (SIMD-0567). The program address is still `associatedTokenProgramAddress`. Pass a bump from `findAssociatedTokenPdaSync` when you have one; the builder does not derive it. A bump or account length of 0 is rejected because that byte means the hint is absent. The rent sysvar is optional and is omitted unless you pass `rentSysvar`.
+
+The cluster accepts CreateWithArgs only after `replace_ata_with_p_ata` (`pata6uFabFDejC1U7rpmFj9s1FhmiPyWk6D51U1ksx3`) activates. `getCreateAssociatedTokenInstruction` and `getCreateAssociatedTokenIdempotentInstruction` are unchanged.
+
+```dart
+import 'package:solana_kit_addresses/solana_kit_addresses.dart';
+import 'package:solana_kit_associated_token_account/solana_kit_associated_token_account.dart';
+
+void main() {
+  const owner = Address('11111111111111111111111111111111');
+  const mint = Address('EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v');
+  const tokenProgram = Address('TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA');
+  final (ata, bump) = findAssociatedTokenPdaSync(
+    seeds: AssociatedTokenSeeds(
+      owner: owner,
+      tokenProgram: tokenProgram,
+      mint: mint,
+    ),
+  );
+
+  final instruction = getCreateAssociatedTokenWithArgsInstruction(
+    programAddress: associatedTokenProgramAddress,
+    payer: owner,
+    ata: ata,
+    owner: owner,
+    mint: mint,
+    systemProgram: const Address('11111111111111111111111111111111'),
+    tokenProgram: tokenProgram,
+    mode: CreateAssociatedTokenMode.idempotent,
+    bump: bump,
+  );
+
+  print(instruction.data);
+}
+```
+
 ## Upstream reference
 
 <!-- upstream-support:start -->

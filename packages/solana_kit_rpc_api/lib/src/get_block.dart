@@ -26,6 +26,10 @@ class GetBlockConfig {
   final int? maxSupportedTransactionVersion;
 
   /// Whether to include block rewards. Defaults to `true`.
+  ///
+  /// When block revenue sharing is active, the reward list can contain two
+  /// entries for one stake account (`Staking` and `BlockRevenueSharing`).
+  /// `parseRewards` keeps both.
   final bool? rewards;
 
   /// Level of transaction detail to include.
