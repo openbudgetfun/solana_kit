@@ -4,7 +4,6 @@
 "solana_kit_attestation_service": patch
 "solana_kit_compute_budget": patch
 "solana_kit_config": patch
-"solana_kit_helius": patch
 "solana_kit_loader": patch
 "solana_kit_memo": patch
 "solana_kit_mobile_wallet_adapter": patch
@@ -18,6 +17,6 @@
 "solana_kit_token_2022": patch
 ---
 
-# Refresh generated upstream version tables for v0.11.1
+# Refresh generated upstream version tables for v0.11.2
 
-Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.
+Refreshes the generated per-package upstream version tables and `package-upstream-support.json` after the v0.11.2 release (releasedTo 2026-11-29). Documentation-only: README support tables record the released versions; no code changes.

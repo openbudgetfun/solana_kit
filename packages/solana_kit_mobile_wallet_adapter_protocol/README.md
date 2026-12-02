@@ -31,7 +31,7 @@ Install the package directly:
 
 ```yaml
 dependencies:
-  "solana_kit_mobile_wallet_adapter_protocol": ^0.7.1
+  "solana_kit_mobile_wallet_adapter_protocol": ^0.8.0
 ```
 
 If your app uses several Solana Kit packages together, you can also depend on the umbrella package instead:
@@ -237,7 +237,7 @@ Use [`example/main.dart`](./example/main.dart) as a runnable starting point for 
 <!-- dprint-ignore -->
 | `solana_kit_mobile_wallet_adapter_protocol` version | [`mobile-wallet-adapter`](https://github.com/solana-mobile/mobile-wallet-adapter) | Released                |
 | --------------------------------------------------- | --------------------------------------------------------------------------------- | ----------------------- |
-| _next release_                                      | `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2`                         | _unreleased_            |
+| `0.8.0`                                             | `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2`                         | 2026-11-29              |
 | `0.7.1`                                             | `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.1`                         | 2026-11-01              |
 | `0.7.0`                                             | `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.0`                         | 2026-10-12              |
 | `0.6.0`                                             | `@solana-mobile/mobile-wallet-adapter-protocol-kit@0.4.0`                         | 2026-09-21              |

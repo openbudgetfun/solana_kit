@@ -12,7 +12,7 @@ Install the package directly:
 
 ```yaml
 dependencies:
-  "solana_kit_token_2022": ^0.10.1
+  "solana_kit_token_2022": ^0.10.2
 ```
 
 If your app uses several Solana Kit packages together, you can also depend on the umbrella package instead:
@@ -143,7 +143,7 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 <!-- dprint-ignore -->
 | `solana_kit_token_2022` version | [`token-2022`](https://github.com/solana-program/token-2022) | Released                |
 | ------------------------------- | ------------------------------------------------------------ | ----------------------- |
-| _next release_                  | `js@v0.20.1`                                                 | _unreleased_            |
+| `0.10.2`                        | `js@v0.20.1`                                                 | 2026-11-29              |
 | `0.10.1`                        | `js@v0.20.0`                                                 | 2026-11-01              |
 | `0.10.0`                        | `js@v0.19.0`                                                 | 2026-10-12              |
 | `0.9.0`                         | `js@v0.18.0`                                                 | 2026-09-21              |
