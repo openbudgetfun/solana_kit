@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## solana_kit_mobile_wallet_adapter [0.8.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter/v0.8.0) (2026-11-29)
+
+### Fixes
+
+- **Track `mobile-wallet-adapter` `protocol-kit@3.0.2`.** The reference pin advances to `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2` (the same commit carries `wallet-standard-mobile@0.7.1` and `mobile-wallet-adapter-protocol@3.0.2`). The Dart-visible part of the release is the clientlib fix from upstream #1788: `LocalAssociationScenario.start()` on a scenario that was already closed now throws `mwaSessionClosed` ("Scenario closed before it was started") instead of launching a fresh association, and the WebSocket connect-retry loop stops as soon as the scenario is closed instead of retrying until the connection deadline — so cancelling an association never waits out the retry schedule. The remaining upstream changes are React Native fork and bundler-resolution fixes, Wallet Standard adapter fixes outside the pinned packages, and dependency bumps; each is mapped in `docs/agents/upstream-audit-solana_kit_mobile_wallet_adapter-v3.0.2.md`. _Owner:_ Ifiok Jr. · _Introduced in:_ [4d62ebd](https://github.com/openbudgetfun/solana_kit/commit/4d62ebd2149e0d122c599705f74bee875e0ad5ea)
+- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes. _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)
+
 ## solana_kit_mobile_wallet_adapter [0.7.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter/v0.7.1) (2026-11-01)
 
 ### Fixes

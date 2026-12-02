@@ -1,0 +1,3949 @@
+{
+  "schema_version": "0.10",
+  "kind": "monochange.releaseRecord",
+  "created_at": "2026-11-29T14:24:30Z",
+  "command": "release",
+  "version": null,
+  "versions": {
+    "main": "0.11.2",
+    "solana_kit_address_lookup_table": "0.6.2",
+    "solana_kit_associated_token_account": "0.9.2",
+    "solana_kit_attestation_service": "0.3.2",
+    "solana_kit_compute_budget": "0.10.2",
+    "solana_kit_config": "0.4.2",
+    "solana_kit_dapp_publisher_cli": "0.4.1",
+    "solana_kit_helius": "0.9.0",
+    "solana_kit_integration_tests": "0.3.2",
+    "solana_kit_loader": "0.6.2",
+    "solana_kit_memo": "0.6.2",
+    "solana_kit_mobile_wallet_adapter": "0.8.0",
+    "solana_kit_mobile_wallet_adapter_protocol": "0.8.0",
+    "solana_kit_mpl_bubblegum": "0.7.2",
+    "solana_kit_offchain_messages": "0.7.2",
+    "solana_kit_privacy_rings": "0.1.0",
+    "solana_kit_spl_account_compression": "0.6.2",
+    "solana_kit_stake": "0.7.2",
+    "solana_kit_subscriptions": "0.4.2",
+    "solana_kit_surfpool": "0.5.2",
+    "solana_kit_system": "0.9.2",
+    "solana_kit_sysvars": "0.7.2",
+    "solana_kit_token": "0.10.2",
+    "solana_kit_token_2022": "0.10.2",
+    "wallet": "0.4.0"
+  },
+  "release_targets": [
+    {
+      "id": "main",
+      "kind": "group",
+      "version": "0.11.2",
+      "version_format": "primary",
+      "tag": true,
+      "release": true,
+      "tag_name": "v0.11.2",
+      "rendered_title": "v0.11.2 (2026-11-29)",
+      "rendered_changelog_title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+      "members": [
+        "solana_kit",
+        "solana_kit_accounts",
+        "solana_kit_address",
+        "solana_kit_anchor",
+        "solana_kit_address_constants",
+        "solana_kit_addresses",
+        "solana_kit_codecs",
+        "solana_kit_codecs_core",
+        "solana_kit_codecs_data_structures",
+        "solana_kit_codecs_numbers",
+        "solana_kit_codecs_strings",
+        "solana_kit_fixed_points",
+        "solana_kit_errors",
+        "solana_kit_fast_stable_stringify",
+        "solana_kit_jupiter",
+        "solana_kit_instruction_plans",
+        "solana_kit_instructions",
+        "solana_kit_keys",
+        "solana_kit_lints",
+        "solana_kit_mpl_core",
+        "solana_kit_mpl_token_metadata",
+        "solana_kit_options",
+        "solana_kit_pyth",
+        "solana_kit_program_client_core",
+        "solana_kit_programs",
+        "solana_kit_rpc",
+        "solana_kit_rpc_api",
+        "solana_kit_rpc_parsed_types",
+        "solana_kit_rpc_spec",
+        "solana_kit_rpc_spec_types",
+        "solana_kit_rpc_subscriptions",
+        "solana_kit_rpc_subscriptions_api",
+        "solana_kit_rpc_subscriptions_channel_websocket",
+        "solana_kit_rpc_transformers",
+        "solana_kit_rpc_transport_http",
+        "solana_kit_rpc_types",
+        "solana_kit_signers",
+        "solana_kit_sns",
+        "solana_kit_squads",
+        "solana_kit_subscribable",
+        "solana_kit_test_matchers",
+        "solana_kit_transaction_confirmation",
+        "solana_kit_transaction_introspection",
+        "solana_kit_transaction_messages",
+        "solana_kit_transactions"
+      ]
+    },
+    {
+      "id": "solana_kit_address_lookup_table",
+      "kind": "package",
+      "version": "0.6.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_address_lookup_table/v0.6.2",
+      "rendered_title": "solana_kit_address_lookup_table v0.6.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_address_lookup_table [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_address_lookup_table/v0.6.2) (2026-11-29)",
+      "members": [
+        "solana_kit_address_lookup_table"
+      ]
+    },
+    {
+      "id": "solana_kit_associated_token_account",
+      "kind": "package",
+      "version": "0.9.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_associated_token_account/v0.9.2",
+      "rendered_title": "solana_kit_associated_token_account v0.9.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_associated_token_account [0.9.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_associated_token_account/v0.9.2) (2026-11-29)",
+      "members": [
+        "solana_kit_associated_token_account"
+      ]
+    },
+    {
+      "id": "solana_kit_attestation_service",
+      "kind": "package",
+      "version": "0.3.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_attestation_service/v0.3.2",
+      "rendered_title": "solana_kit_attestation_service v0.3.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_attestation_service [0.3.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_attestation_service/v0.3.2) (2026-11-29)",
+      "members": [
+        "solana_kit_attestation_service"
+      ]
+    },
+    {
+      "id": "solana_kit_compute_budget",
+      "kind": "package",
+      "version": "0.10.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_compute_budget/v0.10.2",
+      "rendered_title": "solana_kit_compute_budget v0.10.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_compute_budget [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_compute_budget/v0.10.2) (2026-11-29)",
+      "members": [
+        "solana_kit_compute_budget"
+      ]
+    },
+    {
+      "id": "solana_kit_config",
+      "kind": "package",
+      "version": "0.4.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_config/v0.4.2",
+      "rendered_title": "solana_kit_config v0.4.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_config [0.4.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_config/v0.4.2) (2026-11-29)",
+      "members": [
+        "solana_kit_config"
+      ]
+    },
+    {
+      "id": "solana_kit_dapp_publisher_cli",
+      "kind": "package",
+      "version": "0.4.1",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_dapp_publisher_cli/v0.4.1",
+      "rendered_title": "solana_kit_dapp_publisher_cli v0.4.1 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_dapp_publisher_cli [0.4.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_dapp_publisher_cli/v0.4.1) (2026-11-29)",
+      "members": [
+        "solana_kit_dapp_publisher_cli"
+      ]
+    },
+    {
+      "id": "solana_kit_helius",
+      "kind": "package",
+      "version": "0.9.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_helius/v0.9.0",
+      "rendered_title": "solana_kit_helius v0.9.0 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_helius [0.9.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_helius/v0.9.0) (2026-11-29)",
+      "members": [
+        "solana_kit_helius"
+      ]
+    },
+    {
+      "id": "solana_kit_integration_tests",
+      "kind": "package",
+      "version": "0.3.2",
+      "version_format": "namespaced",
+      "tag": false,
+      "release": false,
+      "tag_name": "solana_kit_integration_tests/v0.3.2",
+      "rendered_title": "solana_kit_integration_tests v0.3.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_integration_tests [0.3.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_integration_tests/v0.3.2) (2026-11-29)",
+      "members": [
+        "solana_kit_integration_tests"
+      ]
+    },
+    {
+      "id": "solana_kit_loader",
+      "kind": "package",
+      "version": "0.6.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_loader/v0.6.2",
+      "rendered_title": "solana_kit_loader v0.6.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_loader [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_loader/v0.6.2) (2026-11-29)",
+      "members": [
+        "solana_kit_loader"
+      ]
+    },
+    {
+      "id": "solana_kit_memo",
+      "kind": "package",
+      "version": "0.6.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_memo/v0.6.2",
+      "rendered_title": "solana_kit_memo v0.6.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_memo [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_memo/v0.6.2) (2026-11-29)",
+      "members": [
+        "solana_kit_memo"
+      ]
+    },
+    {
+      "id": "solana_kit_mobile_wallet_adapter",
+      "kind": "package",
+      "version": "0.8.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_mobile_wallet_adapter/v0.8.0",
+      "rendered_title": "solana_kit_mobile_wallet_adapter v0.8.0 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_mobile_wallet_adapter [0.8.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter/v0.8.0) (2026-11-29)",
+      "members": [
+        "solana_kit_mobile_wallet_adapter"
+      ]
+    },
+    {
+      "id": "solana_kit_mobile_wallet_adapter_protocol",
+      "kind": "package",
+      "version": "0.8.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_mobile_wallet_adapter_protocol/v0.8.0",
+      "rendered_title": "solana_kit_mobile_wallet_adapter_protocol v0.8.0 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_mobile_wallet_adapter_protocol [0.8.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter_protocol/v0.8.0) (2026-11-29)",
+      "members": [
+        "solana_kit_mobile_wallet_adapter_protocol"
+      ]
+    },
+    {
+      "id": "solana_kit_mpl_bubblegum",
+      "kind": "package",
+      "version": "0.7.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_mpl_bubblegum/v0.7.2",
+      "rendered_title": "solana_kit_mpl_bubblegum v0.7.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_mpl_bubblegum [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mpl_bubblegum/v0.7.2) (2026-11-29)",
+      "members": [
+        "solana_kit_mpl_bubblegum"
+      ]
+    },
+    {
+      "id": "solana_kit_offchain_messages",
+      "kind": "package",
+      "version": "0.7.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_offchain_messages/v0.7.2",
+      "rendered_title": "solana_kit_offchain_messages v0.7.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_offchain_messages [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_offchain_messages/v0.7.2) (2026-11-29)",
+      "members": [
+        "solana_kit_offchain_messages"
+      ]
+    },
+    {
+      "id": "solana_kit_privacy_rings",
+      "kind": "package",
+      "version": "0.1.0",
+      "version_format": "namespaced",
+      "tag": false,
+      "release": false,
+      "tag_name": "solana_kit_privacy_rings/v0.1.0",
+      "rendered_title": "solana_kit_privacy_rings v0.1.0 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_privacy_rings [0.1.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_privacy_rings/v0.1.0) (2026-11-29)",
+      "members": [
+        "solana_kit_privacy_rings"
+      ]
+    },
+    {
+      "id": "solana_kit_spl_account_compression",
+      "kind": "package",
+      "version": "0.6.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_spl_account_compression/v0.6.2",
+      "rendered_title": "solana_kit_spl_account_compression v0.6.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_spl_account_compression [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_spl_account_compression/v0.6.2) (2026-11-29)",
+      "members": [
+        "solana_kit_spl_account_compression"
+      ]
+    },
+    {
+      "id": "solana_kit_stake",
+      "kind": "package",
+      "version": "0.7.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_stake/v0.7.2",
+      "rendered_title": "solana_kit_stake v0.7.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_stake [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_stake/v0.7.2) (2026-11-29)",
+      "members": [
+        "solana_kit_stake"
+      ]
+    },
+    {
+      "id": "solana_kit_subscriptions",
+      "kind": "package",
+      "version": "0.4.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_subscriptions/v0.4.2",
+      "rendered_title": "solana_kit_subscriptions v0.4.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_subscriptions [0.4.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_subscriptions/v0.4.2) (2026-11-29)",
+      "members": [
+        "solana_kit_subscriptions"
+      ]
+    },
+    {
+      "id": "solana_kit_surfpool",
+      "kind": "package",
+      "version": "0.5.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_surfpool/v0.5.2",
+      "rendered_title": "solana_kit_surfpool v0.5.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_surfpool [0.5.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_surfpool/v0.5.2) (2026-11-29)",
+      "members": [
+        "solana_kit_surfpool"
+      ]
+    },
+    {
+      "id": "solana_kit_system",
+      "kind": "package",
+      "version": "0.9.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_system/v0.9.2",
+      "rendered_title": "solana_kit_system v0.9.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_system [0.9.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_system/v0.9.2) (2026-11-29)",
+      "members": [
+        "solana_kit_system"
+      ]
+    },
+    {
+      "id": "solana_kit_sysvars",
+      "kind": "package",
+      "version": "0.7.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_sysvars/v0.7.2",
+      "rendered_title": "solana_kit_sysvars v0.7.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_sysvars [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_sysvars/v0.7.2) (2026-11-29)",
+      "members": [
+        "solana_kit_sysvars"
+      ]
+    },
+    {
+      "id": "solana_kit_token",
+      "kind": "package",
+      "version": "0.10.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_token/v0.10.2",
+      "rendered_title": "solana_kit_token v0.10.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_token [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token/v0.10.2) (2026-11-29)",
+      "members": [
+        "solana_kit_token"
+      ]
+    },
+    {
+      "id": "solana_kit_token_2022",
+      "kind": "package",
+      "version": "0.10.2",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": false,
+      "tag_name": "solana_kit_token_2022/v0.10.2",
+      "rendered_title": "solana_kit_token_2022 v0.10.2 (2026-11-29)",
+      "rendered_changelog_title": "solana_kit_token_2022 [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token_2022/v0.10.2) (2026-11-29)",
+      "members": [
+        "solana_kit_token_2022"
+      ]
+    },
+    {
+      "id": "wallet",
+      "kind": "group",
+      "version": "0.4.0",
+      "version_format": "namespaced",
+      "tag": true,
+      "release": true,
+      "tag_name": "wallet/v0.4.0",
+      "rendered_title": "wallet v0.4.0 (2026-11-29)",
+      "rendered_changelog_title": "wallet [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/wallet/v0.4.0) (2026-11-29)",
+      "members": [
+        "solana_kit_wallet_adapter",
+        "solana_kit_wallet_standard",
+        "solana_kit_wallet_ui"
+      ]
+    }
+  ],
+  "released_packages": [
+    "solana_kit",
+    "solana_kit_accounts",
+    "solana_kit_address",
+    "solana_kit_address_constants",
+    "solana_kit_address_lookup_table",
+    "solana_kit_addresses",
+    "solana_kit_anchor",
+    "solana_kit_associated_token_account",
+    "solana_kit_attestation_service",
+    "solana_kit_codecs",
+    "solana_kit_codecs_core",
+    "solana_kit_codecs_data_structures",
+    "solana_kit_codecs_numbers",
+    "solana_kit_codecs_strings",
+    "solana_kit_compute_budget",
+    "solana_kit_config",
+    "solana_kit_dapp_publisher_cli",
+    "solana_kit_errors",
+    "solana_kit_fast_stable_stringify",
+    "solana_kit_fixed_points",
+    "solana_kit_helius",
+    "solana_kit_instruction_plans",
+    "solana_kit_instructions",
+    "solana_kit_integration_tests",
+    "solana_kit_jupiter",
+    "solana_kit_keys",
+    "solana_kit_lints",
+    "solana_kit_loader",
+    "solana_kit_memo",
+    "solana_kit_mobile_wallet_adapter",
+    "solana_kit_mobile_wallet_adapter_protocol",
+    "solana_kit_mpl_bubblegum",
+    "solana_kit_mpl_core",
+    "solana_kit_mpl_token_metadata",
+    "solana_kit_offchain_messages",
+    "solana_kit_options",
+    "solana_kit_privacy_rings",
+    "solana_kit_program_client_core",
+    "solana_kit_programs",
+    "solana_kit_pyth",
+    "solana_kit_rpc",
+    "solana_kit_rpc_api",
+    "solana_kit_rpc_parsed_types",
+    "solana_kit_rpc_spec",
+    "solana_kit_rpc_spec_types",
+    "solana_kit_rpc_subscriptions",
+    "solana_kit_rpc_subscriptions_api",
+    "solana_kit_rpc_subscriptions_channel_websocket",
+    "solana_kit_rpc_transformers",
+    "solana_kit_rpc_transport_http",
+    "solana_kit_rpc_types",
+    "solana_kit_signers",
+    "solana_kit_sns",
+    "solana_kit_spl_account_compression",
+    "solana_kit_squads",
+    "solana_kit_stake",
+    "solana_kit_subscribable",
+    "solana_kit_subscriptions",
+    "solana_kit_surfpool",
+    "solana_kit_system",
+    "solana_kit_sysvars",
+    "solana_kit_test_matchers",
+    "solana_kit_token",
+    "solana_kit_token_2022",
+    "solana_kit_transaction_confirmation",
+    "solana_kit_transaction_introspection",
+    "solana_kit_transaction_messages",
+    "solana_kit_transactions",
+    "solana_kit_wallet_adapter",
+    "solana_kit_wallet_standard",
+    "solana_kit_wallet_ui"
+  ],
+  "changed_files": [
+    "CHANGELOG.md",
+    "docs/site/pubspec.yaml",
+    "examples/pubspec.yaml",
+    "packages/codama-renderers-dart/test-generated/pubspec.yaml",
+    "packages/solana_kit/CHANGELOG.md",
+    "packages/solana_kit/pubspec.yaml",
+    "packages/solana_kit_accounts/CHANGELOG.md",
+    "packages/solana_kit_accounts/pubspec.yaml",
+    "packages/solana_kit_address/CHANGELOG.md",
+    "packages/solana_kit_address/pubspec.yaml",
+    "packages/solana_kit_address_constants/CHANGELOG.md",
+    "packages/solana_kit_address_constants/pubspec.yaml",
+    "packages/solana_kit_address_lookup_table/CHANGELOG.md",
+    "packages/solana_kit_address_lookup_table/pubspec.yaml",
+    "packages/solana_kit_addresses/CHANGELOG.md",
+    "packages/solana_kit_addresses/pubspec.yaml",
+    "packages/solana_kit_anchor/CHANGELOG.md",
+    "packages/solana_kit_anchor/pubspec.yaml",
+    "packages/solana_kit_associated_token_account/CHANGELOG.md",
+    "packages/solana_kit_associated_token_account/pubspec.yaml",
+    "packages/solana_kit_attestation_service/CHANGELOG.md",
+    "packages/solana_kit_attestation_service/pubspec.yaml",
+    "packages/solana_kit_codecs/CHANGELOG.md",
+    "packages/solana_kit_codecs/pubspec.yaml",
+    "packages/solana_kit_codecs_core/CHANGELOG.md",
+    "packages/solana_kit_codecs_core/pubspec.yaml",
+    "packages/solana_kit_codecs_data_structures/CHANGELOG.md",
+    "packages/solana_kit_codecs_data_structures/pubspec.yaml",
+    "packages/solana_kit_codecs_numbers/CHANGELOG.md",
+    "packages/solana_kit_codecs_numbers/pubspec.yaml",
+    "packages/solana_kit_codecs_strings/CHANGELOG.md",
+    "packages/solana_kit_codecs_strings/pubspec.yaml",
+    "packages/solana_kit_compute_budget/CHANGELOG.md",
+    "packages/solana_kit_compute_budget/pubspec.yaml",
+    "packages/solana_kit_config/CHANGELOG.md",
+    "packages/solana_kit_config/pubspec.yaml",
+    "packages/solana_kit_dapp_publisher_cli/CHANGELOG.md",
+    "packages/solana_kit_dapp_publisher_cli/pubspec.yaml",
+    "packages/solana_kit_errors/CHANGELOG.md",
+    "packages/solana_kit_errors/pubspec.yaml",
+    "packages/solana_kit_fast_stable_stringify/CHANGELOG.md",
+    "packages/solana_kit_fast_stable_stringify/pubspec.yaml",
+    "packages/solana_kit_fixed_points/CHANGELOG.md",
+    "packages/solana_kit_fixed_points/pubspec.yaml",
+    "packages/solana_kit_helius/CHANGELOG.md",
+    "packages/solana_kit_helius/pubspec.yaml",
+    "packages/solana_kit_instruction_plans/CHANGELOG.md",
+    "packages/solana_kit_instruction_plans/pubspec.yaml",
+    "packages/solana_kit_instructions/CHANGELOG.md",
+    "packages/solana_kit_instructions/pubspec.yaml",
+    "packages/solana_kit_integration_tests/CHANGELOG.md",
+    "packages/solana_kit_integration_tests/pubspec.yaml",
+    "packages/solana_kit_jupiter/CHANGELOG.md",
+    "packages/solana_kit_jupiter/pubspec.yaml",
+    "packages/solana_kit_keys/CHANGELOG.md",
+    "packages/solana_kit_keys/pubspec.yaml",
+    "packages/solana_kit_lints/CHANGELOG.md",
+    "packages/solana_kit_lints/pubspec.yaml",
+    "packages/solana_kit_loader/CHANGELOG.md",
+    "packages/solana_kit_loader/pubspec.yaml",
+    "packages/solana_kit_memo/CHANGELOG.md",
+    "packages/solana_kit_memo/pubspec.yaml",
+    "packages/solana_kit_mobile_wallet_adapter/CHANGELOG.md",
+    "packages/solana_kit_mobile_wallet_adapter/example/pubspec.yaml",
+    "packages/solana_kit_mobile_wallet_adapter/pubspec.yaml",
+    "packages/solana_kit_mobile_wallet_adapter_protocol/CHANGELOG.md",
+    "packages/solana_kit_mobile_wallet_adapter_protocol/pubspec.yaml",
+    "packages/solana_kit_mpl_bubblegum/CHANGELOG.md",
+    "packages/solana_kit_mpl_bubblegum/pubspec.yaml",
+    "packages/solana_kit_mpl_core/CHANGELOG.md",
+    "packages/solana_kit_mpl_core/pubspec.yaml",
+    "packages/solana_kit_mpl_token_metadata/CHANGELOG.md",
+    "packages/solana_kit_mpl_token_metadata/pubspec.yaml",
+    "packages/solana_kit_offchain_messages/CHANGELOG.md",
+    "packages/solana_kit_offchain_messages/pubspec.yaml",
+    "packages/solana_kit_options/CHANGELOG.md",
+    "packages/solana_kit_options/pubspec.yaml",
+    "packages/solana_kit_privacy_rings/CHANGELOG.md",
+    "packages/solana_kit_privacy_rings/pubspec.yaml",
+    "packages/solana_kit_program_client_core/CHANGELOG.md",
+    "packages/solana_kit_program_client_core/pubspec.yaml",
+    "packages/solana_kit_programs/CHANGELOG.md",
+    "packages/solana_kit_programs/pubspec.yaml",
+    "packages/solana_kit_pyth/CHANGELOG.md",
+    "packages/solana_kit_pyth/pubspec.yaml",
+    "packages/solana_kit_rpc/CHANGELOG.md",
+    "packages/solana_kit_rpc/pubspec.yaml",
+    "packages/solana_kit_rpc_api/CHANGELOG.md",
+    "packages/solana_kit_rpc_api/pubspec.yaml",
+    "packages/solana_kit_rpc_parsed_types/CHANGELOG.md",
+    "packages/solana_kit_rpc_parsed_types/pubspec.yaml",
+    "packages/solana_kit_rpc_spec/CHANGELOG.md",
+    "packages/solana_kit_rpc_spec/pubspec.yaml",
+    "packages/solana_kit_rpc_spec_types/CHANGELOG.md",
+    "packages/solana_kit_rpc_spec_types/pubspec.yaml",
+    "packages/solana_kit_rpc_subscriptions/CHANGELOG.md",
+    "packages/solana_kit_rpc_subscriptions/pubspec.yaml",
+    "packages/solana_kit_rpc_subscriptions_api/CHANGELOG.md",
+    "packages/solana_kit_rpc_subscriptions_api/pubspec.yaml",
+    "packages/solana_kit_rpc_subscriptions_channel_websocket/CHANGELOG.md",
+    "packages/solana_kit_rpc_subscriptions_channel_websocket/pubspec.yaml",
+    "packages/solana_kit_rpc_transformers/CHANGELOG.md",
+    "packages/solana_kit_rpc_transformers/pubspec.yaml",
+    "packages/solana_kit_rpc_transport_http/CHANGELOG.md",
+    "packages/solana_kit_rpc_transport_http/pubspec.yaml",
+    "packages/solana_kit_rpc_types/CHANGELOG.md",
+    "packages/solana_kit_rpc_types/pubspec.yaml",
+    "packages/solana_kit_signers/CHANGELOG.md",
+    "packages/solana_kit_signers/pubspec.yaml",
+    "packages/solana_kit_sns/CHANGELOG.md",
+    "packages/solana_kit_sns/pubspec.yaml",
+    "packages/solana_kit_spl_account_compression/CHANGELOG.md",
+    "packages/solana_kit_spl_account_compression/pubspec.yaml",
+    "packages/solana_kit_squads/CHANGELOG.md",
+    "packages/solana_kit_squads/pubspec.yaml",
+    "packages/solana_kit_stake/CHANGELOG.md",
+    "packages/solana_kit_stake/pubspec.yaml",
+    "packages/solana_kit_subscribable/CHANGELOG.md",
+    "packages/solana_kit_subscribable/pubspec.yaml",
+    "packages/solana_kit_subscriptions/CHANGELOG.md",
+    "packages/solana_kit_subscriptions/pubspec.yaml",
+    "packages/solana_kit_surfpool/CHANGELOG.md",
+    "packages/solana_kit_surfpool/pubspec.yaml",
+    "packages/solana_kit_system/CHANGELOG.md",
+    "packages/solana_kit_system/pubspec.yaml",
+    "packages/solana_kit_sysvars/CHANGELOG.md",
+    "packages/solana_kit_sysvars/pubspec.yaml",
+    "packages/solana_kit_test_matchers/CHANGELOG.md",
+    "packages/solana_kit_test_matchers/pubspec.yaml",
+    "packages/solana_kit_token/CHANGELOG.md",
+    "packages/solana_kit_token/pubspec.yaml",
+    "packages/solana_kit_token_2022/CHANGELOG.md",
+    "packages/solana_kit_token_2022/pubspec.yaml",
+    "packages/solana_kit_transaction_confirmation/CHANGELOG.md",
+    "packages/solana_kit_transaction_confirmation/pubspec.yaml",
+    "packages/solana_kit_transaction_introspection/CHANGELOG.md",
+    "packages/solana_kit_transaction_introspection/pubspec.yaml",
+    "packages/solana_kit_transaction_messages/CHANGELOG.md",
+    "packages/solana_kit_transaction_messages/pubspec.yaml",
+    "packages/solana_kit_transactions/CHANGELOG.md",
+    "packages/solana_kit_transactions/pubspec.yaml",
+    "packages/solana_kit_wallet_adapter/CHANGELOG.md",
+    "packages/solana_kit_wallet_adapter/pubspec.yaml",
+    "packages/solana_kit_wallet_standard/CHANGELOG.md",
+    "packages/solana_kit_wallet_standard/pubspec.yaml",
+    "packages/solana_kit_wallet_ui/CHANGELOG.md",
+    "packages/solana_kit_wallet_ui/example/pubspec.yaml",
+    "packages/solana_kit_wallet_ui/pubspec.yaml",
+    "pubspec.yaml",
+    "versions.json"
+  ],
+  "package_publications": [
+    {
+      "package": "solana_kit",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_accounts",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_address",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_address_constants",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_address_lookup_table",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_addresses",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_anchor",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_associated_token_account",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.9.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_attestation_service",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.3.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "preferred",
+        "repository": "openbudgetfun/solana_kit",
+        "workflow": "publish.yml",
+        "environment": "publisher"
+      }
+    },
+    {
+      "package": "solana_kit_codecs",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_codecs_core",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_codecs_data_structures",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_codecs_numbers",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_codecs_strings",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_compute_budget",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.10.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_config",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.4.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_dapp_publisher_cli",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.4.1",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_errors",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_fast_stable_stringify",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_fixed_points",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_helius",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.9.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_instruction_plans",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_instructions",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_jupiter",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_keys",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_lints",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_loader",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_memo",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_mobile_wallet_adapter",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.8.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_mobile_wallet_adapter_protocol",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.8.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_mpl_bubblegum",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.7.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_mpl_core",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_mpl_token_metadata",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_offchain_messages",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.7.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_options",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_program_client_core",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_programs",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_pyth",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_api",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_parsed_types",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_spec",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_spec_types",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_subscriptions",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_subscriptions_api",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_subscriptions_channel_websocket",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_transformers",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_transport_http",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_rpc_types",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_signers",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_sns",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_spl_account_compression",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.6.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_squads",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_stake",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.7.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_subscribable",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_subscriptions",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.4.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_surfpool",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.5.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_system",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.9.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_sysvars",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.7.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_token",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.10.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_token_2022",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.10.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_transaction_confirmation",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_transaction_introspection",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_transaction_messages",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_transactions",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.11.2",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_wallet_adapter",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.4.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_wallet_standard",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.4.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    },
+    {
+      "package": "solana_kit_wallet_ui",
+      "ecosystem": "dart",
+      "registry": "pub_dev",
+      "version": "0.4.0",
+      "mode": "builtin",
+      "trusted_publishing": {
+        "enabled": true,
+        "mode": "required",
+        "repository": null,
+        "workflow": null,
+        "environment": null
+      }
+    }
+  ],
+  "updated_changelogs": [
+    "CHANGELOG.md",
+    "packages/solana_kit/CHANGELOG.md",
+    "packages/solana_kit_accounts/CHANGELOG.md",
+    "packages/solana_kit_address/CHANGELOG.md",
+    "packages/solana_kit_address_constants/CHANGELOG.md",
+    "packages/solana_kit_address_lookup_table/CHANGELOG.md",
+    "packages/solana_kit_addresses/CHANGELOG.md",
+    "packages/solana_kit_anchor/CHANGELOG.md",
+    "packages/solana_kit_associated_token_account/CHANGELOG.md",
+    "packages/solana_kit_attestation_service/CHANGELOG.md",
+    "packages/solana_kit_codecs/CHANGELOG.md",
+    "packages/solana_kit_codecs_core/CHANGELOG.md",
+    "packages/solana_kit_codecs_data_structures/CHANGELOG.md",
+    "packages/solana_kit_codecs_numbers/CHANGELOG.md",
+    "packages/solana_kit_codecs_strings/CHANGELOG.md",
+    "packages/solana_kit_compute_budget/CHANGELOG.md",
+    "packages/solana_kit_config/CHANGELOG.md",
+    "packages/solana_kit_dapp_publisher_cli/CHANGELOG.md",
+    "packages/solana_kit_errors/CHANGELOG.md",
+    "packages/solana_kit_fast_stable_stringify/CHANGELOG.md",
+    "packages/solana_kit_fixed_points/CHANGELOG.md",
+    "packages/solana_kit_helius/CHANGELOG.md",
+    "packages/solana_kit_instruction_plans/CHANGELOG.md",
+    "packages/solana_kit_instructions/CHANGELOG.md",
+    "packages/solana_kit_integration_tests/CHANGELOG.md",
+    "packages/solana_kit_jupiter/CHANGELOG.md",
+    "packages/solana_kit_keys/CHANGELOG.md",
+    "packages/solana_kit_lints/CHANGELOG.md",
+    "packages/solana_kit_loader/CHANGELOG.md",
+    "packages/solana_kit_memo/CHANGELOG.md",
+    "packages/solana_kit_mobile_wallet_adapter/CHANGELOG.md",
+    "packages/solana_kit_mobile_wallet_adapter_protocol/CHANGELOG.md",
+    "packages/solana_kit_mpl_bubblegum/CHANGELOG.md",
+    "packages/solana_kit_mpl_core/CHANGELOG.md",
+    "packages/solana_kit_mpl_token_metadata/CHANGELOG.md",
+    "packages/solana_kit_offchain_messages/CHANGELOG.md",
+    "packages/solana_kit_options/CHANGELOG.md",
+    "packages/solana_kit_privacy_rings/CHANGELOG.md",
+    "packages/solana_kit_program_client_core/CHANGELOG.md",
+    "packages/solana_kit_programs/CHANGELOG.md",
+    "packages/solana_kit_pyth/CHANGELOG.md",
+    "packages/solana_kit_rpc/CHANGELOG.md",
+    "packages/solana_kit_rpc_api/CHANGELOG.md",
+    "packages/solana_kit_rpc_parsed_types/CHANGELOG.md",
+    "packages/solana_kit_rpc_spec/CHANGELOG.md",
+    "packages/solana_kit_rpc_spec_types/CHANGELOG.md",
+    "packages/solana_kit_rpc_subscriptions/CHANGELOG.md",
+    "packages/solana_kit_rpc_subscriptions_api/CHANGELOG.md",
+    "packages/solana_kit_rpc_subscriptions_channel_websocket/CHANGELOG.md",
+    "packages/solana_kit_rpc_transformers/CHANGELOG.md",
+    "packages/solana_kit_rpc_transport_http/CHANGELOG.md",
+    "packages/solana_kit_rpc_types/CHANGELOG.md",
+    "packages/solana_kit_signers/CHANGELOG.md",
+    "packages/solana_kit_sns/CHANGELOG.md",
+    "packages/solana_kit_spl_account_compression/CHANGELOG.md",
+    "packages/solana_kit_squads/CHANGELOG.md",
+    "packages/solana_kit_stake/CHANGELOG.md",
+    "packages/solana_kit_subscribable/CHANGELOG.md",
+    "packages/solana_kit_subscriptions/CHANGELOG.md",
+    "packages/solana_kit_surfpool/CHANGELOG.md",
+    "packages/solana_kit_system/CHANGELOG.md",
+    "packages/solana_kit_sysvars/CHANGELOG.md",
+    "packages/solana_kit_test_matchers/CHANGELOG.md",
+    "packages/solana_kit_token/CHANGELOG.md",
+    "packages/solana_kit_token_2022/CHANGELOG.md",
+    "packages/solana_kit_transaction_confirmation/CHANGELOG.md",
+    "packages/solana_kit_transaction_introspection/CHANGELOG.md",
+    "packages/solana_kit_transaction_messages/CHANGELOG.md",
+    "packages/solana_kit_transactions/CHANGELOG.md",
+    "packages/solana_kit_wallet_adapter/CHANGELOG.md",
+    "packages/solana_kit_wallet_standard/CHANGELOG.md",
+    "packages/solana_kit_wallet_ui/CHANGELOG.md"
+  ],
+  "deleted_changesets": [
+    ".changeset/bubblegum-asset-proof-errors.md",
+    ".changeset/helius-sdk@v3.4.1-pin.md",
+    ".changeset/helius-sdk@v3.5.0-pin.md",
+    ".changeset/mwa-protocol-kit@3.0.2-pin.md",
+    ".changeset/privacy-rings-dart-client.md",
+    ".changeset/token-2022-js@v0.20.1-pin.md",
+    ".changeset/upstream-support-sync-0-11-1.md"
+  ],
+  "changesets": [
+    {
+      "path": ".changeset/bubblegum-asset-proof-errors.md",
+      "summary": "Surface the original DAS error from `getAssetWithProof`",
+      "details": "`getAssetWithProof` still fetches the asset and its proof concurrently. When either request fails, it throws that failure directly (`FormatException` for a malformed payload, or the client's exception for an HTTP or RPC failure). Previously the concurrent join wrapped the failure in `ParallelWaitError`, so callers could not match the underlying error.",
+      "targets": [
+        {
+          "id": "solana_kit_mpl_bubblegum",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "290d7ffc341b6da2ca51ed38da5cb8a96ba1a6f8",
+            "short_sha": "290d7ff",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/290d7ffc341b6da2ca51ed38da5cb8a96ba1a6f8",
+            "authored_at": "2026-11-18T12:02:15Z",
+            "committed_at": "2026-11-18T12:02:15Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "290d7ffc341b6da2ca51ed38da5cb8a96ba1a6f8",
+            "short_sha": "290d7ff",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/290d7ffc341b6da2ca51ed38da5cb8a96ba1a6f8",
+            "authored_at": "2026-11-18T12:02:15Z",
+            "committed_at": "2026-11-18T12:02:15Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/helius-sdk@v3.4.1-pin.md",
+      "summary": "Track `helius-labs/helius-sdk` `v3.4.1`",
+      "details": "The reference pin advances to `v3.4.1`. The upstream patch release carries one behavioral fix that the Dart package implements: `createSmartTransaction` now applies every supplied signer to the user instructions — one signer per address, fee payer first — so an account an instruction references that a signer also owns is promoted to a required signer (keeping its writable bit). Previously supplied signers were only used to resolve the fee payer, so a multi-signer transaction compiled without the extra signature slots and failed on send. Already-marked signer accounts keep their signer objects, accounts are never appended, and map-shaped draft instructions pass through unchanged. The remaining upstream changes are TypeScript packaging mechanics or fixes to send/websocket/header surfaces the Dart port does not expose; each is mapped in `docs/agents/upstream-audit-solana_kit_helius-v3.4.1.md`.",
+      "targets": [
+        {
+          "id": "solana_kit_helius",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "short_sha": "4b6d47d",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "authored_at": "2026-11-18T09:38:24Z",
+            "committed_at": "2026-11-18T09:38:24Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "short_sha": "4b6d47d",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "authored_at": "2026-11-18T09:38:24Z",
+            "committed_at": "2026-11-18T09:38:24Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/helius-sdk@v3.5.0-pin.md",
+      "summary": "Track `helius-labs/helius-sdk` `v3.5.0`",
+      "details": "The reference pin advances to `v3.5.0`.\n\n- **New beta Historical Account State reads** on `helius.rpcV2`: `getHistoricalAccountInfo` returns an account as it was at a past slot or transaction (null when it did not exist there), and `getHistoricalTokenAccountsByOwner` returns a page of the token accounts a wallet owned, with cursor pagination whose null `paginationKey` ends the scan. Typed requests and responses model the positional params (`[address, query, config]` with `{}` defaults), encodings, data slices, `mint`/`programId` filtering, and the corrected 25,000-account page limit (#403, #405). Mainnet only, from slot 444959999 onward.\n- **Parsed Streams `onDisconnect`**: reports the close code and last delivered slot as soon as the connection drops — once per outage, never on an explicit `close()` — so backfill windows are known before `onReconnect` fires (#398).\n- **Parsed Events request options**: `HeliusConfig.parsedEventsUrl` sends requests to another host (a proxy's query string survives next to the api key) and `HeliusConfig.parsedEventsTimeoutMs` time-limits every request with a `TimeoutException`; each method takes a per-call `timeout` that wins over the config default (#399).\n\nEach upstream change is mapped to its Dart counterpart in `docs/agents/upstream-audit-solana_kit_helius-v3.5.0.md`.",
+      "targets": [
+        {
+          "id": "solana_kit_helius",
+          "kind": "package",
+          "bump": "minor",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "minor"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "short_sha": "4b6d47d",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "authored_at": "2026-11-18T09:38:24Z",
+            "committed_at": "2026-11-18T09:38:24Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "short_sha": "4b6d47d",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167",
+            "authored_at": "2026-11-18T09:38:24Z",
+            "committed_at": "2026-11-18T09:38:24Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/mwa-protocol-kit@3.0.2-pin.md",
+      "summary": "Track `mobile-wallet-adapter` `protocol-kit@3.0.2`",
+      "details": "The reference pin advances to `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2` (the same commit carries `wallet-standard-mobile@0.7.1` and `mobile-wallet-adapter-protocol@3.0.2`). The Dart-visible part of the release is the clientlib fix from upstream #1788: `LocalAssociationScenario.start()` on a scenario that was already closed now throws `mwaSessionClosed` (\"Scenario closed before it was started\") instead of launching a fresh association, and the WebSocket connect-retry loop stops as soon as the scenario is closed instead of retrying until the connection deadline — so cancelling an association never waits out the retry schedule. The remaining upstream changes are React Native fork and bundler-resolution fixes, Wallet Standard adapter fixes outside the pinned packages, and dependency bumps; each is mapped in `docs/agents/upstream-audit-solana_kit_mobile_wallet_adapter-v3.0.2.md`.",
+      "targets": [
+        {
+          "id": "solana_kit_mobile_wallet_adapter",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_mobile_wallet_adapter_protocol",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "4d62ebd2149e0d122c599705f74bee875e0ad5ea",
+            "short_sha": "4d62ebd",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/4d62ebd2149e0d122c599705f74bee875e0ad5ea",
+            "authored_at": "2026-11-18T10:49:59Z",
+            "committed_at": "2026-11-18T10:49:59Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "4d62ebd2149e0d122c599705f74bee875e0ad5ea",
+            "short_sha": "4d62ebd",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/4d62ebd2149e0d122c599705f74bee875e0ad5ea",
+            "authored_at": "2026-11-18T10:49:59Z",
+            "committed_at": "2026-11-18T10:49:59Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/privacy-rings-dart-client.md",
+      "summary": "Add a Dart client for Helius Solana Privacy Rings",
+      "details": "`solana_kit_privacy_rings` builds shielded deposit, confidential transfer, and withdraw instructions, decrypts confidential notes with an X25519 viewing key, and calls the privacy indexer plus the remote prover. Deposit blinding matches the pinned Rust vector, and the viewing-key ciphertext matches `@noble`, which the TypeScript SDK uses.\n\n```dart\nfinal deposit = await depositInstruction(\n  tree: stateMerkleTree,\n  depositor: depositor,\n  deposits: [\n    AssetDeposit(\n      asset: const SolDepositAsset(),\n      viewTag: viewTag,\n      recipientOwnerHash: recipientOwnerHash,\n      amount: BigInt.from(1000000),\n    ),\n  ],\n);\n```\n\nThe package starts at version 0.0.0 and is not published. It hashes confidential-transfer witnesses with Poseidon, opens an attested prover session, and posts that witness to the remote prover. Attach the compressed proof with `TransactInstructionData.withProof`. `subtractNullifiedNotes` drops a leaf whose caller-derived nullifier is already spent, and `retainNonInclusion` keeps a leaf whose nullifier has a non-inclusion proof.\n\n`getNullifierQueueElements` reads the nullifier queue. `confidentialTransferWitness` builds the gnark witness, including the public-input hash, from notes and Merkle paths, and the published `transfer-2x2` witness matches. `TeeSession` verifies an AWS Nitro COSE_Sign1 document before it encrypts a request. `expandShieldedSeed` derives the nullifier and viewing secrets. `collectPages` walks indexer pages and refuses a truncated history, and `spentNullifiers` returns the sorted unique nullifiers. `proverGpuNonce` matches the published TEE vector. `PrivacyRingsCluster`, `localIndexerUrl`, and `localProverUrl` build the cluster and local-stack URLs. `stateTreePda` and `userRecordPda` derive those accounts, and `decodeBase64` reads an indexer field.\n\nBalance reads require an expected deposit owner and confidential-note verification. Explicitly spent notes remain excluded when reports are combined, and derived nullifiers are queried directly so spends outside the receipt tags are removed. API keys travel in headers, attestation policy bytes are immutable, prover requests obey a deadline, partial witness paths are rejected, and transact public deposits require settlement accounts. The package includes the Apache-2.0 notice and license for its generated light-poseidon constants.\n\n`publish_to: none` prevents accidental publication of this experimental package; disabling tags or GitHub releases alone does not prevent pub.dev publishing.",
+      "targets": [
+        {
+          "id": "solana_kit_privacy_rings",
+          "kind": "package",
+          "bump": "major",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "major"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "99fa0b52caa7bab0de2bda7256e6d1dff5133afd",
+            "short_sha": "99fa0b5",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/99fa0b52caa7bab0de2bda7256e6d1dff5133afd",
+            "authored_at": "2026-11-13T06:50:15Z",
+            "committed_at": "2026-11-13T06:50:15Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "99fa0b52caa7bab0de2bda7256e6d1dff5133afd",
+            "short_sha": "99fa0b5",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/99fa0b52caa7bab0de2bda7256e6d1dff5133afd",
+            "authored_at": "2026-11-13T06:50:15Z",
+            "committed_at": "2026-11-13T06:50:15Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/token-2022-js@v0.20.1-pin.md",
+      "summary": "Track `solana-program/token-2022` `js@v0.20.1`",
+      "details": "The reference pin advances to `js@v0.20.1`. The upstream patch release updates the Rust program and CLI without changing the program's `idl.json` (byte-identical between pins), so no generated Dart code changes. Generating the Dart package at both pins produces identical output — verified directly. See `docs/agents/upstream-audit-solana_kit_token_2022-js@v0.20.1.md`.",
+      "targets": [
+        {
+          "id": "solana_kit_token_2022",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8f91472ae914907f91edcf98e7f4a887854cf812",
+            "short_sha": "8f91472",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/8f91472ae914907f91edcf98e7f4a887854cf812",
+            "authored_at": "2026-11-09T01:22:40Z",
+            "committed_at": "2026-11-09T01:22:40Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "8f91472ae914907f91edcf98e7f4a887854cf812",
+            "short_sha": "8f91472",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/8f91472ae914907f91edcf98e7f4a887854cf812",
+            "authored_at": "2026-11-09T01:22:40Z",
+            "committed_at": "2026-11-09T01:22:40Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    },
+    {
+      "path": ".changeset/upstream-support-sync-0-11-1.md",
+      "summary": "Refresh generated upstream version tables for v0.11.1",
+      "details": "Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.",
+      "targets": [
+        {
+          "id": "solana_kit_address_lookup_table",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_associated_token_account",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_attestation_service",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_compute_budget",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_config",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_helius",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_loader",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_memo",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_mobile_wallet_adapter",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_mobile_wallet_adapter_protocol",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_mpl_bubblegum",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_spl_account_compression",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_stake",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_subscriptions",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_system",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_token",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        },
+        {
+          "id": "solana_kit_token_2022",
+          "kind": "package",
+          "bump": "patch",
+          "origin": "direct-change",
+          "evidence_refs": [],
+          "change_type": "patch"
+        }
+      ],
+      "context": {
+        "provider": "github",
+        "host": "github.com",
+        "capabilities": {
+          "commit_web_urls": true,
+          "actor_profiles": true,
+          "review_request_lookup": true,
+          "related_issues": true,
+          "issue_comments": true
+        },
+        "introduced": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ecc07a5357bf030ceb5a92d7e5a9f8e834f16807",
+            "short_sha": "ecc07a5",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807",
+            "authored_at": "2026-11-01T18:19:29Z",
+            "committed_at": "2026-11-01T18:19:29Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "last_updated": {
+          "actor": {
+            "provider": "github",
+            "host": "github.com",
+            "id": null,
+            "login": null,
+            "display_name": "Ifiok Jr.",
+            "url": null,
+            "source": "commit_author"
+          },
+          "commit": {
+            "provider": "github",
+            "host": "github.com",
+            "sha": "ecc07a5357bf030ceb5a92d7e5a9f8e834f16807",
+            "short_sha": "ecc07a5",
+            "url": "https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807",
+            "authored_at": "2026-11-01T18:19:29Z",
+            "committed_at": "2026-11-01T18:19:29Z",
+            "author_name": "Ifiok Jr.",
+            "author_email": "1160934+ifiokjr@users.noreply.github.com"
+          },
+          "review_request": null
+        },
+        "related_issues": []
+      }
+    }
+  ],
+  "changelogs": [
+    {
+      "owner_id": "main",
+      "owner_kind": "group",
+      "output": "default",
+      "stream": "default",
+      "path": "CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [
+          "Grouped release for `main`."
+        ],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; group `main` was updated to 0.11.2.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\nGrouped release for `main`.\n\n### Changed\n\n- **No package-specific changes were recorded; group `main` was updated to 0.11.2.**"
+    },
+    {
+      "owner_id": "solana_kit",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_accounts",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_accounts/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_accounts` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_accounts` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_address",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_address/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_address` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_address` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_address_constants",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_address_constants/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_address_constants` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_address_constants` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_address_lookup_table",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_address_lookup_table/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_address_lookup_table [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_address_lookup_table/v0.6.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_address_lookup_table [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_address_lookup_table/v0.6.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_addresses",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_addresses/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_addresses` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_addresses` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_anchor",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_anchor/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_anchor` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_anchor` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_associated_token_account",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_associated_token_account/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_associated_token_account [0.9.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_associated_token_account/v0.9.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_associated_token_account [0.9.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_associated_token_account/v0.9.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_attestation_service",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_attestation_service/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_attestation_service [0.3.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_attestation_service/v0.3.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_attestation_service [0.3.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_attestation_service/v0.3.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_codecs",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_codecs/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_codecs` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_codecs` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_codecs_core",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_codecs_core/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_codecs_core` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_codecs_core` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_codecs_data_structures",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_codecs_data_structures/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_codecs_data_structures` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_codecs_data_structures` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_codecs_numbers",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_codecs_numbers/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_codecs_numbers` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_codecs_numbers` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_codecs_strings",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_codecs_strings/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_codecs_strings` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_codecs_strings` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_compute_budget",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_compute_budget/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_compute_budget [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_compute_budget/v0.10.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_compute_budget [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_compute_budget/v0.10.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_config",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_config/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_config [0.4.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_config/v0.4.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_config [0.4.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_config/v0.4.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_dapp_publisher_cli",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_dapp_publisher_cli/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_dapp_publisher_cli [0.4.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_dapp_publisher_cli/v0.4.1) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_dapp_publisher_cli` was updated to 0.4.1.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_dapp_publisher_cli [0.4.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_dapp_publisher_cli/v0.4.1) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_dapp_publisher_cli` was updated to 0.4.1.**"
+    },
+    {
+      "owner_id": "solana_kit_errors",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_errors/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_errors` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_errors` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_fast_stable_stringify",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_fast_stable_stringify/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_fast_stable_stringify` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_fast_stable_stringify` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_fixed_points",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_fixed_points/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_fixed_points` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_fixed_points` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_helius",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_helius/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_helius [0.9.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_helius/v0.9.0) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Features",
+            "collapsed": false,
+            "entries": [
+              "#### Track `helius-labs/helius-sdk` `v3.5.0`\n\n_Owner:_ Ifiok Jr. · _Introduced in:_ [4b6d47d](https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167)\n\nThe reference pin advances to `v3.5.0`.\n\n- **New beta Historical Account State reads** on `helius.rpcV2`: `getHistoricalAccountInfo` returns an account as it was at a past slot or transaction (null when it did not exist there), and `getHistoricalTokenAccountsByOwner` returns a page of the token accounts a wallet owned, with cursor pagination whose null `paginationKey` ends the scan. Typed requests and responses model the positional params (`[address, query, config]` with `{}` defaults), encodings, data slices, `mint`/`programId` filtering, and the corrected 25,000-account page limit (#403, #405). Mainnet only, from slot 444959999 onward.\n- **Parsed Streams `onDisconnect`**: reports the close code and last delivered slot as soon as the connection drops — once per outage, never on an explicit `close()` — so backfill windows are known before `onReconnect` fires (#398).\n- **Parsed Events request options**: `HeliusConfig.parsedEventsUrl` sends requests to another host (a proxy's query string survives next to the api key) and `HeliusConfig.parsedEventsTimeoutMs` time-limits every request with a `TimeoutException`; each method takes a per-call `timeout` that wins over the config default (#399).\n\nEach upstream change is mapped to its Dart counterpart in `docs/agents/upstream-audit-solana_kit_helius-v3.5.0.md`."
+            ]
+          },
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Track `helius-labs/helius-sdk` `v3.4.1`.** The reference pin advances to `v3.4.1`. The upstream patch release carries one behavioral fix that the Dart package implements: `createSmartTransaction` now applies every supplied signer to the user instructions — one signer per address, fee payer first — so an account an instruction references that a signer also owns is promoted to a required signer (keeping its writable bit). Previously supplied signers were only used to resolve the fee payer, so a multi-signer transaction compiled without the extra signature slots and failed on send. Already-marked signer accounts keep their signer objects, accounts are never appended, and map-shaped draft instructions pass through unchanged. The remaining upstream changes are TypeScript packaging mechanics or fixes to send/websocket/header surfaces the Dart port does not expose; each is mapped in `docs/agents/upstream-audit-solana_kit_helius-v3.4.1.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [4b6d47d](https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167)",
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_helius [0.9.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_helius/v0.9.0) (2026-11-29)\n\n### Features\n\n#### Track `helius-labs/helius-sdk` `v3.5.0`\n\n_Owner:_ Ifiok Jr. · _Introduced in:_ [4b6d47d](https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167)\n\nThe reference pin advances to `v3.5.0`.\n\n- **New beta Historical Account State reads** on `helius.rpcV2`: `getHistoricalAccountInfo` returns an account as it was at a past slot or transaction (null when it did not exist there), and `getHistoricalTokenAccountsByOwner` returns a page of the token accounts a wallet owned, with cursor pagination whose null `paginationKey` ends the scan. Typed requests and responses model the positional params (`[address, query, config]` with `{}` defaults), encodings, data slices, `mint`/`programId` filtering, and the corrected 25,000-account page limit (#403, #405). Mainnet only, from slot 444959999 onward.\n- **Parsed Streams `onDisconnect`**: reports the close code and last delivered slot as soon as the connection drops — once per outage, never on an explicit `close()` — so backfill windows are known before `onReconnect` fires (#398).\n- **Parsed Events request options**: `HeliusConfig.parsedEventsUrl` sends requests to another host (a proxy's query string survives next to the api key) and `HeliusConfig.parsedEventsTimeoutMs` time-limits every request with a `TimeoutException`; each method takes a per-call `timeout` that wins over the config default (#399).\n\nEach upstream change is mapped to its Dart counterpart in `docs/agents/upstream-audit-solana_kit_helius-v3.5.0.md`.\n\n### Fixes\n\n- **Track `helius-labs/helius-sdk` `v3.4.1`.** The reference pin advances to `v3.4.1`. The upstream patch release carries one behavioral fix that the Dart package implements: `createSmartTransaction` now applies every supplied signer to the user instructions — one signer per address, fee payer first — so an account an instruction references that a signer also owns is promoted to a required signer (keeping its writable bit). Previously supplied signers were only used to resolve the fee payer, so a multi-signer transaction compiled without the extra signature slots and failed on send. Already-marked signer accounts keep their signer objects, accounts are never appended, and map-shaped draft instructions pass through unchanged. The remaining upstream changes are TypeScript packaging mechanics or fixes to send/websocket/header surfaces the Dart port does not expose; each is mapped in `docs/agents/upstream-audit-solana_kit_helius-v3.4.1.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [4b6d47d](https://github.com/openbudgetfun/solana_kit/commit/4b6d47dedc5bfc42f0d30d9b6821a1f90880a167)\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_instruction_plans",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_instruction_plans/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_instruction_plans` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_instruction_plans` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_instructions",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_instructions/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_instructions` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_instructions` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_integration_tests",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_integration_tests/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_integration_tests [0.3.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_integration_tests/v0.3.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_integration_tests` was updated to 0.3.2.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_integration_tests [0.3.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_integration_tests/v0.3.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_integration_tests` was updated to 0.3.2.**"
+    },
+    {
+      "owner_id": "solana_kit_jupiter",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_jupiter/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_jupiter` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_jupiter` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_keys",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_keys/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_keys` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_keys` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_lints",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_lints/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_lints` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_lints` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_loader",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_loader/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_loader [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_loader/v0.6.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_loader [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_loader/v0.6.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_memo",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_memo/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_memo [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_memo/v0.6.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_memo [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_memo/v0.6.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_mobile_wallet_adapter",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_mobile_wallet_adapter/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_mobile_wallet_adapter [0.8.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter/v0.8.0) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Track `mobile-wallet-adapter` `protocol-kit@3.0.2`.** The reference pin advances to `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2` (the same commit carries `wallet-standard-mobile@0.7.1` and `mobile-wallet-adapter-protocol@3.0.2`). The Dart-visible part of the release is the clientlib fix from upstream #1788: `LocalAssociationScenario.start()` on a scenario that was already closed now throws `mwaSessionClosed` (\"Scenario closed before it was started\") instead of launching a fresh association, and the WebSocket connect-retry loop stops as soon as the scenario is closed instead of retrying until the connection deadline — so cancelling an association never waits out the retry schedule. The remaining upstream changes are React Native fork and bundler-resolution fixes, Wallet Standard adapter fixes outside the pinned packages, and dependency bumps; each is mapped in `docs/agents/upstream-audit-solana_kit_mobile_wallet_adapter-v3.0.2.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [4d62ebd](https://github.com/openbudgetfun/solana_kit/commit/4d62ebd2149e0d122c599705f74bee875e0ad5ea)",
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_mobile_wallet_adapter [0.8.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter/v0.8.0) (2026-11-29)\n\n### Fixes\n\n- **Track `mobile-wallet-adapter` `protocol-kit@3.0.2`.** The reference pin advances to `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2` (the same commit carries `wallet-standard-mobile@0.7.1` and `mobile-wallet-adapter-protocol@3.0.2`). The Dart-visible part of the release is the clientlib fix from upstream #1788: `LocalAssociationScenario.start()` on a scenario that was already closed now throws `mwaSessionClosed` (\"Scenario closed before it was started\") instead of launching a fresh association, and the WebSocket connect-retry loop stops as soon as the scenario is closed instead of retrying until the connection deadline — so cancelling an association never waits out the retry schedule. The remaining upstream changes are React Native fork and bundler-resolution fixes, Wallet Standard adapter fixes outside the pinned packages, and dependency bumps; each is mapped in `docs/agents/upstream-audit-solana_kit_mobile_wallet_adapter-v3.0.2.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [4d62ebd](https://github.com/openbudgetfun/solana_kit/commit/4d62ebd2149e0d122c599705f74bee875e0ad5ea)\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_mobile_wallet_adapter_protocol",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_mobile_wallet_adapter_protocol/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_mobile_wallet_adapter_protocol [0.8.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter_protocol/v0.8.0) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Track `mobile-wallet-adapter` `protocol-kit@3.0.2`.** The reference pin advances to `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2` (the same commit carries `wallet-standard-mobile@0.7.1` and `mobile-wallet-adapter-protocol@3.0.2`). The Dart-visible part of the release is the clientlib fix from upstream #1788: `LocalAssociationScenario.start()` on a scenario that was already closed now throws `mwaSessionClosed` (\"Scenario closed before it was started\") instead of launching a fresh association, and the WebSocket connect-retry loop stops as soon as the scenario is closed instead of retrying until the connection deadline — so cancelling an association never waits out the retry schedule. The remaining upstream changes are React Native fork and bundler-resolution fixes, Wallet Standard adapter fixes outside the pinned packages, and dependency bumps; each is mapped in `docs/agents/upstream-audit-solana_kit_mobile_wallet_adapter-v3.0.2.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [4d62ebd](https://github.com/openbudgetfun/solana_kit/commit/4d62ebd2149e0d122c599705f74bee875e0ad5ea)",
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_mobile_wallet_adapter_protocol [0.8.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mobile_wallet_adapter_protocol/v0.8.0) (2026-11-29)\n\n### Fixes\n\n- **Track `mobile-wallet-adapter` `protocol-kit@3.0.2`.** The reference pin advances to `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2` (the same commit carries `wallet-standard-mobile@0.7.1` and `mobile-wallet-adapter-protocol@3.0.2`). The Dart-visible part of the release is the clientlib fix from upstream #1788: `LocalAssociationScenario.start()` on a scenario that was already closed now throws `mwaSessionClosed` (\"Scenario closed before it was started\") instead of launching a fresh association, and the WebSocket connect-retry loop stops as soon as the scenario is closed instead of retrying until the connection deadline — so cancelling an association never waits out the retry schedule. The remaining upstream changes are React Native fork and bundler-resolution fixes, Wallet Standard adapter fixes outside the pinned packages, and dependency bumps; each is mapped in `docs/agents/upstream-audit-solana_kit_mobile_wallet_adapter-v3.0.2.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [4d62ebd](https://github.com/openbudgetfun/solana_kit/commit/4d62ebd2149e0d122c599705f74bee875e0ad5ea)\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_mpl_bubblegum",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_mpl_bubblegum/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_mpl_bubblegum [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mpl_bubblegum/v0.7.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Surface the original DAS error from `getAssetWithProof`.** `getAssetWithProof` still fetches the asset and its proof concurrently. When either request fails, it throws that failure directly (`FormatException` for a malformed payload, or the client's exception for an HTTP or RPC failure). Previously the concurrent join wrapped the failure in `ParallelWaitError`, so callers could not match the underlying error.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [290d7ff](https://github.com/openbudgetfun/solana_kit/commit/290d7ffc341b6da2ca51ed38da5cb8a96ba1a6f8)",
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_mpl_bubblegum [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mpl_bubblegum/v0.7.2) (2026-11-29)\n\n### Fixes\n\n- **Surface the original DAS error from `getAssetWithProof`.** `getAssetWithProof` still fetches the asset and its proof concurrently. When either request fails, it throws that failure directly (`FormatException` for a malformed payload, or the client's exception for an HTTP or RPC failure). Previously the concurrent join wrapped the failure in `ParallelWaitError`, so callers could not match the underlying error.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [290d7ff](https://github.com/openbudgetfun/solana_kit/commit/290d7ffc341b6da2ca51ed38da5cb8a96ba1a6f8)\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_mpl_core",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_mpl_core/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_mpl_core` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_mpl_core` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_mpl_token_metadata",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_mpl_token_metadata/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_mpl_token_metadata` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_mpl_token_metadata` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_offchain_messages",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_offchain_messages/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_offchain_messages [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_offchain_messages/v0.7.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_offchain_messages` was updated to 0.7.2.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_offchain_messages [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_offchain_messages/v0.7.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_offchain_messages` was updated to 0.7.2.**"
+    },
+    {
+      "owner_id": "solana_kit_options",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_options/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_options` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_options` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_privacy_rings",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_privacy_rings/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_privacy_rings [0.1.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_privacy_rings/v0.1.0) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Breaking changes",
+            "collapsed": false,
+            "entries": [
+              "#### Add a Dart client for Helius Solana Privacy Rings\n\n_Owner:_ Ifiok Jr. · _Introduced in:_ [99fa0b5](https://github.com/openbudgetfun/solana_kit/commit/99fa0b52caa7bab0de2bda7256e6d1dff5133afd)\n\n`solana_kit_privacy_rings` builds shielded deposit, confidential transfer, and withdraw instructions, decrypts confidential notes with an X25519 viewing key, and calls the privacy indexer plus the remote prover. Deposit blinding matches the pinned Rust vector, and the viewing-key ciphertext matches `@noble`, which the TypeScript SDK uses.\n\n```dart\nfinal deposit = await depositInstruction(\n  tree: stateMerkleTree,\n  depositor: depositor,\n  deposits: [\n    AssetDeposit(\n      asset: const SolDepositAsset(),\n      viewTag: viewTag,\n      recipientOwnerHash: recipientOwnerHash,\n      amount: BigInt.from(1000000),\n    ),\n  ],\n);\n```\n\nThe package starts at version 0.0.0 and is not published. It hashes confidential-transfer witnesses with Poseidon, opens an attested prover session, and posts that witness to the remote prover. Attach the compressed proof with `TransactInstructionData.withProof`. `subtractNullifiedNotes` drops a leaf whose caller-derived nullifier is already spent, and `retainNonInclusion` keeps a leaf whose nullifier has a non-inclusion proof.\n\n`getNullifierQueueElements` reads the nullifier queue. `confidentialTransferWitness` builds the gnark witness, including the public-input hash, from notes and Merkle paths, and the published `transfer-2x2` witness matches. `TeeSession` verifies an AWS Nitro COSE_Sign1 document before it encrypts a request. `expandShieldedSeed` derives the nullifier and viewing secrets. `collectPages` walks indexer pages and refuses a truncated history, and `spentNullifiers` returns the sorted unique nullifiers. `proverGpuNonce` matches the published TEE vector. `PrivacyRingsCluster`, `localIndexerUrl`, and `localProverUrl` build the cluster and local-stack URLs. `stateTreePda` and `userRecordPda` derive those accounts, and `decodeBase64` reads an indexer field.\n\nBalance reads require an expected deposit owner and confidential-note verification. Explicitly spent notes remain excluded when reports are combined, and derived nullifiers are queried directly so spends outside the receipt tags are removed. API keys travel in headers, attestation policy bytes are immutable, prover requests obey a deadline, partial witness paths are rejected, and transact public deposits require settlement accounts. The package includes the Apache-2.0 notice and license for its generated light-poseidon constants.\n\n`publish_to: none` prevents accidental publication of this experimental package; disabling tags or GitHub releases alone does not prevent pub.dev publishing."
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_privacy_rings [0.1.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_privacy_rings/v0.1.0) (2026-11-29)\n\n### Breaking changes\n\n#### Add a Dart client for Helius Solana Privacy Rings\n\n_Owner:_ Ifiok Jr. · _Introduced in:_ [99fa0b5](https://github.com/openbudgetfun/solana_kit/commit/99fa0b52caa7bab0de2bda7256e6d1dff5133afd)\n\n`solana_kit_privacy_rings` builds shielded deposit, confidential transfer, and withdraw instructions, decrypts confidential notes with an X25519 viewing key, and calls the privacy indexer plus the remote prover. Deposit blinding matches the pinned Rust vector, and the viewing-key ciphertext matches `@noble`, which the TypeScript SDK uses.\n\n```dart\nfinal deposit = await depositInstruction(\n  tree: stateMerkleTree,\n  depositor: depositor,\n  deposits: [\n    AssetDeposit(\n      asset: const SolDepositAsset(),\n      viewTag: viewTag,\n      recipientOwnerHash: recipientOwnerHash,\n      amount: BigInt.from(1000000),\n    ),\n  ],\n);\n```\n\nThe package starts at version 0.0.0 and is not published. It hashes confidential-transfer witnesses with Poseidon, opens an attested prover session, and posts that witness to the remote prover. Attach the compressed proof with `TransactInstructionData.withProof`. `subtractNullifiedNotes` drops a leaf whose caller-derived nullifier is already spent, and `retainNonInclusion` keeps a leaf whose nullifier has a non-inclusion proof.\n\n`getNullifierQueueElements` reads the nullifier queue. `confidentialTransferWitness` builds the gnark witness, including the public-input hash, from notes and Merkle paths, and the published `transfer-2x2` witness matches. `TeeSession` verifies an AWS Nitro COSE_Sign1 document before it encrypts a request. `expandShieldedSeed` derives the nullifier and viewing secrets. `collectPages` walks indexer pages and refuses a truncated history, and `spentNullifiers` returns the sorted unique nullifiers. `proverGpuNonce` matches the published TEE vector. `PrivacyRingsCluster`, `localIndexerUrl`, and `localProverUrl` build the cluster and local-stack URLs. `stateTreePda` and `userRecordPda` derive those accounts, and `decodeBase64` reads an indexer field.\n\nBalance reads require an expected deposit owner and confidential-note verification. Explicitly spent notes remain excluded when reports are combined, and derived nullifiers are queried directly so spends outside the receipt tags are removed. API keys travel in headers, attestation policy bytes are immutable, prover requests obey a deadline, partial witness paths are rejected, and transact public deposits require settlement accounts. The package includes the Apache-2.0 notice and license for its generated light-poseidon constants.\n\n`publish_to: none` prevents accidental publication of this experimental package; disabling tags or GitHub releases alone does not prevent pub.dev publishing."
+    },
+    {
+      "owner_id": "solana_kit_program_client_core",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_program_client_core/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_program_client_core` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_program_client_core` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_programs",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_programs/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_programs` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_programs` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_pyth",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_pyth/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_pyth` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_pyth` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_api",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_api/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_api` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_api` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_parsed_types",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_parsed_types/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_parsed_types` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_parsed_types` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_spec",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_spec/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_spec` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_spec` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_spec_types",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_spec_types/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_spec_types` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_spec_types` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_subscriptions",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_subscriptions/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_subscriptions` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_subscriptions` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_subscriptions_api",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_subscriptions_api/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_subscriptions_api` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_subscriptions_api` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_subscriptions_channel_websocket",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_subscriptions_channel_websocket/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_subscriptions_channel_websocket` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_subscriptions_channel_websocket` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_transformers",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_transformers/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_transformers` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_transformers` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_transport_http",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_transport_http/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_transport_http` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_transport_http` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_rpc_types",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_rpc_types/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_rpc_types` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_rpc_types` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_signers",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_signers/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_signers` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_signers` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_sns",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_sns/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_sns` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_sns` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_spl_account_compression",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_spl_account_compression/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_spl_account_compression [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_spl_account_compression/v0.6.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_spl_account_compression [0.6.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_spl_account_compression/v0.6.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_squads",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_squads/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_squads` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_squads` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_stake",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_stake/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_stake [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_stake/v0.7.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_stake [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_stake/v0.7.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_subscribable",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_subscribable/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_subscribable` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_subscribable` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_subscriptions",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_subscriptions/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_subscriptions [0.4.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_subscriptions/v0.4.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_subscriptions [0.4.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_subscriptions/v0.4.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_surfpool",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_surfpool/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_surfpool [0.5.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_surfpool/v0.5.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_surfpool` was updated to 0.5.2.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_surfpool [0.5.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_surfpool/v0.5.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_surfpool` was updated to 0.5.2.**"
+    },
+    {
+      "owner_id": "solana_kit_system",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_system/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_system [0.9.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_system/v0.9.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_system [0.9.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_system/v0.9.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_sysvars",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_sysvars/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_sysvars [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_sysvars/v0.7.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_sysvars` was updated to 0.7.2.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_sysvars [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_sysvars/v0.7.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_sysvars` was updated to 0.7.2.**"
+    },
+    {
+      "owner_id": "solana_kit_test_matchers",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_test_matchers/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_test_matchers` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_test_matchers` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_token",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_token/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_token [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token/v0.10.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_token [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token/v0.10.2) (2026-11-29)\n\n### Fixes\n\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_token_2022",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_token_2022/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "solana_kit_token_2022 [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token_2022/v0.10.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Fixes",
+            "collapsed": false,
+            "entries": [
+              "- **Track `solana-program/token-2022` `js@v0.20.1`.** The reference pin advances to `js@v0.20.1`. The upstream patch release updates the Rust program and CLI without changing the program's `idl.json` (byte-identical between pins), so no generated Dart code changes. Generating the Dart package at both pins produces identical output — verified directly. See `docs/agents/upstream-audit-solana_kit_token_2022-js@v0.20.1.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [8f91472](https://github.com/openbudgetfun/solana_kit/commit/8f91472ae914907f91edcf98e7f4a887854cf812)",
+              "- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+            ]
+          }
+        ]
+      },
+      "rendered": "## solana_kit_token_2022 [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token_2022/v0.10.2) (2026-11-29)\n\n### Fixes\n\n- **Track `solana-program/token-2022` `js@v0.20.1`.** The reference pin advances to `js@v0.20.1`. The upstream patch release updates the Rust program and CLI without changing the program's `idl.json` (byte-identical between pins), so no generated Dart code changes. Generating the Dart package at both pins produces identical output — verified directly. See `docs/agents/upstream-audit-solana_kit_token_2022-js@v0.20.1.md`.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [8f91472](https://github.com/openbudgetfun/solana_kit/commit/8f91472ae914907f91edcf98e7f4a887854cf812)\n- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes.\n  _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)"
+    },
+    {
+      "owner_id": "solana_kit_transaction_confirmation",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_transaction_confirmation/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_transaction_confirmation` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_transaction_confirmation` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_transaction_introspection",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_transaction_introspection/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_transaction_introspection` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_transaction_introspection` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_transaction_messages",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_transaction_messages/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_transaction_messages` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_transaction_messages` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_transactions",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_transactions/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "[0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "- **No package-specific changes were recorded; `solana_kit_transactions` was updated to 0.11.2 as part of group `main`.**"
+            ]
+          }
+        ]
+      },
+      "rendered": "## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)\n\n### Changed\n\n- **No package-specific changes were recorded; `solana_kit_transactions` was updated to 0.11.2 as part of group `main`.**"
+    },
+    {
+      "owner_id": "solana_kit_wallet_adapter",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_wallet_adapter/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "wallet [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/wallet/v0.4.0) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `solana_kit_wallet_adapter` was updated to 0.4.0 as part of group `wallet`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## wallet [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/wallet/v0.4.0) (2026-11-29)\n\n### Changed\n\n#### No package-specific changes were recorded; `solana_kit_wallet_adapter` was updated to 0.4.0 as part of group `wallet`."
+    },
+    {
+      "owner_id": "solana_kit_wallet_standard",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_wallet_standard/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "wallet [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/wallet/v0.4.0) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `solana_kit_wallet_standard` was updated to 0.4.0 as part of group `wallet`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## wallet [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/wallet/v0.4.0) (2026-11-29)\n\n### Changed\n\n#### No package-specific changes were recorded; `solana_kit_wallet_standard` was updated to 0.4.0 as part of group `wallet`."
+    },
+    {
+      "owner_id": "solana_kit_wallet_ui",
+      "owner_kind": "package",
+      "output": "default",
+      "stream": "default",
+      "path": "packages/solana_kit_wallet_ui/CHANGELOG.md",
+      "format": "keep_a_changelog",
+      "notes": {
+        "title": "wallet [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/wallet/v0.4.0) (2026-11-29)",
+        "summary": [],
+        "sections": [
+          {
+            "title": "Changed",
+            "collapsed": false,
+            "entries": [
+              "#### No package-specific changes were recorded; `solana_kit_wallet_ui` was updated to 0.4.0 as part of group `wallet`."
+            ]
+          }
+        ]
+      },
+      "rendered": "## wallet [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/wallet/v0.4.0) (2026-11-29)\n\n### Changed\n\n#### No package-specific changes were recorded; `solana_kit_wallet_ui` was updated to 0.4.0 as part of group `wallet`."
+    }
+  ],
+  "provider": {
+    "kind": "github",
+    "owner": "openbudgetfun",
+    "repo": "solana_kit",
+    "host": null
+  }
+}

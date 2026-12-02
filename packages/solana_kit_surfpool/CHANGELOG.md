@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## solana_kit_surfpool [0.5.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_surfpool/v0.5.2) (2026-11-29)
+
+### Changed
+
+- **No package-specific changes were recorded; `solana_kit_surfpool` was updated to 0.5.2.**
+
 ## solana_kit_surfpool [0.5.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_surfpool/v0.5.1) (2026-11-01)
 
 ### Fixes

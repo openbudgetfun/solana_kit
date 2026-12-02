@@ -4,6 +4,13 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## solana_kit_mpl_bubblegum [0.7.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mpl_bubblegum/v0.7.2) (2026-11-29)
+
+### Fixes
+
+- **Surface the original DAS error from `getAssetWithProof`.** `getAssetWithProof` still fetches the asset and its proof concurrently. When either request fails, it throws that failure directly (`FormatException` for a malformed payload, or the client's exception for an HTTP or RPC failure). Previously the concurrent join wrapped the failure in `ParallelWaitError`, so callers could not match the underlying error. _Owner:_ Ifiok Jr. · _Introduced in:_ [290d7ff](https://github.com/openbudgetfun/solana_kit/commit/290d7ffc341b6da2ca51ed38da5cb8a96ba1a6f8)
+- **Refresh generated upstream version tables for v0.11.1.** Regenerate the upstream support config and the version tables embedded in the program-client READMEs now that the `v0.11.1` tag set exists. This is docs-only drift produced by `docs:update`; no package code changes. _Owner:_ Ifiok Jr. · _Introduced in:_ [ecc07a5](https://github.com/openbudgetfun/solana_kit/commit/ecc07a5357bf030ceb5a92d7e5a9f8e834f16807)
+
 ## solana_kit_mpl_bubblegum [0.7.1](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_mpl_bubblegum/v0.7.1) (2026-11-01)
 
 ### Fixes
