@@ -8,7 +8,7 @@
         "type": "tag",
         "value": "v8.6.0"
       },
-      "notes": "upstream TypeScript source from anza-xyz/kit (v8.4.0)",
+      "notes": "upstream TypeScript source from anza-xyz/kit (v8.6.0)",
       "package": "solana_kit",
       "checkedCommit": "37301ae0f2e8073039f2ecda1dc5f4d5e87145ac"
     },
