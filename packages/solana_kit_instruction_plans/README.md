@@ -103,6 +103,7 @@ Execution errors preserve the complete result tree, including signatures for ear
 
 - `InstructionPlan` sealed type: `SingleInstructionPlan`, `SequentialInstructionPlan`, `ParallelInstructionPlan`.
 - `singleInstructionPlan`, `sequentialInstructionPlan`, `parallelInstructionPlan`.
+- `getSignersFromInstructionPlan` collects the deduplicated signers on a plan, skipping message packer plans.
 - `getMessagePacker`, `MessagePacker`.
 - `resolveMaxInstructionsPerTransaction`, `assertMaxInstructionsPerTransaction`, `assertMessageCanAccommodateSize`, `isMessagePackerErrorThatRequiresNewCandidate`.
 - `TransactionPlan`, `TransactionPlanner`, `TransactionPlanExecutor`, `TransactionExecutionBoundary`.
