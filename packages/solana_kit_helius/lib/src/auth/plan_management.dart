@@ -194,6 +194,7 @@ Future<SignupAndPayResult> signupAndPay(
     paymentRequired.paymentLink,
     rpcClient: rpcClient,
     client: client,
+    apiKey: apiKey,
   );
   final paymentIntentId = paymentRequired.paymentLink.paymentIntentId;
   final outcome = await pollUntilTerminal(

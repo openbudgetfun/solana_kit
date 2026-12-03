@@ -89,7 +89,7 @@ void main() {
       );
       expect(
         config.senderBaseUrl,
-        'https://mainnet.helius-rpc.com/?api-key=abc&mev-protect=true',
+        'https://mainnet.helius-rpc.com/fast?api-key=abc&mev-protect=true',
       );
       expect(config.mevProtect, isTrue);
     });

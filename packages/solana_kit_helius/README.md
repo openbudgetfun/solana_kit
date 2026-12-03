@@ -27,7 +27,7 @@ A Dart client for the [Helius API](https://github.com/helius-labs/helius-sdk), c
 <!-- dprint-ignore -->
 | `solana_kit_helius` version | [`helius-sdk`](https://github.com/helius-labs/helius-sdk) | Released                |
 | --------------------------- | --------------------------------------------------------- | ----------------------- |
-| _next release_              | `v4.0.0`                                                  | _unreleased_            |
+| _next release_              | `v5.0.0`                                                  | _unreleased_            |
 | `0.9.0`                     | `v3.5.0`                                                  | 2026-11-29              |
 | `0.8.1`                     | `v3.4.0`                                                  | 2026-11-01              |
 | `0.7.0` – `0.8.0`           | `v3.2.0`                                                  | 2026-09-21 – 2026-10-12 |

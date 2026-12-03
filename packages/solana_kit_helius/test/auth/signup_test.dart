@@ -92,7 +92,9 @@ http.Client _checkoutClient({
         headers: {'content-type': 'application/json'},
       );
     }
-    if (request.url.host == 'sender.helius-rpc.com') {
+    if (request.url.host == 'sender.helius-rpc.com' ||
+        (request.url.host == 'mainnet.helius-rpc.com' &&
+            request.url.path == '/fast')) {
       return http.Response(
         jsonEncode('sig123'),
         200,

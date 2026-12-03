@@ -811,6 +811,7 @@ class GetTransfersByAddressConfig {
     this.direction,
     this.mint,
     this.solMode,
+    this.topLevelInstruction,
     this.filters,
     this.limit,
     this.paginationToken,
@@ -820,6 +821,12 @@ class GetTransfersByAddressConfig {
 
   /// Optional address to scope the transfer query.
   final String? withAddress;
+
+  /// When true, the response contains only transfers made by a transaction's
+  /// top-level instructions, leaving out transfers programs make through CPIs
+  /// such as the SOL legs of a swap (upstream v5.0.0 #417). Defaults to
+  /// false.
+  final bool? topLevelInstruction;
 
   /// Optional transfer direction filter.
   final String? direction;
@@ -851,6 +858,7 @@ class GetTransfersByAddressConfig {
     if (direction != null) 'direction': direction,
     if (mint != null) 'mint': mint,
     if (solMode != null) 'solMode': solMode,
+    if (topLevelInstruction != null) 'topLevelInstruction': topLevelInstruction,
     if (filters != null) 'filters': filters,
     if (limit != null) 'limit': limit,
     if (paginationToken != null) 'paginationToken': paginationToken,
