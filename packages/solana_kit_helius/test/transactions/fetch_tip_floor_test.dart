@@ -55,6 +55,25 @@ void main() {
       expect(await fetchTipFloor75th(client: client), isNull);
     });
 
+    test('a late failure keeps a fresher cached floor', () async {
+      // Upstream v5.0.0 #415: a floor fetched within its TTL survives a
+      // subsequent failed fetch.
+      var fail = false;
+      final client = MockClient((request) async {
+        if (fail) return http.Response('boom', 500);
+        return http.Response(
+          jsonEncode([
+            {'landed_tips_75th_percentile': 0.0021},
+          ]),
+          200,
+        );
+      });
+
+      expect(await fetchTipFloor75th(client: client), 0.0021);
+      fail = true;
+      expect(await fetchTipFloor75th(client: client), 0.0021);
+    });
+
     test('returns null on HTTP or network error', () async {
       final httpError = MockClient(
         (request) async => http.Response('Nope', 500),
