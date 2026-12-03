@@ -13,45 +13,14 @@ import 'package:test/test.dart';
 
 void main() {
   group('sendBundleWithSender', () {
-    for (final region in SenderRegion.values) {
-      if (region == SenderRegion.defaultRegion) continue;
-
-      test('rejects $region before submitting or polling a bundle', () async {
-        var requests = 0;
-        final client = MockClient((request) async {
-          requests++;
-          return http.Response(
-            jsonEncode({
-              'result': {
-                'value': [
-                  {'confirmationStatus': 'confirmed'},
-                ],
-              },
-            }),
-            200,
-          );
-        });
-        final rpcClient = JsonRpcClient(
-          url: 'https://api.helius-rpc.com',
-          client: client,
-        );
-
-        await expectLater(
-          sendBundleWithSender(
-            client,
-            rpcClient,
-            [_signedTx(1)],
-            options: SendBundleOptions(
-              region: region,
-              pollTimeoutMs: 50,
-              pollIntervalMs: 1,
-            ),
-          ),
-          throwsArgumentError,
-        );
-        expect(requests, 0);
-      });
-    }
+    test('throws before submitting without a key or a proxy url', () async {
+      // Upstream v5.0.0 #421: senderFastUrl throws when the target has
+      // neither an API key nor a url, before any request is made.
+      expect(
+        () => senderFastUrl(swqosOnly: false, mevProtect: false),
+        throwsArgumentError,
+      );
+    });
 
     for (final status in ['processed', 'confirmed', 'finalized']) {
       test(
@@ -93,6 +62,7 @@ void main() {
               httpClient,
               rpcClient,
               [_signedTx(1)],
+              senderTarget: const SenderTarget(apiKey: 'test-key'),
               options: const SendBundleOptions(
                 pollTimeoutMs: 50,
                 pollIntervalMs: 1,
@@ -110,67 +80,59 @@ void main() {
       );
     }
 
-    for (final region in [
-      SenderRegion.defaultRegion,
-      SenderRegion.euWest,
-    ]) {
-      test('posts a sendBundle request through $region', () async {
-        final requests = <http.Request>[];
-        final httpClient = MockClient((request) async {
-          requests.add(request);
-          expect(request.url.toString(), '${senderEndpoints[region]}/fast');
+    test('posts a sendBundle request through the mainnet gateway', () async {
+      final requests = <http.Request>[];
+      final httpClient = MockClient((request) async {
+        requests.add(request);
+        expect(
+          request.url.toString(),
+          'https://mainnet.helius-rpc.com/fast?api-key=test-key',
+        );
+        final body = jsonDecode(request.body) as Map<String, Object?>;
+        expect(body['method'], 'sendBundle');
+        expect(body['jsonrpc'], '2.0');
+        final params = body['params']! as List<Object?>;
+        expect(params[0], isA<List<Object?>>());
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'jsonrpc': '2.0',
+            'id': '1',
+            'result': 'bundle-id',
+          }),
+          200,
+        );
+      });
+
+      final rpcClient = JsonRpcClient(
+        url: 'https://api.helius-rpc.com',
+        client: MockClient((request) async {
           final body = jsonDecode(request.body) as Map<String, Object?>;
-          expect(body['method'], 'sendBundle');
-          expect(body['jsonrpc'], '2.0');
-          final params = body['params']! as List<Object?>;
-          expect(params[0], isA<List<Object?>>());
+          expect(body['method'], 'getSignatureStatuses');
           return http.Response(
             jsonEncode(<String, Object?>{
               'jsonrpc': '2.0',
-              'id': '1',
-              'result': 'bundle-id',
+              'id': 1,
+              'result': {
+                'value': [
+                  {'confirmationStatus': 'confirmed', 'err': null},
+                ],
+              },
             }),
             200,
           );
-        });
+        }),
+      );
 
-        final rpcClient = JsonRpcClient(
-          url: 'https://api.helius-rpc.com',
-          client: MockClient((request) async {
-            final body = jsonDecode(request.body) as Map<String, Object?>;
-            expect(body['method'], 'getSignatureStatuses');
-            return http.Response(
-              jsonEncode(<String, Object?>{
-                'jsonrpc': '2.0',
-                'id': 1,
-                'result': {
-                  'value': [
-                    {
-                      'confirmationStatus': 'confirmed',
-                      'err': null,
-                    },
-                  ],
-                },
-              }),
-              200,
-            );
-          }),
-        );
+      final sigs = await sendBundleWithSender(
+        httpClient,
+        rpcClient,
+        [_signedTx(1), _signedTx(2)],
+        senderTarget: const SenderTarget(apiKey: 'test-key'),
+      );
 
-        final sigs = await sendBundleWithSender(
-          httpClient,
-          rpcClient,
-          [_signedTx(1), _signedTx(2)],
-          options: SendBundleOptions(
-            region: region,
-            allowInsecureHttpForTesting: region != SenderRegion.defaultRegion,
-          ),
-        );
-
-        expect(requests, hasLength(1));
-        expect(sigs, [_expectedSig(1), _expectedSig(2)]);
-      });
-    }
+      expect(requests, hasLength(1));
+      expect(sigs, [_expectedSig(1), _expectedSig(2)]);
+    });
 
     test('rejects empty bundles and bundles larger than 5', () async {
       final httpClient = MockClient(
@@ -180,8 +142,14 @@ void main() {
         url: 'https://api.helius-rpc.com',
         client: MockClient((request) async => http.Response('{}', 200)),
       );
+      const target = SenderTarget(apiKey: 'test-key');
       expect(
-        () => sendBundleWithSender(httpClient, rpcClient, []),
+        () => sendBundleWithSender(
+          httpClient,
+          rpcClient,
+          [],
+          senderTarget: target,
+        ),
         throwsArgumentError,
       );
       expect(
@@ -189,6 +157,7 @@ void main() {
           httpClient,
           rpcClient,
           List.generate(6, _signedTx),
+          senderTarget: target,
         ),
         throwsArgumentError,
       );
@@ -210,7 +179,9 @@ void main() {
         client: MockClient((request) async => http.Response('{}', 200)),
       );
       expect(
-        () => sendBundleWithSender(httpClient, rpcClient, [_signedTx(1)]),
+        () => sendBundleWithSender(httpClient, rpcClient, [
+          _signedTx(1),
+        ], senderTarget: const SenderTarget(apiKey: 'test-key')),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
@@ -237,7 +208,9 @@ void main() {
         client: MockClient((request) async => http.Response('{}', 200)),
       );
       await expectLater(
-        sendBundleWithSender(httpClient, rpcClient, [_signedTx(1)]),
+        sendBundleWithSender(httpClient, rpcClient, [
+          _signedTx(1),
+        ], senderTarget: const SenderTarget(apiKey: 'test-key')),
         throwsA(
           isA<StateError>().having(
             (e) => e.message,
@@ -287,6 +260,7 @@ void main() {
         httpClient,
         rpcClient,
         [_signedTx(1)],
+        senderTarget: const SenderTarget(apiKey: 'test-key'),
         options: const SendBundleOptions(pollIntervalMs: 10),
       );
       expect(statusCalls, 2);
@@ -327,6 +301,7 @@ void main() {
           httpClient,
           rpcClient,
           [_signedTx(1)],
+          senderTarget: const SenderTarget(apiKey: 'test-key'),
           options: const SendBundleOptions(
             pollTimeoutMs: 60,
             pollIntervalMs: 20,
@@ -360,6 +335,7 @@ void main() {
         httpClient,
         rpcClient,
         [_signedTx(1)],
+        senderTarget: const SenderTarget(apiKey: 'test-key'),
         options: const SendBundleOptions(
           mevProtect: true,
           pollIntervalMs: 1,

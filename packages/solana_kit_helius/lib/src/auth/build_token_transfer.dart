@@ -6,6 +6,7 @@ import 'package:solana_kit_addresses/solana_kit_addresses.dart';
 import 'package:solana_kit_codecs_strings/solana_kit_codecs_strings.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
 import 'package:solana_kit_helius/src/transactions/send_via_sender.dart';
+import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 import 'package:solana_kit_keys/solana_kit_keys.dart';
 import 'package:solana_kit_token/solana_kit_token.dart';
@@ -20,11 +21,20 @@ class TokenTransferParams {
     required this.recipientAddress,
     required this.mintAddress,
     required this.amount,
+    this.apiKey,
+    this.senderUrl,
     this.additionalInstructions = const [],
   });
 
   /// The 64-byte secret key of the sender.
   final Uint8List secretKey;
+
+  /// Helius API key for the Sender submission, or null when a [senderUrl]
+  /// proxy adds it (upstream v5.0.0 #421).
+  final String? apiKey;
+
+  /// Sender endpoint override (a proxy that adds `api-key`).
+  final String? senderUrl;
 
   /// The recipient wallet address.
   final String recipientAddress;
@@ -135,7 +145,11 @@ Future<String> buildAndSendTokenTransfer(
 
     // Await inside the try so the keypair outlives the sender service call
     // instead of being disposed as soon as the Future is returned.
-    return await sendViaSender(base64Tx, client: client);
+    return await sendViaSender(
+      base64Tx,
+      target: SenderTarget(apiKey: params.apiKey, url: params.senderUrl),
+      client: client,
+    );
   } finally {
     keyPair.dispose();
   }

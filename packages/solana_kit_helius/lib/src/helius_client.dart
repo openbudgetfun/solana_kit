@@ -10,6 +10,7 @@ import 'package:solana_kit_helius/src/parsed_events/parsed_events_client.dart';
 import 'package:solana_kit_helius/src/priority_fee/priority_fee_client.dart';
 import 'package:solana_kit_helius/src/rpc_v2/rpc_v2_client.dart';
 import 'package:solana_kit_helius/src/staking/staking_client.dart';
+import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_helius/src/transactions/transactions_client.dart';
 import 'package:solana_kit_helius/src/types/enums.dart';
 import 'package:solana_kit_helius/src/wallet/wallet_client.dart';
@@ -58,6 +59,11 @@ HeliusClient createHelius(HeliusConfig config, {http.Client? client}) {
     transactions: TransactionsClient(
       rpcClient: rpcClient,
       restClient: senderClient,
+      senderAccess: resolveSenderAccess(
+        apiKey: config.apiKey,
+        isDevnet: config.cluster == HeliusCluster.devnet,
+        senderUrl: config.senderUrl,
+      ),
       mevProtect: config.mevProtect,
     ),
     staking: StakingClient(

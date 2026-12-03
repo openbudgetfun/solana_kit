@@ -17,6 +17,8 @@ Future<String> payUSDC(
   Uint8List secretKey, {
   JsonRpcClient? rpcClient,
   http.Client? client,
+  String? apiKey,
+  String? senderUrl,
 }) {
   return buildAndSendTokenTransfer(
     TokenTransferParams(
@@ -24,6 +26,8 @@ Future<String> payUSDC(
       recipientAddress: treasury,
       mintAddress: usdcMint,
       amount: paymentAmount,
+      apiKey: apiKey,
+      senderUrl: senderUrl,
     ),
     rpcClient: rpcClient,
     client: client,
@@ -39,6 +43,8 @@ Future<String> payWithMemo(
   String memo, {
   JsonRpcClient? rpcClient,
   http.Client? client,
+  String? apiKey,
+  String? senderUrl,
 }) {
   _assertValidTransferAmount(amount);
   final keyPair = createKeyPairFromBytes(secretKey);
@@ -62,6 +68,8 @@ Future<String> payWithMemo(
       mintAddress: usdcMint,
       amount: amount,
       additionalInstructions: [memoInstruction],
+      apiKey: apiKey,
+      senderUrl: senderUrl,
     ),
     rpcClient: rpcClient,
     client: client,
@@ -76,6 +84,8 @@ Future<String> payPaymentLink(
   PaymentLink paymentLink, {
   JsonRpcClient? rpcClient,
   http.Client? client,
+  String? apiKey,
+  String? senderUrl,
 }) {
   if (paymentLink.kind != 'payment_required') {
     throw ArgumentError.value(
@@ -105,6 +115,8 @@ Future<String> payPaymentLink(
     paymentLink.paymentIntentId,
     rpcClient: rpcClient,
     client: client,
+    apiKey: apiKey,
+    senderUrl: senderUrl,
   );
 }
 
