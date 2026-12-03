@@ -150,13 +150,16 @@ void main() {
       );
     });
 
-    test('raises a below-minimum floor to the tier minimum', () async {
-      // A tiny feed floor is clamped up to the Sender Max minimum.
+    test('raises a below-minimum converted tip to the tier minimum', () async {
+      // A feed floor that converts below the tier minimum is clamped up to
+      // the Sender Max minimum.
       final tip = await determineTipSol(
         swqosOnly: false,
         maxTipLamports: 2000000,
-        fetchTipFloor: () async => 0.0000001,
-        toLamports: (sol) => BigInt.from((sol * 1e9).round()),
+        fetchTipFloor: () async => 0.0021,
+        // A scaled converter that lands under the minimum exercises the
+        // clamp branch.
+        toLamports: (sol) => BigInt.from((sol * 1e6).round()),
       );
 
       expect(tip, BigInt.from(minTipLamportsMax));

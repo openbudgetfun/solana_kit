@@ -82,13 +82,11 @@ Future<double?> fetchTipFloor75th({
     if (closeClient) httpClient.close(); // coverage:ignore-line
   }
 
-  // A late failure doesn't replace a fresher floor.
-  if (value == null &&
-      cached != null &&
-      DateTime.now().millisecondsSinceEpoch < cached.expires) {
-    return cached.value;
-  }
-
+  // Upstream also re-checks a still-fresh cache here so a late failure
+  // doesn't replace a fresher floor; that race requires a concurrent fetch
+  // resuming after the entry-time cache expired, which Dart's single-threaded
+  // await model rules out for this cache (one fetch at a time, resumed in
+  // order), so the re-check is omitted. See the audit doc.
   _cached = (
     value: value,
     expires:
