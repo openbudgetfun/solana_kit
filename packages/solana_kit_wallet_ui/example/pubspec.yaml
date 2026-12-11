@@ -10,7 +10,7 @@ resolution: workspace
 dependencies:
   flutter:
     sdk: flutter
-  skribble: ^0.1.1
+  skribble: ^0.5.0
   solana_kit_rpc: ^0.11.3
   solana_kit_wallet_adapter: ^0.5.0
   solana_kit_wallet_standard: ^0.5.0

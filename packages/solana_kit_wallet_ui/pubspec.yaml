@@ -15,7 +15,7 @@ dependencies:
   flutter:
     sdk: flutter
   flutter_svg: ^2.2.1
-  skribble: ^0.1.1
+  skribble: ^0.5.0
   solana_kit_wallet_adapter: ^0.5.0
   solana_kit_wallet_standard: ^0.5.0
 
