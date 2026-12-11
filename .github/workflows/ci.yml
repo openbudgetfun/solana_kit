@@ -93,10 +93,10 @@ jobs:
         run: monochange step validate
         shell: devenv shell -- bash -e {0}
 
-      - uses: ifiokjr/monostyle@6c44db9dc614ce3cd3724eaeb4af549932469f01 # v0.3.28
+      - uses: ifiokjr/monostyle@4a49eb85183756cf540c2167dacfc2193bad1dda # v0.3.29
         if: always()
         with:
-          version: 0.3.27
+          version: 0.3.29
 
   # Lint the tree a release would actually publish, not the tree as it sits on
   # the branch.
