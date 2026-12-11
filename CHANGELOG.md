@@ -2424,6 +2424,34 @@ Package groups scaffolded:
 - Fragment-based code generation with automatic import tracking
 - Comprehensive test suite with 261 tests
 
+## [0.11.3](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.3) (2026-12-11)
+
+Grouped release for `main`.
+
+### Features
+
+- **Collect signers from an instruction plan.** `getSignersFromInstructionPlan` walks an instruction plan and returns the deduplicated transaction signers attached to its instructions. Message packer plans are skipped, because those instructions do not exist until a transaction message is packed, and the packer is not invoked. The helper lives in `solana_kit_instruction_plans`, next to `InstructionPlan`, so `solana_kit_signers` does not take a dependency back on instruction plans. _Packages:_ 🟠 _solana_kit_instruction_plans_ _Owner:_ Ifiok Jr. · _Introduced in:_ [7d8d6db](https://github.com/openbudgetfun/solana_kit/commit/7d8d6db879517cf7d830841fd6a5f79b99e014a7)
+
+#### Prepare client APIs for Agave 4.5
+
+_Packages:_ 🟠 _solana_kit_rpc_api_, 🟠 _solana_kit_rpc_types_, 🟠 _solana_kit_transaction_messages_
+
+_Owner:_ Ifiok Jr. · _Introduced in:_ [8c232e8](https://github.com/openbudgetfun/solana_kit/commit/8c232e82d3d69caca6a92e9fb2ccfd90869a3c2a)
+
+`parseRewards` decodes block and transaction rewards, including `BlockRevenueSharing`. One stake account can appear twice in a `getBlock` reward list, and both entries are kept. `RewardBlockRevenueSharing` is a new subclass of the sealed `Reward` type, so an exhaustive switch on `Reward` needs a new arm.
+
+`parseInflationRewards` reads `getInflationReward`. `amount` stays the combined inflation and block-revenue total. `blockRewardAmount` is the block-revenue portion. Null means the node did not report a block portion; it is not the same as zero.
+
+Version 1 transaction messages can lock 96 accounts. Legacy and version 0 stay at 64. The version 1 size limit is still 4096 bytes. Clusters can still reject a lock count above 64 until `increase_tx_v1_account_lock_limit` is active.
+
+Associated token accounts can be created with CreateWithArgs (discriminator 3), including an optional bump hint, an optional account-length hint, and an optional rent sysvar. Create, CreateIdempotent, and RecoverNested are unchanged. The cluster accepts CreateWithArgs only after `replace_ata_with_p_ata` activates.
+
+Loader upload helpers still send the ELF bytes they are given. The loader docs now say that a new deploy or upgrade has to be sBPF v3 once SIMD-0500 activates. The committed test-program builder stays on its pinned toolchain.
+
+### Fixes
+
+- **Lock Ed25519 small-order signature regression tests.** `verifySignature` tests now cover the all-zero address `11111111111111111111111111111111` and the identity point, including the trivial forgery that `ed25519_edwards` accepts. Verification behavior is unchanged. _Packages:_ 🟢 _solana_kit_keys_ _Owner:_ Ifiok Jr. · _Introduced in:_ [7d8d6db](https://github.com/openbudgetfun/solana_kit/commit/7d8d6db879517cf7d830841fd6a5f79b99e014a7)
+
 ## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)
 
 Grouped release for `main`.

@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.11.3](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.3) (2026-12-11)
+
+### Features
+
+- **Collect signers from an instruction plan.** `getSignersFromInstructionPlan` walks an instruction plan and returns the deduplicated transaction signers attached to its instructions. Message packer plans are skipped, because those instructions do not exist until a transaction message is packed, and the packer is not invoked. The helper lives in `solana_kit_instruction_plans`, next to `InstructionPlan`, so `solana_kit_signers` does not take a dependency back on instruction plans. _Owner:_ Ifiok Jr. · _Introduced in:_ [7d8d6db](https://github.com/openbudgetfun/solana_kit/commit/7d8d6db879517cf7d830841fd6a5f79b99e014a7)
+
 ## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)
 
 ### Changed

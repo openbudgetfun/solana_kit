@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## [0.11.3](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.3) (2026-12-11)
+
+### Fixes
+
+- **Lock Ed25519 small-order signature regression tests.** `verifySignature` tests now cover the all-zero address `11111111111111111111111111111111` and the identity point, including the trivial forgery that `ed25519_edwards` accepts. Verification behavior is unchanged. _Owner:_ Ifiok Jr. · _Introduced in:_ [7d8d6db](https://github.com/openbudgetfun/solana_kit/commit/7d8d6db879517cf7d830841fd6a5f79b99e014a7)
+
 ## [0.11.2](https://github.com/openbudgetfun/solana_kit/releases/tag/v0.11.2) (2026-11-29)
 
 ### Changed
