@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## solana_kit_token_2022 [0.10.3](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token_2022/v0.10.3) (2026-12-11)
+
+### Fixes
+
+- **Refresh generated upstream version tables for v0.11.2.** Refreshes the generated per-package upstream version tables and `package-upstream-support.json` after the v0.11.2 release (releasedTo 2026-11-29). Documentation-only: README support tables record the released versions; no code changes. _Owner:_ Ifiok Jr. · _Introduced in:_ [6286056](https://github.com/openbudgetfun/solana_kit/commit/62860564978d8efa37679a229c9edb1a90368b2a)
+
 ## solana_kit_token_2022 [0.10.2](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_token_2022/v0.10.2) (2026-11-29)
 
 ### Fixes
