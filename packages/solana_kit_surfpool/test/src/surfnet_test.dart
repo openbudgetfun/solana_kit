@@ -469,6 +469,7 @@ void main() {
         final rpcPort = await _availablePort();
         final wsPort = await _availablePort(except: rpcPort);
         final studioPort = await _availablePort(except: wsPort);
+        final tpuQuicPort = await _availablePort(except: studioPort);
         final config = SurfnetConfig(
           remoteRpcUrl: Uri.parse('https://api.mainnet-beta.solana.com'),
           blockProductionMode: BlockProductionMode.clock,
@@ -483,6 +484,7 @@ void main() {
           rpcPort: rpcPort,
           wsPort: wsPort,
           studioPort: studioPort,
+          tpuQuicPort: tpuQuicPort,
         );
 
         try {
@@ -525,6 +527,8 @@ void main() {
               '$wsPort',
               '--studio-port',
               '$studioPort',
+              '--tpu-quic-port',
+              '$tpuQuicPort',
               '--host',
               '127.0.0.1',
               '--no-tui',
@@ -608,7 +612,7 @@ void main() {
     });
 
     test(
-      'auto-allocates pairwise-distinct rpc, ws, and studio ports',
+      'auto-allocates pairwise-distinct rpc, ws, studio, and tpu quic ports',
       () async {
         final tempDir = await Directory.systemTemp.createTemp(
           'surfpool_cli_ports_',
@@ -638,9 +642,13 @@ void main() {
           final rpcPort = portAfter('--port');
           final wsPort = portAfter('--ws-port');
           final studioPort = portAfter('--studio-port');
+          final tpuQuicPort = portAfter('--tpu-quic-port');
           expect(rpcPort, isNot(wsPort));
           expect(rpcPort, isNot(studioPort));
+          expect(rpcPort, isNot(tpuQuicPort));
           expect(wsPort, isNot(studioPort));
+          expect(wsPort, isNot(tpuQuicPort));
+          expect(studioPort, isNot(tpuQuicPort));
         } finally {
           await tempDir.delete(recursive: true);
         }
