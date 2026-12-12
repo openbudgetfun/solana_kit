@@ -14,21 +14,10 @@ typedef SignedBundleTransaction = Transaction;
 class SendBundleOptions {
   /// Creates send-bundle options.
   const SendBundleOptions({
-    this.region,
-    this.allowInsecureHttpForTesting = false,
     this.mevProtect,
     this.pollTimeoutMs,
     this.pollIntervalMs,
   });
-
-  /// Sender region to route through. Defaults to `SenderRegion.defaultRegion`.
-  final SenderRegion? region;
-
-  /// Allows HTTP regional endpoints only for controlled non-release tests.
-  ///
-  /// Signed transactions are exposed to network observers. Release builds
-  /// reject HTTP endpoints regardless of this flag.
-  final bool allowInsecureHttpForTesting;
 
   /// Routes transactions away from validators statistically linked to
   /// sandwich attacks.
@@ -57,8 +46,9 @@ const _maxBundleSize = 5;
 /// tips on your behalf. Do **not** add a separate pathway-specific tip or set
 /// a pathway-region header.
 ///
-/// Bundles are submitted to the Sender endpoint
-/// (`https://sender.helius-rpc.com/fast` and regional hosts) with
+/// Bundles are submitted to the Sender endpoint (the mainnet gateway
+/// `https://mainnet.helius-rpc.com/fast` with the client's API key, or a
+/// proxy via [senderTarget]'s `url` — upstream v5.0.0 #421) with
 /// `method: "sendBundle"` and `params: [[base64Tx, ...], { encoding: "base64" }]`.
 ///
 /// Landing is tracked via each transaction's **signature**
@@ -67,17 +57,14 @@ const _maxBundleSize = 5;
 /// Returns the signatures of every transaction in the bundle, in submission
 /// order. A failed on-chain transaction throws its transaction or instruction
 /// [SolanaError], including when its signature is confirmed or finalized.
-/// Regional HTTP endpoints throw [ArgumentError] unless
-/// [SendBundleOptions.allowInsecureHttpForTesting] is enabled in a non-release
-/// build. Use [SenderRegion.defaultRegion] for HTTPS.
 Future<List<String>> sendBundleWithSender(
   http.Client httpClient,
   JsonRpcClient rpcClient,
   List<SignedBundleTransaction> transactions, {
+  required SenderTarget senderTarget,
   SendBundleOptions options = const SendBundleOptions(),
   bool mevProtect = false,
 }) async {
-  final region = options.region ?? SenderRegion.defaultRegion;
   final effectiveMevProtect = options.mevProtect ?? mevProtect;
   final pollTimeoutMs = options.pollTimeoutMs ?? _defaultTimeoutMs;
   final pollIntervalMs = options.pollIntervalMs ?? _defaultPollMs;
@@ -100,12 +87,13 @@ Future<List<String>> sendBundleWithSender(
       .map((sig) => sig.toString())
       .toList(growable: false);
 
-  // Bundles always go through Sender Max — no `?swqos_only=true`.
+  // Bundles always go through Sender Max — no `swqos_only=true`.
   final response = await httpClient.post(
     Uri.parse(
       senderFastUrl(
-        region,
-        allowInsecureHttpForTesting: options.allowInsecureHttpForTesting,
+        apiKey: senderTarget.apiKey,
+        url: senderTarget.url,
+        swqosOnly: false,
         mevProtect: effectiveMevProtect,
       ),
     ),

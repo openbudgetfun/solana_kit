@@ -20,6 +20,7 @@ class HeliusConfig {
     this.mevProtect = false,
     this.parsedEventsUrl,
     this.parsedEventsTimeoutMs,
+    this.senderUrl,
   }) : _apiKey = SensitiveString(apiKey) {
     // Every Helius endpoint embeds the key in its URL, so an empty key is not
     // a degenerate case but a request that cannot succeed. Catching it here
@@ -55,6 +56,12 @@ class HeliusConfig {
   /// method works alongside this and wins when both are set.
   final int? parsedEventsTimeoutMs;
 
+  /// Sender endpoint override: the Sender helpers POST here instead of the
+  /// mainnet gateway, for example a proxy that adds `api-key` server-side
+  /// (upstream v5.0.0 #421). Must be an absolute URL. With it, the client's
+  /// API key is still appended when present. Sender stays mainnet-only.
+  final String? senderUrl;
+
   /// Whether to route transactions away from validators statistically linked
   /// to sandwich attacks.
   ///
@@ -89,15 +96,16 @@ class HeliusConfig {
   /// The Helius admin API base URL.
   String get adminBaseUrl => 'https://admin-api.helius.xyz/v0';
 
-  /// The Helius sender API base URL.
-  String get senderBaseUrl => switch (cluster) {
-    HeliusCluster.mainnet =>
-      'https://mainnet.helius-rpc.com/?api-key=$apiKey'
-          '${mevProtect ? '&mev-protect=true' : ''}',
-    HeliusCluster.devnet =>
-      'https://devnet.helius-rpc.com/?api-key=$apiKey'
-          '${mevProtect ? '&mev-protect=true' : ''}',
-  };
+  /// The Helius sender base URL: the mainnet gateway `/fast` with the API
+  /// key, or the [senderUrl] proxy (upstream v5.0.0 #421 — the regional
+  /// Sender hosts are closed to new users). Sender helpers on a devnet
+  /// client throw before sending; the URL is only reached on mainnet.
+  String get senderBaseUrl {
+    final base = senderUrl ?? 'https://mainnet.helius-rpc.com/fast';
+    final separator = base.contains('?') ? '&' : '?';
+    return '$base${separator}api-key=$apiKey'
+        '${mevProtect ? '&mev-protect=true' : ''}';
+  }
 
   /// The base URL for the mainnet-only Parsed Events REST API.
   String get parsedEventsBaseUrl =>

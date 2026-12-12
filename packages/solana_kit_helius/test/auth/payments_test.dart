@@ -139,6 +139,7 @@ void main() {
         _secretKey(),
         rpcClient: rpc,
         client: client,
+        apiKey: 'test-key',
       );
       expect(signature, 'sig123');
     });
@@ -153,6 +154,7 @@ void main() {
         'memo-1',
         rpcClient: rpc,
         client: client,
+        apiKey: 'test-key',
       );
       expect(signature, 'sig123');
     });
@@ -176,6 +178,7 @@ void main() {
         link,
         rpcClient: rpc,
         client: client,
+        apiKey: 'test-key',
       );
       expect(signature, 'sig123');
     });

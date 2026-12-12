@@ -3,25 +3,25 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:solana_kit_helius/src/transactions/sender.dart';
 
-/// Sends a base64 transaction to a regional Helius Sender `/fast` endpoint.
+/// POSTs a base64 transaction to Sender — the mainnet gateway
+/// (`https://mainnet.helius-rpc.com/fast` with the client's API key), or a
+/// proxy via [target]'s `url` (upstream v5.0.0 #421).
 ///
 /// `skipPreflight` is a caller-controlled passthrough (Sender no longer
 /// requires it to be `true`); it defaults to `true` for backward
-/// compatibility. `maxRetries` is fixed at 0.
-///
-/// {@macro helius-sender-transport}
+/// compatibility. `maxRetries` is fixed at 0. [swqosOnly] adds
+/// `swqos_only=true`, [mevProtect] adds `mev-protect=true`.
 Future<String> sendViaSender(
   String transaction, {
-  SenderRegion region = SenderRegion.defaultRegion,
+  required SenderTarget target,
   bool swqosOnly = false,
   bool skipPreflight = true,
   bool mevProtect = false,
-  bool allowInsecureHttpForTesting = false,
   http.Client? client,
 }) async {
   final fastUrl = senderFastUrl(
-    region,
-    allowInsecureHttpForTesting: allowInsecureHttpForTesting,
+    apiKey: target.apiKey,
+    url: target.url,
     swqosOnly: swqosOnly,
     mevProtect: mevProtect,
   );
