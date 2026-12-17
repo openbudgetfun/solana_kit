@@ -42,32 +42,24 @@ getGetAccountDataSizeInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'getAccountDataSize instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'getAccountDataSize instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (GetAccountDataSizeInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(21),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(21)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      GetAccountDataSizeInstructionData(),
-      newOffset,
-    );
+    return (GetAccountDataSizeInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {
@@ -107,9 +99,7 @@ Instruction getGetAccountDataSizeInstruction({
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: mint, role: AccountRole.readonly),
-    ],
+    accounts: [AccountMeta(address: mint, role: AccountRole.readonly)],
     data: getGetAccountDataSizeInstructionDataEncoder().encode(instructionData),
   );
 }

@@ -51,35 +51,25 @@ getDisableConfidentialCreditsInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'disableConfidentialCredits instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'disableConfidentialCredits instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (DisableConfidentialCreditsInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(27),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(10),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(27)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(10)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      DisableConfidentialCreditsInstructionData(),
-      newOffset,
-    );
+    return (DisableConfidentialCreditsInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

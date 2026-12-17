@@ -138,26 +138,20 @@ Decoder<Mint> getMintDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'mint account decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'mint account decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (Mint, int) readTopLevel(Uint8List bytes, int offset) {
     if (bytes.length - offset < 82) {
-      throw SolanaError(
-        SolanaErrorCode.codecsInvalidByteLength,
-        {
-          'codecDescription': 'mint discriminator',
-          'expected': 82,
-          'bytesLength': bytes.length - offset,
-        },
-      );
+      throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+        'codecDescription': 'mint discriminator',
+        'expected': 82,
+        'bytesLength': bytes.length - offset,
+      });
     }
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {

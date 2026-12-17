@@ -19,10 +19,9 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class UpdateGroupPointerInstructionData {
-  const UpdateGroupPointerInstructionData({
-    required this.groupAddress,
-  }) : discriminator = 40,
-       groupPointerDiscriminator = 1;
+  const UpdateGroupPointerInstructionData({required this.groupAddress})
+    : discriminator = 40,
+      groupPointerDiscriminator = 1;
 
   final int discriminator;
   final int groupPointerDiscriminator;
@@ -70,26 +69,19 @@ getUpdateGroupPointerInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'updateGroupPointer instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'updateGroupPointer instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (UpdateGroupPointerInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(40),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(1),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(40)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(1)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);

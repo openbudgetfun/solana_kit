@@ -42,32 +42,24 @@ getInitializeNonTransferableMintInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeNonTransferableMint instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeNonTransferableMint instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeNonTransferableMintInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(32),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(32)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      InitializeNonTransferableMintInstructionData(),
-      newOffset,
-    );
+    return (InitializeNonTransferableMintInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {
@@ -110,9 +102,7 @@ Instruction getInitializeNonTransferableMintInstruction({
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: mint, role: AccountRole.writable),
-    ],
+    accounts: [AccountMeta(address: mint, role: AccountRole.writable)],
     data: getInitializeNonTransferableMintInstructionDataEncoder().encode(
       instructionData,
     ),

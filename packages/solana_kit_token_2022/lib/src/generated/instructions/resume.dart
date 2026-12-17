@@ -47,32 +47,22 @@ Decoder<ResumeInstructionData> getResumeInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'resume instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'resume instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (ResumeInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(44),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(2),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(44)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(2)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      ResumeInstructionData(),
-      newOffset,
-    );
+    return (ResumeInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

@@ -258,12 +258,12 @@
       "path": ".repos/solana-foundation/solana-attestation-service",
       "url": "https://github.com/solana-foundation/solana-attestation-service",
       "ref": {
-        "type": "commit",
-        "value": "5b64cf09843d62ca800f7d73f8438ad3505de70e"
+        "type": "tag",
+        "value": "ts-client-v2.1.0"
       },
       "package": "solana_kit_attestation_service",
-      "notes": "Solana Attestation Service Shank IDL at idl/solana_attestation_service.json for Codama Dart generation",
-      "checkedCommit": "5b64cf09843d62ca800f7d73f8438ad3505de70e"
+      "notes": "Solana Attestation Service Codama IDL at idl/solana_attestation_service.json for Codama Dart generation",
+      "checkedCommit": "3164299aac2c74c4925aada8643cb4531b5dbb55"
     }
   ]
 }

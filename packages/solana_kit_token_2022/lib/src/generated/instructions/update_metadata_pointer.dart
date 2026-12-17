@@ -19,10 +19,9 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class UpdateMetadataPointerInstructionData {
-  const UpdateMetadataPointerInstructionData({
-    required this.metadataAddress,
-  }) : discriminator = 39,
-       metadataPointerDiscriminator = 1;
+  const UpdateMetadataPointerInstructionData({required this.metadataAddress})
+    : discriminator = 39,
+      metadataPointerDiscriminator = 1;
 
   final int discriminator;
   final int metadataPointerDiscriminator;
@@ -70,26 +69,19 @@ getUpdateMetadataPointerInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'updateMetadataPointer instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'updateMetadataPointer instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (UpdateMetadataPointerInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(39),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(1),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(39)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(1)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);

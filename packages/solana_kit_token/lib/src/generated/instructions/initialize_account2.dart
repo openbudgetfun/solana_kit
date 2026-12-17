@@ -16,9 +16,8 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class InitializeAccount2InstructionData {
-  const InitializeAccount2InstructionData({
-    required this.owner,
-  }) : discriminator = 16;
+  const InitializeAccount2InstructionData({required this.owner})
+    : discriminator = 16;
 
   final int discriminator;
   final Address owner;
@@ -48,32 +47,25 @@ getInitializeAccount2InstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeAccount2 instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeAccount2 instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeAccount2InstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(16),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(16)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
     return (
-      InitializeAccount2InstructionData(
-        owner: map['owner']! as Address,
-      ),
+      InitializeAccount2InstructionData(owner: map['owner']! as Address),
       newOffset,
     );
   }
@@ -114,9 +106,7 @@ Instruction getInitializeAccount2Instruction({
   required Address rent,
   required Address owner,
 }) {
-  final instructionData = InitializeAccount2InstructionData(
-    owner: owner,
-  );
+  final instructionData = InitializeAccount2InstructionData(owner: owner);
 
   return Instruction(
     programAddress: programAddress,

@@ -77,6 +77,9 @@ List<SchemaDataType> decodeSchemaLayout(Uint8List bytes) {
 /// Unicode code point, strings are u32-length-prefixed UTF-8, and every vec
 /// carries a u32 element count.
 ///
+/// Throws [ArgumentError] if field names repeat or their count differs
+/// from the layout. Each name must identify exactly one decoded value.
+///
 /// Encoding rejects maps whose keys do not exactly match the schema: a
 /// missing field would silently produce an attestation the program rejects,
 /// and an unknown field would be dropped from the blob without a trace.
@@ -90,6 +93,11 @@ Codec<AttestationData, AttestationData> getAttestationDataCodec(
     throw ArgumentError('Schema field names and layout do not match');
   }
 
+  final declared = fieldNames.toSet();
+  if (declared.length != fieldNames.length) {
+    throw ArgumentError('Schema field names must be unique');
+  }
+
   final fields = <(String, Encoder<Object?>, Decoder<Object?>)>[];
 
   for (var i = 0; i < fieldNames.length; i++) {
@@ -98,7 +106,7 @@ Codec<AttestationData, AttestationData> getAttestationDataCodec(
   }
 
   AttestationData alignWithSchema(Map<String, Object?> data) {
-    _requireSameKeys(data.keys, fieldNames);
+    _requireSameKeys(data.keys, declared);
 
     return AttestationData.from(data);
   }
@@ -123,16 +131,15 @@ Codec<AttestationData, AttestationData> getAttestationDataCodec(
 /// names.
 void _requireSameKeys(
   Iterable<String> keys,
-  List<String> fieldNames,
+  Set<String> declared,
 ) {
-  final declared = Set<String>.of(fieldNames);
   final provided = Set<String>.of(keys);
 
-  for (final name in fieldNames) {
+  for (final name in declared) {
     if (!provided.contains(name)) {
       throw ArgumentError(
         "Schema field '$name' is missing from the attestation data; "
-        'expected fields: ${fieldNames.join(', ')}',
+        'expected fields: ${declared.join(', ')}',
       );
     }
   }
@@ -141,7 +148,7 @@ void _requireSameKeys(
     if (!declared.contains(key)) {
       throw ArgumentError(
         "Unknown attestation data field '$key'; "
-        'the schema declares: ${fieldNames.join(', ')}',
+        'the schema declares: ${declared.join(', ')}',
       );
     }
   }

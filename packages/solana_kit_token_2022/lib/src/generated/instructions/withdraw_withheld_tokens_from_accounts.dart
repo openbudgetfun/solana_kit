@@ -57,27 +57,20 @@ getWithdrawWithheldTokensFromAccountsInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription':
-            'withdrawWithheldTokensFromAccounts instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription':
+          'withdrawWithheldTokensFromAccounts instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (WithdrawWithheldTokensFromAccountsInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(26),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(3),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(26)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(3)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);

@@ -53,23 +53,18 @@ getInitializeMintCloseAuthorityInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeMintCloseAuthority instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeMintCloseAuthority instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeMintCloseAuthorityInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(25),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(25)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
@@ -126,9 +121,7 @@ Instruction getInitializeMintCloseAuthorityInstruction({
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: mint, role: AccountRole.writable),
-    ],
+    accounts: [AccountMeta(address: mint, role: AccountRole.writable)],
     data: getInitializeMintCloseAuthorityInstructionDataEncoder().encode(
       instructionData,
     ),

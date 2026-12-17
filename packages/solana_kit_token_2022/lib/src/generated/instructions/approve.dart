@@ -16,9 +16,7 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class ApproveInstructionData {
-  const ApproveInstructionData({
-    required this.amount,
-  }) : discriminator = 4;
+  const ApproveInstructionData({required this.amount}) : discriminator = 4;
 
   final int discriminator;
   final BigInt amount;
@@ -46,29 +44,22 @@ Decoder<ApproveInstructionData> getApproveInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'approve instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'approve instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (ApproveInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(4),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(4)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
     return (
-      ApproveInstructionData(
-        amount: map['amount']! as BigInt,
-      ),
+      ApproveInstructionData(amount: map['amount']! as BigInt),
       newOffset,
     );
   }
@@ -111,9 +102,7 @@ Instruction getApproveInstruction({
   required BigInt amount,
   bool ownerIsSigner = true,
 }) {
-  final instructionData = ApproveInstructionData(
-    amount: amount,
-  );
+  final instructionData = ApproveInstructionData(amount: amount);
 
   return Instruction(
     programAddress: programAddress,

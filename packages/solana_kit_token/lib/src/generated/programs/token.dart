@@ -16,11 +16,7 @@ export 'package:solana_kit_addresses/solana_kit_addresses.dart'
     show tokenProgramAddress;
 
 /// Known accounts for the Token program.
-enum TokenAccount {
-  mint,
-  token,
-  multisig,
-}
+enum TokenAccount { mint, token, multisig }
 
 /// Known instructions for the Token program.
 enum TokenInstruction {
@@ -55,9 +51,7 @@ enum TokenInstruction {
 }
 
 /// Identifies the type of a Token instruction.
-TokenInstruction identifyTokenInstruction(
-  Uint8List data,
-) {
+TokenInstruction identifyTokenInstruction(Uint8List data) {
   if (containsBytes(data, getU8Encoder().encode(0), 0)) {
     return TokenInstruction.initializeMint;
   }
@@ -143,13 +137,10 @@ TokenInstruction identifyTokenInstruction(
     return TokenInstruction.batch;
   }
 
-  throw SolanaError(
-    SolanaErrorCode.programClientsFailedToIdentifyInstruction,
-    {
-      'instructionData': data,
-      'programName': 'token',
-    },
-  );
+  throw SolanaError(SolanaErrorCode.programClientsFailedToIdentifyInstruction, {
+    'instructionData': data,
+    'programName': 'token',
+  });
 }
 
 /// A parsed instruction from the Token program.
@@ -378,12 +369,8 @@ final class ParsedBatch extends ParsedTokenInstruction {
 }
 
 /// Parses a Token instruction.
-ParsedTokenInstruction parseTokenInstruction(
-  Instruction instruction,
-) {
-  return switch (identifyTokenInstruction(
-    instruction.data ?? Uint8List(0),
-  )) {
+ParsedTokenInstruction parseTokenInstruction(Instruction instruction) {
+  return switch (identifyTokenInstruction(instruction.data ?? Uint8List(0))) {
     TokenInstruction.initializeMint => ParsedInitializeMint(
       data: parseInitializeMintInstruction(instruction),
     ),

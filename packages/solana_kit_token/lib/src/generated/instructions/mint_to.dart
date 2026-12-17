@@ -16,9 +16,7 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class MintToInstructionData {
-  const MintToInstructionData({
-    required this.amount,
-  }) : discriminator = 7;
+  const MintToInstructionData({required this.amount}) : discriminator = 7;
 
   final int discriminator;
   final BigInt amount;
@@ -46,31 +44,21 @@ Decoder<MintToInstructionData> getMintToInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'mintTo instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'mintTo instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (MintToInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(7),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(7)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      MintToInstructionData(
-        amount: map['amount']! as BigInt,
-      ),
-      newOffset,
-    );
+    return (MintToInstructionData(amount: map['amount']! as BigInt), newOffset);
   }
 
   return switch (structDecoder) {
@@ -111,9 +99,7 @@ Instruction getMintToInstruction({
   required BigInt amount,
   bool mintAuthorityIsSigner = true,
 }) {
-  final instructionData = MintToInstructionData(
-    amount: amount,
-  );
+  final instructionData = MintToInstructionData(amount: amount);
 
   return Instruction(
     programAddress: programAddress,

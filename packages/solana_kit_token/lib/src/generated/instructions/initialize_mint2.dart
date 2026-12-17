@@ -63,23 +63,18 @@ getInitializeMint2InstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeMint2 instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeMint2 instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeMint2InstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(20),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(20)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
@@ -139,9 +134,7 @@ Instruction getInitializeMint2Instruction({
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: mint, role: AccountRole.writable),
-    ],
+    accounts: [AccountMeta(address: mint, role: AccountRole.writable)],
     data: getInitializeMint2InstructionDataEncoder().encode(instructionData),
   );
 }

@@ -83,15 +83,12 @@ getUpdateTokenMetadataUpdateAuthorityInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription':
-            'updateTokenMetadataUpdateAuthority instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription':
+          'updateTokenMetadataUpdateAuthority instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (UpdateTokenMetadataUpdateAuthorityInstructionData, int) readTopLevel(

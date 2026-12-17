@@ -16,9 +16,7 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class BurnInstructionData {
-  const BurnInstructionData({
-    required this.amount,
-  }) : discriminator = 8;
+  const BurnInstructionData({required this.amount}) : discriminator = 8;
 
   final int discriminator;
   final BigInt amount;
@@ -46,31 +44,21 @@ Decoder<BurnInstructionData> getBurnInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'burn instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'burn instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (BurnInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(8),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(8)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      BurnInstructionData(
-        amount: map['amount']! as BigInt,
-      ),
-      newOffset,
-    );
+    return (BurnInstructionData(amount: map['amount']! as BigInt), newOffset);
   }
 
   return switch (structDecoder) {
@@ -110,9 +98,7 @@ Instruction getBurnInstruction({
   required BigInt amount,
   bool authorityIsSigner = true,
 }) {
-  final instructionData = BurnInstructionData(
-    amount: amount,
-  );
+  final instructionData = BurnInstructionData(amount: amount);
 
   return Instruction(
     programAddress: programAddress,

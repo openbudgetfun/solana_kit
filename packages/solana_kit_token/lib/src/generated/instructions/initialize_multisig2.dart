@@ -16,9 +16,8 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class InitializeMultisig2InstructionData {
-  const InitializeMultisig2InstructionData({
-    required this.m,
-  }) : discriminator = 19;
+  const InitializeMultisig2InstructionData({required this.m})
+    : discriminator = 19;
 
   final int discriminator;
   final int m;
@@ -48,34 +47,24 @@ getInitializeMultisig2InstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeMultisig2 instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeMultisig2 instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeMultisig2InstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(19),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(19)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      InitializeMultisig2InstructionData(
-        m: map['m']! as int,
-      ),
-      newOffset,
-    );
+    return (InitializeMultisig2InstructionData(m: map['m']! as int), newOffset);
   }
 
   return switch (structDecoder) {
@@ -112,15 +101,11 @@ Instruction getInitializeMultisig2Instruction({
   required Address multisig,
   required int m,
 }) {
-  final instructionData = InitializeMultisig2InstructionData(
-    m: m,
-  );
+  final instructionData = InitializeMultisig2InstructionData(m: m);
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: multisig, role: AccountRole.writable),
-    ],
+    accounts: [AccountMeta(address: multisig, role: AccountRole.writable)],
     data: getInitializeMultisig2InstructionDataEncoder().encode(
       instructionData,
     ),

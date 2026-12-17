@@ -40,32 +40,24 @@ Decoder<FreezeAccountInstructionData> getFreezeAccountInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'freezeAccount instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'freezeAccount instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (FreezeAccountInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(10),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(10)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      FreezeAccountInstructionData(),
-      newOffset,
-    );
+    return (FreezeAccountInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

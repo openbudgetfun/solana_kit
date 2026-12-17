@@ -72,9 +72,7 @@ final class ExtensionTransferFeeConfig extends Extension {
 }
 
 final class ExtensionTransferFeeAmount extends Extension {
-  const ExtensionTransferFeeAmount({
-    required this.withheldAmount,
-  });
+  const ExtensionTransferFeeAmount({required this.withheldAmount});
 
   final BigInt withheldAmount;
 
@@ -93,9 +91,7 @@ final class ExtensionTransferFeeAmount extends Extension {
 }
 
 final class ExtensionMintCloseAuthority extends Extension {
-  const ExtensionMintCloseAuthority({
-    required this.closeAuthority,
-  });
+  const ExtensionMintCloseAuthority({required this.closeAuthority});
 
   final Address closeAuthority;
 
@@ -212,9 +208,7 @@ final class ExtensionConfidentialTransferAccount extends Extension {
 }
 
 final class ExtensionDefaultAccountState extends Extension {
-  const ExtensionDefaultAccountState({
-    required this.state,
-  });
+  const ExtensionDefaultAccountState({required this.state});
 
   final AccountState state;
 
@@ -245,9 +239,7 @@ final class ExtensionImmutableOwner extends Extension {
 }
 
 final class ExtensionMemoTransfer extends Extension {
-  const ExtensionMemoTransfer({
-    required this.requireIncomingTransferMemos,
-  });
+  const ExtensionMemoTransfer({required this.requireIncomingTransferMemos});
 
   final bool requireIncomingTransferMemos;
 
@@ -319,9 +311,7 @@ final class ExtensionInterestBearingConfig extends Extension {
 }
 
 final class ExtensionCpiGuard extends Extension {
-  const ExtensionCpiGuard({
-    required this.lockCpi,
-  });
+  const ExtensionCpiGuard({required this.lockCpi});
 
   final bool lockCpi;
 
@@ -338,9 +328,7 @@ final class ExtensionCpiGuard extends Extension {
 }
 
 final class ExtensionPermanentDelegate extends Extension {
-  const ExtensionPermanentDelegate({
-    required this.delegate,
-  });
+  const ExtensionPermanentDelegate({required this.delegate});
 
   final Address delegate;
 
@@ -396,9 +384,7 @@ final class ExtensionTransferHook extends Extension {
 }
 
 final class ExtensionTransferHookAccount extends Extension {
-  const ExtensionTransferHookAccount({
-    required this.transferring,
-  });
+  const ExtensionTransferHookAccount({required this.transferring});
 
   final bool transferring;
 
@@ -452,9 +438,7 @@ final class ExtensionConfidentialTransferFee extends Extension {
 }
 
 final class ExtensionConfidentialTransferFeeAmount extends Extension {
-  const ExtensionConfidentialTransferFeeAmount({
-    required this.withheldAmount,
-  });
+  const ExtensionConfidentialTransferFeeAmount({required this.withheldAmount});
 
   final EncryptedBalance withheldAmount;
 
@@ -748,9 +732,7 @@ final class ExtensionPausableAccount extends Extension {
 }
 
 final class ExtensionPermissionedBurn extends Extension {
-  const ExtensionPermissionedBurn({
-    required this.authority,
-  });
+  const ExtensionPermissionedBurn({required this.authority});
 
   final Address? authority;
 

@@ -51,35 +51,25 @@ getDisableHarvestToMintInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'disableHarvestToMint instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'disableHarvestToMint instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (DisableHarvestToMintInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(37),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(5),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(37)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(5)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      DisableHarvestToMintInstructionData(),
-      newOffset,
-    );
+    return (DisableHarvestToMintInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

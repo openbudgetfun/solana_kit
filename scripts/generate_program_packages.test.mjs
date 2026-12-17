@@ -34,13 +34,13 @@ async function runGenerator(t, { check = true, generated = "fresh", existing = "
 
   const fsMock = mock.module("fs", {
     namedExports: {
+      cpSync: (src, dest, ...args) => fs.cpSync(mapPath(src), mapPath(dest), ...args),
       existsSync: file => fs.existsSync(mapPath(file)),
       mkdtempSync: (prefix, ...args) => fs.mkdtempSync(prefix, ...args),
       readFileSync: (file, ...args) => fs.readFileSync(mapPath(file), ...args),
       readdirSync: (file, ...args) => fs.readdirSync(mapPath(file), ...args),
       rmSync: (file, ...args) => fs.rmSync(mapPath(file), ...args),
       statSync: (file, ...args) => fs.statSync(mapPath(file), ...args),
-      writeFileSync: (file, ...args) => fs.writeFileSync(mapPath(file), ...args),
     },
   });
   const osMock = mock.module("os", { namedExports: { tmpdir: () => privateTmp } });
@@ -64,8 +64,9 @@ async function runGenerator(t, { check = true, generated = "fresh", existing = "
   });
   const nodesMock = mock.module(join(rendererDir, "node_modules/@codama/nodes/dist/index.node.mjs"), {
     namedExports: Object.fromEntries([
-      "accountNode", "definedTypeLinkNode", "definedTypeNode", "instructionArgumentNode",
-      "numberTypeNode", "structFieldTypeNode", "structTypeNode",
+      "accountNode", "arrayTypeNode", "definedTypeLinkNode", "definedTypeNode",
+      "enumEmptyVariantTypeNode", "enumTypeNode", "instructionArgumentNode",
+      "numberTypeNode", "prefixedCountNode", "structFieldTypeNode", "structTypeNode",
     ].map(name => [name, (...args) => ({ kind: name, args })])),
   });
   t.after(() => {

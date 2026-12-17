@@ -16,19 +16,17 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class EmitTokenMetadataInstructionData {
-  EmitTokenMetadataInstructionData({
-    required this.start,
-    required this.end,
-  }) : discriminator = Uint8List.fromList([
-         0xfa,
-         0xa6,
-         0xb4,
-         0xfa,
-         0x0d,
-         0x0c,
-         0xb8,
-         0x46,
-       ]);
+  EmitTokenMetadataInstructionData({required this.start, required this.end})
+    : discriminator = Uint8List.fromList([
+        0xfa,
+        0xa6,
+        0xb4,
+        0xfa,
+        0x0d,
+        0x0c,
+        0xb8,
+        0x46,
+      ]);
 
   final Uint8List discriminator;
   final BigInt? start;
@@ -84,14 +82,11 @@ getEmitTokenMetadataInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'emitTokenMetadata instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'emitTokenMetadata instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (EmitTokenMetadataInstructionData, int) readTopLevel(
@@ -159,9 +154,7 @@ Instruction getEmitTokenMetadataInstruction({
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: metadata, role: AccountRole.readonly),
-    ],
+    accounts: [AccountMeta(address: metadata, role: AccountRole.readonly)],
     data: getEmitTokenMetadataInstructionDataEncoder().encode(instructionData),
   );
 }

@@ -153,26 +153,20 @@ Decoder<Token> getTokenDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'token account decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'token account decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (Token, int) readTopLevel(Uint8List bytes, int offset) {
     if (bytes.length - offset < 165) {
-      throw SolanaError(
-        SolanaErrorCode.codecsInvalidByteLength,
-        {
-          'codecDescription': 'token discriminator',
-          'expected': 165,
-          'bytesLength': bytes.length - offset,
-        },
-      );
+      throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+        'codecDescription': 'token discriminator',
+        'expected': 165,
+        'bytesLength': bytes.length - offset,
+      });
     }
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {

@@ -17,11 +17,7 @@ export 'package:solana_kit_addresses/solana_kit_addresses.dart'
     show token2022ProgramAddress;
 
 /// Known accounts for the Token2022 program.
-enum Token2022Account {
-  mint,
-  token,
-  multisig,
-}
+enum Token2022Account { mint, token, multisig }
 
 /// Known instructions for the Token2022 program.
 enum Token2022Instruction {
@@ -128,9 +124,7 @@ enum Token2022Instruction {
 }
 
 /// Identifies the type of a Token2022 instruction.
-Token2022Instruction identifyToken2022Instruction(
-  Uint8List data,
-) {
+Token2022Instruction identifyToken2022Instruction(Uint8List data) {
   if (containsBytes(data, getU8Encoder().encode(0), 0)) {
     return Token2022Instruction.initializeMint;
   }
@@ -566,13 +560,10 @@ Token2022Instruction identifyToken2022Instruction(
     return Token2022Instruction.batch;
   }
 
-  throw SolanaError(
-    SolanaErrorCode.programClientsFailedToIdentifyInstruction,
-    {
-      'instructionData': data,
-      'programName': 'token2022',
-    },
-  );
+  throw SolanaError(SolanaErrorCode.programClientsFailedToIdentifyInstruction, {
+    'instructionData': data,
+    'programName': 'token2022',
+  });
 }
 
 /// A parsed instruction from the Token2022 program.
@@ -1431,9 +1422,7 @@ final class ParsedBatch extends ParsedToken2022Instruction {
 }
 
 /// Parses a Token2022 instruction.
-ParsedToken2022Instruction parseToken2022Instruction(
-  Instruction instruction,
-) {
+ParsedToken2022Instruction parseToken2022Instruction(Instruction instruction) {
   return switch (identifyToken2022Instruction(
     instruction.data ?? Uint8List(0),
   )) {
