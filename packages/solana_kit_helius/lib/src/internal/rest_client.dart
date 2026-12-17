@@ -12,22 +12,37 @@ import 'package:solana_kit_helius/src/internal/redact_url.dart';
 /// on failure.
 class RestClient {
   /// Creates a RestClient for the given base URL and HTTP client.
-  RestClient({required this.baseUrl, required this._client});
+  RestClient({
+    required this.baseUrl,
+    required this._client,
+    this.requireApiKey = false,
+  });
 
   /// Base URL for the REST API endpoint.
   final String baseUrl;
   final http.Client _client;
+
+  /// When true, rejects all REST calls with
+  /// [SolanaErrorCode.heliusApiKeyRequired] before any network request.
+  final bool requireApiKey;
 
   static const _jsonHeaders = {
     'accept': 'application/json',
     'content-type': 'application/json; charset=utf-8',
   };
 
+  void _assertApiKey() {
+    if (requireApiKey) {
+      throw SolanaError(SolanaErrorCode.heliusApiKeyRequired);
+    }
+  }
+
   /// Sends a GET request to [path] with optional [queryParameters].
   Future<Object?> get(
     String path, {
     Map<String, String>? queryParameters,
   }) async {
+    _assertApiKey();
     final uri = _buildUri(path, queryParameters);
     final response = await sendHeliusRequest(
       uri,
@@ -38,7 +53,14 @@ class RestClient {
 
   /// Sends a POST request to [path] with an optional JSON [body].
   Future<Object?> post(String path, {Object? body}) async {
+    _assertApiKey();
     final uri = _buildUri(path);
+    return postUri(uri, body: body);
+  }
+
+  /// Sends a POST request directly to [uri] with an optional JSON [body].
+  Future<Object?> postUri(Uri uri, {Object? body}) async {
+    _assertApiKey();
     final response = await sendHeliusRequest(
       uri,
       () => _client.post(
@@ -53,6 +75,7 @@ class RestClient {
 
   /// Sends a PUT request to [path] with an optional JSON [body].
   Future<Object?> put(String path, {Object? body}) async {
+    _assertApiKey();
     final uri = _buildUri(path);
     final response = await sendHeliusRequest(
       uri,
@@ -68,6 +91,7 @@ class RestClient {
 
   /// Sends a PATCH request to [path] with an optional JSON [body].
   Future<Object?> patch(String path, {Object? body}) async {
+    _assertApiKey();
     final uri = _buildUri(path);
     final response = await sendHeliusRequest(
       uri,
@@ -83,6 +107,7 @@ class RestClient {
 
   /// Sends a DELETE request to [path].
   Future<Object?> delete(String path) async {
+    _assertApiKey();
     final uri = _buildUri(path);
     final response = await sendHeliusRequest(
       uri,
@@ -129,6 +154,6 @@ class RestClient {
     }
 
     if (response.body.isEmpty) return null;
-    return jsonDecode(response.body);
+    return decodeJsonRedacted(response.body);
   }
 }

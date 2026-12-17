@@ -8,7 +8,7 @@ import 'package:test/test.dart';
 void main() {
   group('WalletClient.getIdentity', () {
     test(
-      'sends GET to /v0/addresses/{addr}/identity and deserializes',
+      'sends GET to /v0/addresses/{addr}/identity and deserializes v5 payload',
       () async {
         final client = MockClient((request) async {
           expect(request.method, 'GET');
@@ -16,9 +16,11 @@ void main() {
           expect(request.url.queryParameters['api-key'], isNotEmpty);
           return http.Response(
             jsonEncode(<String, Object?>{
-              'name': 'Alice',
-              'domain': 'alice.sol',
-              'socials': <String, Object?>{},
+              'address': 'HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664',
+              'type': 'exchange',
+              'name': 'Binance 1',
+              'category': 'Centralized Exchange',
+              'tags': ['Centralized Exchange'],
             }),
             200,
             headers: {'content-type': 'application/json'},
@@ -34,11 +36,74 @@ void main() {
           const GetIdentityRequest(address: 'wallet-addr'),
         );
 
-        expect(identity.name, 'Alice');
-        expect(identity.domain, 'alice.sol');
-        expect(identity.socials, isA<Map<String, Object?>>());
+        expect(
+          identity.address,
+          'HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664',
+        );
+        expect(identity.type, 'exchange');
+        expect(identity.name, 'Binance 1');
+        expect(identity.category, 'Centralized Exchange');
+        expect(identity.tags, ['Centralized Exchange']);
+        expect(identity.socials, isEmpty);
       },
     );
+
+    test('preserves legacy socials/domain/pfpUrl profile payloads', () async {
+      final client = MockClient((request) async {
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'name': 'Alice',
+            'pfpUrl': 'https://example.com/alice.png',
+            'domain': 'alice.sol',
+            'socials': <String, Object?>{'twitter': '@alice'},
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+
+      final helius = createHelius(
+        HeliusConfig(apiKey: 'test-key'),
+        client: client,
+      );
+
+      final identity = await helius.wallet.getIdentity(
+        const GetIdentityRequest(address: 'wallet-addr'),
+      );
+
+      expect(identity.name, 'Alice');
+      expect(identity.pfpUrl, 'https://example.com/alice.png');
+      expect(identity.domain, 'alice.sol');
+      expect(identity.socials, {'twitter': '@alice'});
+      expect(identity.tags, isEmpty);
+    });
+
+    test('throws on malformed identity response payload', () async {
+      final client = MockClient((request) async {
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'address': 'HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664',
+            'type': 'exchange',
+            'name': 'Binance 1',
+            'tags': ['valid', 123],
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+
+      final helius = createHelius(
+        HeliusConfig(apiKey: 'test-key'),
+        client: client,
+      );
+
+      await expectLater(
+        helius.wallet.getIdentity(
+          const GetIdentityRequest(address: 'wallet-addr'),
+        ),
+        throwsFormatException,
+      );
+    });
 
     test('throws on HTTP error', () async {
       final client = MockClient((request) async {

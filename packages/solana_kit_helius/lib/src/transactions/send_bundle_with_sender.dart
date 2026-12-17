@@ -3,7 +3,9 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:solana_kit_errors/solana_kit_errors.dart';
+import 'package:solana_kit_helius/src/internal/http_request.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
+import 'package:solana_kit_helius/src/internal/redact_url.dart';
 import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_transactions/solana_kit_transactions.dart';
 
@@ -14,21 +16,10 @@ typedef SignedBundleTransaction = Transaction;
 class SendBundleOptions {
   /// Creates send-bundle options.
   const SendBundleOptions({
-    this.region,
-    this.allowInsecureHttpForTesting = false,
     this.mevProtect,
     this.pollTimeoutMs,
     this.pollIntervalMs,
   });
-
-  /// Sender region to route through. Defaults to `SenderRegion.defaultRegion`.
-  final SenderRegion? region;
-
-  /// Allows HTTP regional endpoints only for controlled non-release tests.
-  ///
-  /// Signed transactions are exposed to network observers. Release builds
-  /// reject HTTP endpoints regardless of this flag.
-  final bool allowInsecureHttpForTesting;
 
   /// Routes transactions away from validators statistically linked to
   /// sandwich attacks.
@@ -57,8 +48,9 @@ const _maxBundleSize = 5;
 /// tips on your behalf. Do **not** add a separate pathway-specific tip or set
 /// a pathway-region header.
 ///
-/// Bundles are submitted to the Sender endpoint
-/// (`https://sender.helius-rpc.com/fast` and regional hosts) with
+/// Bundles are submitted to the Sender endpoint (the mainnet gateway
+/// `https://mainnet.helius-rpc.com/fast` with the client's API key, or a
+/// proxy via [senderTarget]'s `url` — upstream v5.0.0 #421) with
 /// `method: "sendBundle"` and `params: [[base64Tx, ...], { encoding: "base64" }]`.
 ///
 /// Landing is tracked via each transaction's **signature**
@@ -67,20 +59,28 @@ const _maxBundleSize = 5;
 /// Returns the signatures of every transaction in the bundle, in submission
 /// order. A failed on-chain transaction throws its transaction or instruction
 /// [SolanaError], including when its signature is confirmed or finalized.
-/// Regional HTTP endpoints throw [ArgumentError] unless
-/// [SendBundleOptions.allowInsecureHttpForTesting] is enabled in a non-release
-/// build. Use [SenderRegion.defaultRegion] for HTTPS.
 Future<List<String>> sendBundleWithSender(
   http.Client httpClient,
   JsonRpcClient rpcClient,
   List<SignedBundleTransaction> transactions, {
+  required SenderTarget senderTarget,
   SendBundleOptions options = const SendBundleOptions(),
   bool mevProtect = false,
 }) async {
-  final region = options.region ?? SenderRegion.defaultRegion;
   final effectiveMevProtect = options.mevProtect ?? mevProtect;
   final pollTimeoutMs = options.pollTimeoutMs ?? _defaultTimeoutMs;
   final pollIntervalMs = options.pollIntervalMs ?? _defaultPollMs;
+
+  // Validate the target URL before encoding transactions or touching the
+  // network (bundles always go through Sender Max — no `swqos_only=true`).
+  final senderUri = Uri.parse(
+    senderFastUrl(
+      apiKey: senderTarget.apiKey,
+      url: senderTarget.url,
+      swqosOnly: false,
+      mevProtect: effectiveMevProtect,
+    ),
+  );
 
   if (transactions.isEmpty) {
     throw ArgumentError('Bundle must contain at least one transaction');
@@ -100,37 +100,36 @@ Future<List<String>> sendBundleWithSender(
       .map((sig) => sig.toString())
       .toList(growable: false);
 
-  // Bundles always go through Sender Max — no `?swqos_only=true`.
-  final response = await httpClient.post(
-    Uri.parse(
-      senderFastUrl(
-        region,
-        allowInsecureHttpForTesting: options.allowInsecureHttpForTesting,
-        mevProtect: effectiveMevProtect,
-      ),
+  final response = await sendHeliusRequest(
+    senderUri,
+    () => httpClient.post(
+      senderUri,
+      headers: {'Content-Type': 'application/json'},
+      body: jsonEncode(<String, Object?>{
+        'jsonrpc': '2.0',
+        'id': DateTime.now().millisecondsSinceEpoch.toString(),
+        'method': 'sendBundle',
+        'params': [
+          encoded,
+          {'encoding': 'base64'},
+        ],
+      }),
     ),
-    headers: {'Content-Type': 'application/json'},
-    body: jsonEncode(<String, Object?>{
-      'jsonrpc': '2.0',
-      'id': DateTime.now().millisecondsSinceEpoch.toString(),
-      'method': 'sendBundle',
-      'params': [
-        encoded,
-        {'encoding': 'base64'},
-      ],
-    }),
   );
 
   if (response.statusCode != 200) {
+    final redacted = redactUrlCredentials(response.body);
     throw StateError(
       'Sender bundle HTTP ${response.statusCode}: '
-      '${response.body.length > 200 ? response.body.substring(0, 200) : response.body}',
+      '${redacted.length > 200 ? redacted.substring(0, 200) : redacted}',
     );
   }
 
-  final body = jsonDecode(response.body);
+  final body = decodeJsonRedacted(response.body);
   if (body is Map<String, Object?> && body['error'] != null) {
-    throw StateError('Sender bundle error: ${body['error']}');
+    throw StateError(
+      'Sender bundle error: ${redactUrlCredentials('${body['error']}')}',
+    );
   }
 
   // The result (bundle id, etc.) is intentionally ignored — landing is

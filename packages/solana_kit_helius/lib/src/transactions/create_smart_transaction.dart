@@ -128,30 +128,41 @@ Future<SmartTransaction> txCreateSmartTransaction(
   );
   final accountKeys = _collectAccountKeys(draft.feePayer, userInstructions);
 
-  final estimate = await txGetComputeUnits(
-    rpcClient,
-    CreateSmartTransactionInput(
-      instructions: userInstructions,
-      signers: input.signers,
-      feePayer: draft.feePayer,
-      computeUnitLimit: input.computeUnitLimit,
-      computeUnitPrice: input.computeUnitPrice,
-      lookupTableAddresses: input.lookupTableAddresses,
+  // Upstream v5.0.0 #414: run the simulation, priority fee estimate, and
+  // blockhash fetch concurrently instead of four RPC calls in a row. The
+  // trade-off: a failed simulation also spends the fee estimate and the
+  // blockhash call, and the final blockhash is fetched alongside the
+  // simulation rather than after it (well within its validity window).
+  final results = await Future.wait(<Future<Object?>>[
+    txGetComputeUnits(
+      rpcClient,
+      CreateSmartTransactionInput(
+        instructions: userInstructions,
+        signers: input.signers,
+        feePayer: draft.feePayer,
+        computeUnitLimit: input.computeUnitLimit,
+        computeUnitPrice: input.computeUnitPrice,
+        lookupTableAddresses: input.lookupTableAddresses,
+      ),
     ),
-  );
+    priorityFeeGetEstimate(
+      rpcClient,
+      GetPriorityFeeEstimateRequest(
+        accountKeys: accountKeys,
+        options: const PriorityFeeOptions(recommended: true),
+      ),
+    ),
+    rpcClient.call('getLatestBlockhash'),
+  ]);
+  final estimate = results[0]! as ComputeUnitsEstimate;
+  final feeEstimate = results[1]! as GetPriorityFeeEstimateResponse;
+  final latestValue =
+      ((results[2]! as Map<String, Object?>)['value']!) as Map<String, Object?>;
 
   // An explicit limit wins over the estimate; otherwise the simulated value is
   // buffered so a transaction that under-reports still lands.
   final computeUnits =
       input.computeUnitLimit ?? bufferComputeUnits(estimate.units);
-
-  final feeEstimate = await priorityFeeGetEstimate(
-    rpcClient,
-    GetPriorityFeeEstimateRequest(
-      accountKeys: accountKeys,
-      options: const PriorityFeeOptions(recommended: true),
-    ),
-  );
 
   final recommendedFee = feeEstimate.priorityFeeEstimate;
 
@@ -167,10 +178,6 @@ Future<SmartTransaction> txCreateSmartTransaction(
       units: computeUnits,
     ),
   );
-
-  final latest = await rpcClient.call('getLatestBlockhash');
-  final latestValue =
-      (latest! as Map<String, Object?>)['value']! as Map<String, Object?>;
 
   return SmartTransaction(
     blockhash: latestValue['blockhash']! as String,

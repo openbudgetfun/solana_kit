@@ -29,11 +29,11 @@
       "url": "https://github.com/helius-labs/helius-sdk",
       "ref": {
         "type": "tag",
-        "value": "v4.0.0"
+        "value": "v5.0.0"
       },
       "package": "solana_kit_helius",
       "notes": "Helius SDK reference; release tag has no GitHub Release object, so the tag itself is the pin",
-      "checkedCommit": "022dbf028f9e3043297ce19af093aaf5854d998b"
+      "checkedCommit": "83a0ae6ed1404d64ae109642293b628890b4fc69"
     },
     {
       "name": "mobile-wallet-adapter",

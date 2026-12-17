@@ -18,6 +18,7 @@ class HeliusWebSocket {
     required this.url,
     this.allowInsecureWs = false,
     this.allowPrivateHosts = false,
+    this.requireApiKey = false,
   });
 
   /// The Helius WebSocket endpoint URL.
@@ -34,6 +35,10 @@ class HeliusWebSocket {
   /// Defaults to `false`. Enable this only for controlled local development.
   /// Hostnames are not DNS-resolved by this best-effort SSRF protection.
   final bool allowPrivateHosts;
+
+  /// When true, rejects [connect] with [SolanaErrorCode.heliusApiKeyRequired]
+  /// before opening a socket.
+  final bool requireApiKey;
 
   WebSocketChannel? _channel;
   // The WebSocket stream subscription is cancelled by close() and _onDone().
@@ -56,6 +61,9 @@ class HeliusWebSocket {
   ///
   /// Must be called before [subscribe]. Throws if the connection fails.
   Future<void> connect() async {
+    if (requireApiKey) {
+      throw SolanaError(SolanaErrorCode.heliusApiKeyRequired);
+    }
     if (_isConnected) return;
 
     final uri = _validateAndNormalizeWebSocketUrl(

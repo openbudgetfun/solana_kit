@@ -1,4 +1,5 @@
 import 'package:http/http.dart' as http;
+import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_helius/src/admin/admin_client.dart';
 import 'package:solana_kit_helius/src/auth/auth_client.dart';
 import 'package:solana_kit_helius/src/das/das_client.dart';
@@ -10,6 +11,7 @@ import 'package:solana_kit_helius/src/parsed_events/parsed_events_client.dart';
 import 'package:solana_kit_helius/src/priority_fee/priority_fee_client.dart';
 import 'package:solana_kit_helius/src/rpc_v2/rpc_v2_client.dart';
 import 'package:solana_kit_helius/src/staking/staking_client.dart';
+import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_helius/src/transactions/transactions_client.dart';
 import 'package:solana_kit_helius/src/types/enums.dart';
 import 'package:solana_kit_helius/src/wallet/wallet_client.dart';
@@ -25,19 +27,40 @@ import 'package:solana_kit_rpc_spec/solana_kit_rpc_spec.dart';
 /// Optionally pass an [http.Client] via [client] for testability.
 HeliusClient createHelius(HeliusConfig config, {http.Client? client}) {
   final effectiveClient = client ?? http.Client();
-  final rpcClient = JsonRpcClient(url: config.rpcUrl, client: effectiveClient);
+  final hasApiKey = config.hasApiKey;
+  final rpcUrl = hasApiKey
+      ? config.rpcUrl
+      : 'https://${config.cluster.value}.helius-rpc.com/';
+  final wsUrl = hasApiKey
+      ? config.wsUrl
+      : 'wss://${config.cluster.value}.helius-rpc.com/';
+  final rpcClient = JsonRpcClient(
+    url: rpcUrl,
+    client: effectiveClient,
+    requireApiKey: !hasApiKey,
+  );
   final restClient = RestClient(
     baseUrl: config.restBaseUrl,
     client: effectiveClient,
+    requireApiKey: !hasApiKey,
   );
+  // Sender helpers resolve their exact target URI per call via senderAccess +
+  // senderFastUrl so devnet rejection, HTTPS enforcement, proxy query
+  // preservation, and per-call flag overrides all apply consistently.
   final senderClient = RestClient(
-    baseUrl: config.senderBaseUrl,
+    baseUrl: senderFastUrlDefault,
     client: effectiveClient,
   );
 
   return HeliusClient._(
     config: config,
-    kitRpc: createSolanaRpc(url: config.rpcUrl, client: effectiveClient),
+    kitRpc: hasApiKey
+        ? createSolanaRpc(url: rpcUrl, client: effectiveClient)
+        : createSolanaRpcFromTransport(
+            (_) => Future<Object?>.error(
+              SolanaError(SolanaErrorCode.heliusApiKeyRequired),
+            ),
+          ),
     das: DasClient(rpcClient: rpcClient),
     priorityFee: PriorityFeeClient(rpcClient: rpcClient),
     rpcV2: RpcV2Client(rpcClient: rpcClient),
@@ -46,6 +69,7 @@ HeliusClient createHelius(HeliusConfig config, {http.Client? client}) {
       restClient: RestClient(
         baseUrl: config.parsedEventsUrl ?? config.parsedEventsBaseUrl,
         client: effectiveClient,
+        requireApiKey: !hasApiKey,
       ),
       apiKey: config.apiKey,
       isMainnet: config.cluster == HeliusCluster.mainnet,
@@ -58,22 +82,32 @@ HeliusClient createHelius(HeliusConfig config, {http.Client? client}) {
     transactions: TransactionsClient(
       rpcClient: rpcClient,
       restClient: senderClient,
+      senderAccess: resolveSenderAccess(
+        apiKey: config.apiKey,
+        isDevnet: config.cluster == HeliusCluster.devnet,
+        senderUrl: config.senderUrl,
+      ),
       mevProtect: config.mevProtect,
     ),
     staking: StakingClient(
       restClient: RestClient(
         baseUrl: config.stakingBaseUrl,
         client: effectiveClient,
+        requireApiKey: !hasApiKey,
       ),
       apiKey: config.apiKey,
     ),
     wallet: WalletClient(restClient: restClient, apiKey: config.apiKey),
-    websocket: HeliusWebSocket(url: config.wsUrl),
-    parsedStreams: ParsedStreamsClient(apiKey: config.apiKey),
+    websocket: HeliusWebSocket(url: wsUrl, requireApiKey: !hasApiKey),
+    parsedStreams: ParsedStreamsClient(
+      apiKey: config.apiKey,
+      requireApiKey: !hasApiKey,
+    ),
     auth: AuthClient(
       restClient: RestClient(
         baseUrl: config.authBaseUrl,
         client: effectiveClient,
+        requireApiKey: !hasApiKey,
       ),
       apiKey: config.apiKey,
       client: effectiveClient,
