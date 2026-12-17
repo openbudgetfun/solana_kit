@@ -2,8 +2,6 @@ import 'dart:typed_data';
 
 import 'package:meta/meta.dart';
 import 'package:solana_kit_associated_token_account/solana_kit_associated_token_account.dart';
-import 'package:solana_kit_codecs_core/solana_kit_codecs_core.dart';
-import 'package:solana_kit_codecs_numbers/solana_kit_codecs_numbers.dart';
 import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
@@ -13,20 +11,38 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 /// For `CreateAssociatedTokenWithArgs` (discriminator `3`), use
 /// [parseCreateAssociatedTokenWithArgsInstruction] directly.
 AssociatedTokenInstruction identifyAssociatedTokenInstruction(Uint8List data) {
-  if (containsBytes(data, getU8Encoder().encode(0), 0)) {
-    return AssociatedTokenInstruction.createAssociatedToken;
-  }
-  if (containsBytes(data, getU8Encoder().encode(1), 0)) {
-    return AssociatedTokenInstruction.createAssociatedTokenIdempotent;
-  }
-  if (containsBytes(data, getU8Encoder().encode(2), 0)) {
-    return AssociatedTokenInstruction.recoverNestedAssociatedToken;
-  }
+  return _legacyInstruction(data).type;
+}
 
-  throw SolanaError(SolanaErrorCode.programClientsFailedToIdentifyInstruction, {
-    'instructionData': data,
-    'programName': 'associatedToken',
-  });
+({
+  AssociatedTokenInstruction type,
+  ParsedAssociatedTokenInstruction Function(Instruction) parse,
+})
+_legacyInstruction(Uint8List data) {
+  return switch (data.firstOrNull) {
+    0 => (
+      type: AssociatedTokenInstruction.createAssociatedToken,
+      parse: (instruction) => ParsedCreateAssociatedToken(
+        data: parseCreateAssociatedTokenInstruction(instruction),
+      ),
+    ),
+    1 => (
+      type: AssociatedTokenInstruction.createAssociatedTokenIdempotent,
+      parse: (instruction) => ParsedCreateAssociatedTokenIdempotent(
+        data: parseCreateAssociatedTokenIdempotentInstruction(instruction),
+      ),
+    ),
+    2 => (
+      type: AssociatedTokenInstruction.recoverNestedAssociatedToken,
+      parse: (instruction) => ParsedRecoverNestedAssociatedToken(
+        data: parseRecoverNestedAssociatedTokenInstruction(instruction),
+      ),
+    ),
+    _ => throw SolanaError(
+      SolanaErrorCode.programClientsFailedToIdentifyInstruction,
+      {'instructionData': data, 'programName': 'associatedToken'},
+    ),
+  };
 }
 
 /// A parsed instruction from the legacy 3-variant Associated Token Account
@@ -92,33 +108,15 @@ ParsedAssociatedTokenInstruction parseAssociatedTokenInstruction(
   Instruction instruction,
 ) {
   final data = instruction.data ?? Uint8List(0);
-  final instructionType = identifyAssociatedTokenInstruction(data);
+  final legacy = _legacyInstruction(data);
 
   if (data.length != 1) {
     throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
-      'codecDescription': '${instructionType.name} instruction decoder',
+      'codecDescription': '${legacy.type.name} instruction decoder',
       'expected': 1,
       'bytesLength': data.length,
     });
   }
 
-  return switch (instructionType) {
-    AssociatedTokenInstruction.createAssociatedToken =>
-      ParsedCreateAssociatedToken(
-        data: parseCreateAssociatedTokenInstruction(instruction),
-      ),
-    AssociatedTokenInstruction.createAssociatedTokenIdempotent =>
-      ParsedCreateAssociatedTokenIdempotent(
-        data: parseCreateAssociatedTokenIdempotentInstruction(instruction),
-      ),
-    AssociatedTokenInstruction.recoverNestedAssociatedToken =>
-      ParsedRecoverNestedAssociatedToken(
-        data: parseRecoverNestedAssociatedTokenInstruction(instruction),
-      ),
-    AssociatedTokenInstruction.createAssociatedTokenWithArgs =>
-      throw SolanaError(
-        SolanaErrorCode.programClientsFailedToIdentifyInstruction,
-        {'instructionData': data, 'programName': 'associatedToken'},
-      ),
-  };
+  return legacy.parse(instruction);
 }
