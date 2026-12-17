@@ -31,6 +31,7 @@ void main() {
       expect(config.rpcPort, isNull);
       expect(config.wsPort, isNull);
       expect(config.studioPort, isNull);
+      expect(config.tpuQuicPort, isNull);
     });
 
     test('defensively copies lists and payer secret key', () {
@@ -100,6 +101,26 @@ void main() {
       );
       expect(
         () => SurfnetConfig(wsPort: 8900, studioPort: 8900),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        () => SurfnetConfig(tpuQuicPort: 0),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        () => SurfnetConfig(tpuQuicPort: 65_536),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        () => SurfnetConfig(rpcPort: 8899, tpuQuicPort: 8899),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        () => SurfnetConfig(wsPort: 8900, tpuQuicPort: 8900),
+        throwsA(isA<ArgumentError>()),
+      );
+      expect(
+        () => SurfnetConfig(studioPort: 8901, tpuQuicPort: 8901),
         throwsA(isA<ArgumentError>()),
       );
     });

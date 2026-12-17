@@ -4,6 +4,12 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## codama-renderers-dart [0.5.8](https://github.com/openbudgetfun/solana_kit/releases/tag/codama-renderers-dart/v0.5.8) (2026-12-11)
+
+### Fixes
+
+- **Pin Vite 7.3.8 for the dev-server module-id advisory.** The renderer toolchain resolves Vite through Vitest. The workspace override now pins Vite 7.3.8, which closes GHSA-p4f5-76q4-ffq7 (CVE-2026-140097) in the development server. Generated Dart output is unchanged. _Owner:_ Ifiok Jr. · _Introduced in:_ [07f08b0](https://github.com/openbudgetfun/solana_kit/commit/07f08b020a9c95e39eca2eaacb9c485aee0ca975)
+
 ## codama-renderers-dart [0.4.0](https://github.com/openbudgetfun/solana_kit/releases/tag/codama-renderers-dart/v0.4.0) (2026-05-30)
 
 ### 💥 Breaking Change

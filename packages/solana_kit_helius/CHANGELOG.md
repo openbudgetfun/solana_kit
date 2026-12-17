@@ -4,6 +4,38 @@ All notable changes to this project will be documented in this file.
 
 This changelog is managed by [monochange](https://github.com/monochange/monochange).
 
+## solana_kit_helius [0.10.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_helius/v0.10.0) (2026-12-11)
+
+### Features
+
+#### Track `helius-labs/helius-sdk` `v4.0.0`
+
+_Owner:_ Ifiok Jr. · _Introduced in:_ [6286056](https://github.com/openbudgetfun/solana_kit/commit/62860564978d8efa37679a229c9edb1a90368b2a)
+
+The reference pin advances to `v4.0.0`. Upstream's major bump is driven by a behavioral break that the Dart package adopts (breaking while on 0.x, hence the minor bump):
+
+- **Breaking: signup no longer creates an API key** (#408). `authSignup` and `signupAndPay` return the project's first existing key, with `apiKey` and `endpoints` now nullable on `AlreadySubscribedResult`, `SignupAndPayCompletedResult`, and `SignupAndPayAlreadySubscribedResult` — a project can have zero keys even on a paid plan. Call the auth client's `createApiKey` when a key is needed. Code that unconditionally reads `result.endpoints.mainnet` must handle the null case.
+- **Beta fixes that also change Dart types:** ZK Compression responses match the indexer's wire form (#397) — `getCompressedAccount` returns a `GetCompressedAccountResponse` envelope with a nullable `value`, `CompressedAccount.address`/`data` are nullable, and `getValidityProof` returns the documented `GetValidityProofResponse` whose Groth16 components `a`/`b`/`c` are integer byte arrays (not base64); `wallet.getBatchIdentity` returns a list of `BatchIdentityResult` in request order, where an unresolvable domain is an `UnresolvedBatchIdentity` (`unresolved: true`, `address` null, no name) instead of failing the batch (#402); `getAssetBatch` returns `List<HeliusAsset?>` with one entry per requested id and null for ids that were not found (#410); `getTokenAccountsByOwnerV2` gains a `withContext` request flag and parses all documented response shapes including `context.slot` and `totalResults` (#409).
+- **Double-send hazard fix** (#407): `pollTransactionConfirmation` and `broadcastTransaction` read the status before checking the deadline, so a transaction that landed during the last wait is reported as confirmed instead of timed out — resending after the old timeout could execute it twice.
+
+Each upstream change is mapped to its Dart counterpart in `docs/agents/upstream-audit-solana_kit_helius-v4.0.0.md`.
+
+### Fixes
+
+#### Prepare client APIs for Agave 4.5
+
+_Owner:_ Ifiok Jr. · _Introduced in:_ [8c232e8](https://github.com/openbudgetfun/solana_kit/commit/8c232e82d3d69caca6a92e9fb2ccfd90869a3c2a)
+
+`parseRewards` decodes block and transaction rewards, including `BlockRevenueSharing`. One stake account can appear twice in a `getBlock` reward list, and both entries are kept. `RewardBlockRevenueSharing` is a new subclass of the sealed `Reward` type, so an exhaustive switch on `Reward` needs a new arm.
+
+`parseInflationRewards` reads `getInflationReward`. `amount` stays the combined inflation and block-revenue total. `blockRewardAmount` is the block-revenue portion. Null means the node did not report a block portion; it is not the same as zero.
+
+Version 1 transaction messages can lock 96 accounts. Legacy and version 0 stay at 64. The version 1 size limit is still 4096 bytes. Clusters can still reject a lock count above 64 until `increase_tx_v1_account_lock_limit` is active.
+
+Associated token accounts can be created with CreateWithArgs (discriminator 3), including an optional bump hint, an optional account-length hint, and an optional rent sysvar. Create, CreateIdempotent, and RecoverNested are unchanged. The cluster accepts CreateWithArgs only after `replace_ata_with_p_ata` activates.
+
+Loader upload helpers still send the ELF bytes they are given. The loader docs now say that a new deploy or upgrade has to be sBPF v3 once SIMD-0500 activates. The committed test-program builder stays on its pinned toolchain.
+
 ## solana_kit_helius [0.9.0](https://github.com/openbudgetfun/solana_kit/releases/tag/solana_kit_helius/v0.9.0) (2026-11-29)
 
 ### Features

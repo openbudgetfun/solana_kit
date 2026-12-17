@@ -155,6 +155,7 @@ class Surfnet {
       if (config.rpcPort != null) config.rpcPort!,
       if (config.wsPort != null) config.wsPort!,
       if (config.studioPort != null) config.studioPort!,
+      if (config.tpuQuicPort != null) config.tpuQuicPort!,
     };
     final rpcPort = config.rpcPort ?? await _findAvailablePort(reservedPorts);
     reservedPorts.add(rpcPort);
@@ -162,10 +163,20 @@ class Surfnet {
     reservedPorts.add(wsPort);
     final studioPort =
         config.studioPort ?? await _findAvailablePort(reservedPorts);
+    reservedPorts.add(studioPort);
+    // QUIC is UDP, so the TPU QUIC listener needs a UDP probe; binding it to a
+    // TCP port would not prove the port is free.
+    final tpuQuicPort =
+        config.tpuQuicPort ?? await _findAvailableUdpPort(reservedPorts);
     // SurfnetConfig validates this for user-provided ports; keep the runtime
     // guard for future internal port selection changes.
     // coverage:ignore-start
-    if (rpcPort == wsPort || rpcPort == studioPort || wsPort == studioPort) {
+    if (rpcPort == wsPort ||
+        rpcPort == studioPort ||
+        wsPort == studioPort ||
+        tpuQuicPort == rpcPort ||
+        tpuQuicPort == wsPort ||
+        tpuQuicPort == studioPort) {
       throw ArgumentError.value(
         studioPort,
         'studioPort',
@@ -180,6 +191,7 @@ class Surfnet {
       rpcPort: rpcPort,
       wsPort: wsPort,
       studioPort: studioPort,
+      tpuQuicPort: tpuQuicPort,
       payer: payerInfo.publicKey,
     );
 
@@ -708,6 +720,7 @@ List<String> _buildStartArgs(
   required int rpcPort,
   required int wsPort,
   required int studioPort,
+  required int tpuQuicPort,
   required Address payer,
 }) {
   return <String>[
@@ -721,6 +734,11 @@ List<String> _buildStartArgs(
     // concurrent Surfnets collide on it. Give each instance its own.
     '--studio-port',
     '$studioPort',
+    // Surfpool 1.10 binds a TPU QUIC listener on a fixed default port (8004)
+    // and exits with `TPU QUIC port 8004 is already in use` when a second
+    // Surfnet starts. Give each instance its own UDP port.
+    '--tpu-quic-port',
+    '$tpuQuicPort',
     '--host',
     config.host,
     '--no-tui',
@@ -761,6 +779,26 @@ Future<int> _findAvailablePort(Set<int> excludedPorts) async {
     final socket = await ServerSocket.bind(InternetAddress.loopbackIPv4, 0);
     final port = socket.port;
     await socket.close();
+
+    if (!excludedPorts.contains(port)) return port;
+  }
+}
+
+/// Finds a free UDP port for a datagram listener such as Surfpool's TPU QUIC
+/// endpoint.
+///
+/// QUIC runs over UDP, so a TCP probe can hand back a port that another UDP
+/// socket already owns. Binding a datagram socket to port `0` asks the kernel
+/// for a free UDP port, and the already reserved ports are skipped so every
+/// listener on this Surfnet gets its own.
+Future<int> _findAvailableUdpPort(Set<int> excludedPorts) async {
+  while (true) {
+    final socket = await RawDatagramSocket.bind(
+      InternetAddress.loopbackIPv4,
+      0,
+    );
+    final port = socket.port;
+    socket.close();
 
     if (!excludedPorts.contains(port)) return port;
   }

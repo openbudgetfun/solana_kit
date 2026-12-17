@@ -43,6 +43,7 @@ class SurfnetConfig {
     this.rpcPort,
     this.wsPort,
     this.studioPort,
+    this.tpuQuicPort,
   }) : _airdropAddresses = List<Address>.unmodifiable(airdropAddresses),
        _payerSecretKey = payerSecretKey == null
            ? null
@@ -64,6 +65,7 @@ class SurfnetConfig {
     _validatePort(rpcPort, 'rpcPort');
     _validatePort(wsPort, 'wsPort');
     _validatePort(studioPort, 'studioPort');
+    _validatePort(tpuQuicPort, 'tpuQuicPort');
 
     if (rpcPort != null && rpcPort == wsPort) {
       throw ArgumentError.value(wsPort, 'wsPort', 'must differ from rpcPort');
@@ -82,6 +84,30 @@ class SurfnetConfig {
         studioPort,
         'studioPort',
         'must differ from wsPort',
+      );
+    }
+
+    if (tpuQuicPort != null && tpuQuicPort == rpcPort) {
+      throw ArgumentError.value(
+        tpuQuicPort,
+        'tpuQuicPort',
+        'must differ from rpcPort',
+      );
+    }
+
+    if (tpuQuicPort != null && tpuQuicPort == wsPort) {
+      throw ArgumentError.value(
+        tpuQuicPort,
+        'tpuQuicPort',
+        'must differ from wsPort',
+      );
+    }
+
+    if (tpuQuicPort != null && tpuQuicPort == studioPort) {
+      throw ArgumentError.value(
+        tpuQuicPort,
+        'tpuQuicPort',
+        'must differ from studioPort',
       );
     }
   }
@@ -163,6 +189,14 @@ class SurfnetConfig {
   /// concurrent Surfnets collide on it. Each instance therefore passes a
   /// distinct auto-allocated port unless one is pinned here.
   final int? studioPort;
+
+  /// Optional fixed TPU QUIC port.
+  ///
+  /// Surfpool 1.10 binds a TPU QUIC listener on a fixed default port (`8004`),
+  /// so concurrent Surfnets collide on it the same way they do on the Studio
+  /// port. Each instance therefore passes a distinct auto-allocated UDP port
+  /// unless one is pinned here.
+  final int? tpuQuicPort;
 }
 
 void _validatePort(int? port, String name) {
