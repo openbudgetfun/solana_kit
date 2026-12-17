@@ -181,7 +181,7 @@ Discriminant 8 is unused. The program's entrypoint assigns `EmitEvent` the first
 | `solana_kit_attestation_service` version | [`solana-attestation-service`](https://github.com/solana-foundation/solana-attestation-service) | Released                |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------- |
 | _next release_                           | `ts-client-v2.1.0`                                                                              | _unreleased_            |
-| `0.1.0` – `0.3.2`                        | `5b64cf09843d`                                                                                  | 2026-09-12 – 2026-11-29 |
+| `0.1.0` – `0.3.3`                        | `5b64cf09843d`                                                                                  | 2026-09-12 – 2026-12-11 |
 
 <!-- upstream-support:end -->
 
