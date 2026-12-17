@@ -136,7 +136,7 @@ Future<void> encodeData(Schema schema) async {
 }
 ```
 
-Encoding requires the data map's keys to match the schema exactly: a missing field, or one the schema does not declare, throws an `ArgumentError` naming the field instead of silently producing an incomplete attestation.
+Schema field names must be unique. A duplicate name would map two values to the same key, so `getAttestationDataCodec`, `serializeAttestationData`, and `deserializeAttestationData` throw an `ArgumentError` for that schema. Encoding also rejects missing and undeclared keys.
 
 Fields declared as strings decode strictly: bytes that are not valid UTF-8 (raw hashes, ciphertext) are surfaced losslessly as `0x`-prefixed hex strings instead of replacement characters. A `char` field holds exactly one Unicode character and is encoded as its 4-byte little-endian code point, matching the Rust program.
 
@@ -180,8 +180,9 @@ Discriminant 8 is unused. The program's entrypoint assigns `EmitEvent` the first
 <!-- dprint-ignore -->
 | `solana_kit_attestation_service` version | [`solana-attestation-service`](https://github.com/solana-foundation/solana-attestation-service) | Released                |
 | ---------------------------------------- | ----------------------------------------------------------------------------------------------- | ----------------------- |
+| _next release_                           | `ts-client-v2.1.0`                                                                              | _unreleased_            |
 | `0.1.0` – `0.3.2`                        | `5b64cf09843d`                                                                                  | 2026-09-12 – 2026-11-29 |
 
 <!-- upstream-support:end -->
 
-Generated layer mirrors [solana-foundation/solana-attestation-service](https://github.com/solana-foundation/solana-attestation-service) at commit `5b64cf09843d62ca800f7d73f8438ad3505de70e`.
+Generated layer mirrors [solana-foundation/solana-attestation-service](https://github.com/solana-foundation/solana-attestation-service) at [`ts-client-v2.1.0`](https://github.com/solana-foundation/solana-attestation-service/tree/ts-client-v2.1.0).
