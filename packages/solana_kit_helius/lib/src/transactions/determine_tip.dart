@@ -47,7 +47,9 @@ Future<BigInt> determineTipSol({
   final floorSol =
       await (fetchTipFloor ?? (() => fetchTipFloor75th(client: client)))();
   final minimum = swqosOnly ? swqosMinimumTipSol : dualRouteMinimumTipSol;
-  final tipSol = floorSol == null || floorSol < minimum ? minimum : floorSol;
+  final tipSol = floorSol == null || !floorSol.isFinite || floorSol < minimum
+      ? minimum
+      : floorSol;
 
   final tipLamports = (toLamports ?? solToLamports)(tipSol);
   if (tipLamports < BigInt.from(minLamports)) {

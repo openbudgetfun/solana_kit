@@ -7,6 +7,7 @@ import 'package:solana_kit_codecs_strings/solana_kit_codecs_strings.dart';
 import 'package:solana_kit_helius/src/auth/build_token_transfer.dart';
 import 'package:solana_kit_helius/src/auth/constants.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
+import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_helius/src/types/auth_types.dart';
 import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 import 'package:solana_kit_keys/solana_kit_keys.dart';
@@ -19,6 +20,7 @@ Future<String> payUSDC(
   http.Client? client,
   String? apiKey,
   String? senderUrl,
+  SenderAccess? senderAccess,
 }) {
   return buildAndSendTokenTransfer(
     TokenTransferParams(
@@ -31,6 +33,7 @@ Future<String> payUSDC(
     ),
     rpcClient: rpcClient,
     client: client,
+    senderAccess: senderAccess,
   );
 }
 
@@ -45,8 +48,19 @@ Future<String> payWithMemo(
   http.Client? client,
   String? apiKey,
   String? senderUrl,
+  SenderAccess? senderAccess,
 }) {
   _assertValidTransferAmount(amount);
+  // Validate Sender access before loading the secret key or signing.
+  final resolvedAccess =
+      senderAccess ??
+      resolveSenderAccess(
+        apiKey: apiKey,
+        isDevnet: isDevnetRpcUrl(rpcClient?.url),
+        senderUrl: senderUrl,
+      );
+  requireSenderTarget(resolvedAccess);
+
   final keyPair = createKeyPairFromBytes(secretKey);
   late final Address signerAddress;
   try {
@@ -73,6 +87,7 @@ Future<String> payWithMemo(
     ),
     rpcClient: rpcClient,
     client: client,
+    senderAccess: resolvedAccess,
   );
 }
 
@@ -86,6 +101,7 @@ Future<String> payPaymentLink(
   http.Client? client,
   String? apiKey,
   String? senderUrl,
+  SenderAccess? senderAccess,
 }) {
   if (paymentLink.kind != 'payment_required') {
     throw ArgumentError.value(
@@ -117,6 +133,7 @@ Future<String> payPaymentLink(
     client: client,
     apiKey: apiKey,
     senderUrl: senderUrl,
+    senderAccess: senderAccess,
   );
 }
 

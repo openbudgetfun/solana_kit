@@ -3,17 +3,18 @@ import 'dart:math' as math;
 
 import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
+import 'package:solana_kit_helius/src/internal/redact_url.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
+import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_helius/src/types/smart_transaction_types.dart';
 
 /// Broadcasts a base64-encoded transaction to the Helius sender and tracks it
 /// until it lands.
 ///
-/// The [restClient] is already bound to the sender base URL, so the request
-/// posts to its root with `sendTransaction` as the JSON-RPC method. After
-/// submission the transaction is polled against the standard RPC endpoint
-/// ([rpcClient]) using an expiry derived from the blockhash and the current
-/// chain height.
+/// [senderAccess] must be available (mainnet client with an API key or HTTPS
+/// `senderUrl` proxy — upstream v5.0.0 #421); devnet and invalid targets throw
+/// before any request is sent. Because landing is polled against [rpcClient],
+/// [rpcClient] must also have API-key access before submission starts.
 ///
 /// When the chain passes the computed expiry, one more status read is made
 /// before giving up, so a transaction that landed in the last available block
@@ -22,6 +23,8 @@ Future<String> txBroadcastTransaction(
   JsonRpcClient rpcClient,
   RestClient restClient,
   BroadcastTransactionRequest request, {
+  required SenderAccess senderAccess,
+  bool mevProtect = false,
   BroadcastTransactionOptions options = const BroadcastTransactionOptions(),
 }) async {
   if (options.lastValidBlockHeightOffset < 0) {
@@ -32,7 +35,21 @@ Future<String> txBroadcastTransaction(
     );
   }
 
-  final signature = await _submit(restClient, request, options);
+  final target = requireSenderTarget(senderAccess);
+  rpcClient.assertApiKey();
+  final fastUrl = senderFastUrl(
+    apiKey: target.apiKey,
+    url: target.url,
+    swqosOnly: false,
+    mevProtect: mevProtect,
+  );
+
+  final signature = await _submit(
+    restClient,
+    Uri.parse(fastUrl),
+    request,
+    options,
+  );
   final expiry = await _expiry(rpcClient, options);
   await _pollUntilLanded(rpcClient, signature, expiry, options);
 
@@ -41,11 +58,12 @@ Future<String> txBroadcastTransaction(
 
 Future<String> _submit(
   RestClient restClient,
+  Uri senderUri,
   BroadcastTransactionRequest request,
   BroadcastTransactionOptions options,
 ) async {
-  final result = await restClient.post(
-    '',
+  final result = await restClient.postUri(
+    senderUri,
     body: {
       'jsonrpc': '2.0',
       'id': 1,
@@ -130,10 +148,10 @@ Future<void> _pollUntilLanded(
     // (upstream #407).
     final remainingMs = options.pollTimeoutMs - stopwatch.elapsedMilliseconds;
     if (remainingMs <= 0) {
-      throw SolanaError(
-        SolanaErrorCode.heliusTransactionConfirmationTimeout,
-        {'timeoutMs': options.pollTimeoutMs, 'signature': signature},
-      );
+      throw SolanaError(SolanaErrorCode.heliusTransactionConfirmationTimeout, {
+        'timeoutMs': options.pollTimeoutMs,
+        'signature': signature,
+      });
     }
 
     await Future<void>.delayed(
@@ -163,10 +181,12 @@ String _readSenderSignature(Object? result) {
   if (result case final Map<String, Object?> response) {
     final error = response['error'];
 
-    if (error != null) throw Exception(error);
+    if (error != null) throw Exception(redactUrlCredentials('$error'));
 
     if (response['result'] case final String signature) return signature;
   }
 
-  throw Exception('Unexpected Sender response: $result');
+  throw Exception(
+    'Unexpected Sender response: ${redactUrlCredentials('$result')}',
+  );
 }

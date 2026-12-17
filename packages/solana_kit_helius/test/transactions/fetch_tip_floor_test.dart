@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -27,10 +28,7 @@ void main() {
         // Upstream v5.0.0 #415: the tip floor moved to Jito's public feed.
         expect(captured.method, 'GET');
         expect(captured.url.host, 'bundles.jito.wtf');
-        expect(
-          captured.url.path,
-          '/api/v1/bundles/tip_floor',
-        );
+        expect(captured.url.path, '/api/v1/bundles/tip_floor');
       },
     );
 
@@ -55,24 +53,93 @@ void main() {
       expect(await fetchTipFloor75th(client: client), isNull);
     });
 
-    test('a late failure keeps a fresher cached floor', () async {
-      // Upstream v5.0.0 #415: a floor fetched within its TTL survives a
-      // subsequent failed fetch.
-      var fail = false;
+    test('caches separately per custom endpoint', () async {
+      var callsA = 0;
+      var callsB = 0;
       final client = MockClient((request) async {
-        if (fail) return http.Response('boom', 500);
+        if (request.url.host == 'feed-a.example.com') {
+          callsA++;
+          return http.Response(
+            jsonEncode([
+              {'landed_tips_75th_percentile': 0.0011},
+            ]),
+            200,
+          );
+        }
+        callsB++;
         return http.Response(
           jsonEncode([
-            {'landed_tips_75th_percentile': 0.0021},
+            {'landed_tips_75th_percentile': 0.0022},
           ]),
           200,
         );
       });
 
-      expect(await fetchTipFloor75th(client: client), 0.0021);
-      fail = true;
-      expect(await fetchTipFloor75th(client: client), 0.0021);
+      expect(
+        await fetchTipFloor75th(
+          client: client,
+          endpoint: 'https://feed-a.example.com/tip_floor',
+        ),
+        0.0011,
+      );
+      expect(
+        await fetchTipFloor75th(
+          client: client,
+          endpoint: 'https://feed-b.example.com/tip_floor',
+        ),
+        0.0022,
+      );
+      // Repeat calls hit each endpoint's own cache entry.
+      expect(
+        await fetchTipFloor75th(
+          client: client,
+          endpoint: 'https://feed-a.example.com/tip_floor',
+        ),
+        0.0011,
+      );
+      expect(callsA, 1);
+      expect(callsB, 1);
     });
+
+    test(
+      'a late concurrent failure does not overwrite a fresher cached floor',
+      () async {
+        // Upstream v5.0.0 #415: two concurrent fetches pass the entry-time
+        // cache check; the second finishes first with a fresh floor, and the
+        // first finishes later with a failure. The fresher floor must survive.
+        final slowFailure = Completer<http.Response>();
+        final fastSuccess = Completer<http.Response>();
+        var requestCount = 0;
+
+        final client = MockClient((request) {
+          requestCount++;
+          if (requestCount == 1) return slowFailure.future;
+          if (requestCount == 2) return fastSuccess.future;
+          fail('unexpected third request after fresh cache was populated');
+        });
+
+        final first = fetchTipFloor75th(client: client);
+        final second = fetchTipFloor75th(client: client);
+
+        fastSuccess.complete(
+          http.Response(
+            jsonEncode([
+              {'landed_tips_75th_percentile': 0.0025},
+            ]),
+            200,
+          ),
+        );
+        expect(await second, 0.0025);
+
+        slowFailure.complete(http.Response('upstream 500', 500));
+        expect(await first, 0.0025);
+
+        // Subsequent call must still receive the fresher cached value without
+        // hitting the network.
+        expect(await fetchTipFloor75th(client: client), 0.0025);
+        expect(requestCount, 2);
+      },
+    );
 
     test('returns null on HTTP or network error', () async {
       final httpError = MockClient(
@@ -83,6 +150,7 @@ void main() {
       );
 
       expect(await fetchTipFloor75th(client: httpError), isNull);
+      resetTipFloorCacheForTesting();
       expect(await fetchTipFloor75th(client: networkError), isNull);
     });
   });

@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_helius/solana_kit_helius.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
@@ -40,11 +41,7 @@ http.Client _rpcAndSenderClient() {
     }
     if (method == 'sendTransaction') {
       return http.Response(
-        jsonEncode({
-          'jsonrpc': '2.0',
-          'id': 1,
-          'result': 'sig123',
-        }),
+        jsonEncode({'jsonrpc': '2.0', 'id': 1, 'result': 'sig123'}),
         200,
         headers: {'content-type': 'application/json'},
       );
@@ -242,6 +239,7 @@ void main() {
             recipientAddress: '11111111111111111111111111111111',
             mintAddress: '11111111111111111111111111111111',
             amount: BigInt.one,
+            apiKey: 'test-key',
           ),
           rpcClient: rpc,
           client: client,
@@ -249,6 +247,150 @@ void main() {
         throwsFormatException,
       );
     });
+
+    test(
+      'payments enforce resolveSenderAccess before signing or network calls',
+      () async {
+        var networkCalls = 0;
+        final trackingClient = MockClient((request) async {
+          networkCalls++;
+          return http.Response('{}', 200);
+        });
+        final mainnetRpc = JsonRpcClient(
+          url: 'https://mainnet.helius-rpc.com/?api-key=k',
+          client: trackingClient,
+        );
+        final devnetRpc = JsonRpcClient(
+          url: 'https://devnet.helius-rpc.com/?api-key=k',
+          client: trackingClient,
+        );
+        // Intentionally invalid 3-byte secretKey: if createKeyPairFromBytes or
+        // signing were reached, it would throw ArgumentError instead of
+        // SolanaError from requireSenderTarget.
+        final invalidSecretKey = Uint8List.fromList([1, 2, 3]);
+
+        // Missing key and senderUrl
+        await expectLater(
+          payUSDC(
+            invalidSecretKey,
+            rpcClient: mainnetRpc,
+            client: trackingClient,
+          ),
+          throwsA(
+            isA<SolanaError>().having(
+              (e) => e.context['message'],
+              'message',
+              senderApiKeyRequiredMessage,
+            ),
+          ),
+        );
+
+        // Cleartext senderUrl must be rejected without leaking credentials
+        await expectLater(
+          () => payWithMemo(
+            invalidSecretKey,
+            '11111111111111111111111111111111',
+            BigInt.from(1000000),
+            'memo-1',
+            rpcClient: mainnetRpc,
+            client: trackingClient,
+            senderUrl:
+                'http://user:pass@proxy.example.com/fast?api-key=secret-pay',
+          ),
+          throwsA(
+            isA<SolanaError>().having(
+              (e) => e.context['message'].toString(),
+              'message',
+              allOf(
+                contains('HTTPS'),
+                isNot(contains('secret-pay')),
+                isNot(contains('user:pass')),
+              ),
+            ),
+          ),
+        );
+
+        // Devnet RPC URL must be rejected before keypair decoding or RPC
+        const link = PaymentLink(
+          kind: 'payment_required',
+          paymentIntentId: 'pi-1',
+          amountCents: 100,
+          destinationWallet: '11111111111111111111111111111111',
+          memo: 'pi-1',
+          expiresAt: '2026-01-01',
+          paymentUrl: 'https://dashboard.helius.dev/pay/pi-1',
+          solanaPayUrl: 'solana:pi-1',
+          planName: 'developer',
+        );
+        await expectLater(
+          () => payPaymentLink(
+            invalidSecretKey,
+            link,
+            rpcClient: devnetRpc,
+            client: trackingClient,
+            apiKey: 'test-key',
+          ),
+          throwsA(
+            isA<SolanaError>().having(
+              (e) => e.context['message'],
+              'message',
+              senderMainnetOnlyMessage,
+            ),
+          ),
+        );
+
+        expect(networkCalls, 0);
+      },
+    );
+
+    test(
+      'payUSDC routes through a keyless HTTPS senderUrl proxy preserving query',
+      () async {
+        Uri? senderUri;
+        final client = MockClient((request) async {
+          final body = jsonDecode(request.body) as Map<String, Object?>;
+          if (body['method'] == 'getLatestBlockhash') {
+            return http.Response(
+              jsonEncode({
+                'jsonrpc': '2.0',
+                'id': 1,
+                'result': {
+                  'value': {
+                    'blockhash': '11111111111111111111111111111111',
+                    'lastValidBlockHeight': 123,
+                  },
+                },
+              }),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }
+          senderUri = request.url;
+          return http.Response(
+            jsonEncode({'jsonrpc': '2.0', 'id': 1, 'result': 'sig-proxy'}),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        });
+        final rpc = JsonRpcClient(
+          url: 'https://mainnet.helius-rpc.com/?api-key=rpc-key',
+          client: client,
+        );
+
+        final sig = await payUSDC(
+          _secretKey(),
+          rpcClient: rpc,
+          client: client,
+          senderUrl: 'https://proxy.example.com/fast?tenant=pay',
+        );
+
+        expect(sig, 'sig-proxy');
+        expect(
+          senderUri.toString(),
+          'https://proxy.example.com/fast?tenant=pay',
+        );
+      },
+    );
 
     test('payPaymentLink rejects tampered checkout data', () {
       const base = PaymentLink(
@@ -346,13 +488,7 @@ void main() {
         client: client,
       );
       expect(
-        () => payRenewal(
-          rest,
-          'api-key',
-          'jwt',
-          'pi-done',
-          client: client,
-        ),
+        () => payRenewal(rest, 'api-key', 'jwt', 'pi-done', client: client),
         throwsStateError,
       );
     });

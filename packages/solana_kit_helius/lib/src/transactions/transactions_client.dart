@@ -48,7 +48,9 @@ class TransactionsClient {
 
   /// Broadcasts a base64-encoded transaction to the sender URL and tracks its
   /// landing, re-checking status once the block height passes the computed
-  /// expiry.
+  /// expiry. Throws before submitting when Sender is unavailable on this
+  /// client (devnet or invalid `senderUrl`) or when no RPC API key is
+  /// configured for confirmation polling.
   Future<String> broadcastTransaction(
     BroadcastTransactionRequest request, {
     BroadcastTransactionOptions options = const BroadcastTransactionOptions(),
@@ -56,6 +58,8 @@ class TransactionsClient {
     _rpcClient,
     _restClient,
     request,
+    senderAccess: senderAccess,
+    mevProtect: mevProtect,
     options: options,
   );
 

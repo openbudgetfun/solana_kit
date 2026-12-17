@@ -28,8 +28,62 @@ void main() {
     test('accepts a non-blank API key and redacts it in toString', () {
       final config = HeliusConfig(apiKey: 'secret-key');
       expect(config.apiKey, equals('secret-key'));
+      expect(config.hasApiKey, isTrue);
       expect(config.toString(), isNot(contains('secret-key')));
     });
+
+    test('rejects blank API key with blank senderUrl', () {
+      expect(
+        () => HeliusConfig(apiKey: '   ', senderUrl: '   '),
+        throwsA(
+          isA<SolanaError>().having(
+            (e) => e.code,
+            'code',
+            SolanaErrorCode.heliusApiKeyRequired,
+          ),
+        ),
+      );
+    });
+
+    test('allows keyless configuration when senderUrl is provided', () {
+      final config = HeliusConfig(
+        senderUrl: 'https://proxy.example.com/fast?tenant=one',
+      );
+      expect(config.hasApiKey, isFalse);
+      expect(config.senderBaseUrl, 'https://proxy.example.com/fast?tenant=one');
+      for (final read in [
+        () => config.rpcUrl,
+        () => config.restUrl,
+        () => config.wsUrl,
+      ]) {
+        expect(
+          read,
+          throwsA(
+            isA<SolanaError>().having(
+              (e) => e.code,
+              'code',
+              SolanaErrorCode.heliusApiKeyRequired,
+            ),
+          ),
+        );
+      }
+    });
+
+    test(
+      'senderBaseUrl percent-encodes API keys and preserves proxy query',
+      () {
+        final config = HeliusConfig(
+          apiKey: 'a&b=c',
+          senderUrl: 'https://proxy.example.com/fast?tenant=one',
+          mevProtect: true,
+        );
+        expect(
+          config.senderBaseUrl,
+          'https://proxy.example.com/fast'
+          '?tenant=one&mev-protect=true&api-key=a%26b%3Dc',
+        );
+      },
+    );
   });
 
   group('createHelius', () {
@@ -89,7 +143,7 @@ void main() {
       );
       expect(
         config.senderBaseUrl,
-        'https://mainnet.helius-rpc.com/fast?api-key=abc&mev-protect=true',
+        'https://mainnet.helius-rpc.com/fast?mev-protect=true&api-key=abc',
       );
       expect(config.mevProtect, isTrue);
     });
@@ -150,6 +204,107 @@ void main() {
       expect(
         config.restUrl,
         'https://api-devnet.helius.xyz/v0?api-key=dev_key',
+      );
+    });
+
+    test('keyless senderUrl client sends through proxy while keeping API key '
+        'enforcement on all other APIs', () async {
+      final requests = <http.Request>[];
+      final client = MockClient((request) async {
+        requests.add(request);
+        return http.Response(
+          jsonEncode({'jsonrpc': '2.0', 'id': 1, 'result': 'sig-proxy'}),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+
+      final helius = createHelius(
+        HeliusConfig(senderUrl: 'https://proxy.example.com/fast?tenant=one'),
+        client: client,
+      );
+
+      final sig = await helius.transactions.sendTransactionWithSender(
+        const BroadcastTransactionRequest(transaction: 'base64-tx'),
+      );
+      expect(sig, 'sig-proxy');
+      expect(requests, hasLength(1));
+      expect(
+        requests.single.url.toString(),
+        'https://proxy.example.com/fast?tenant=one',
+      );
+
+      // Reset request log and assert every non-Sender API throws
+      // heliusApiKeyRequired before touching the network.
+      requests.clear();
+      final expectKeyRequired = throwsA(
+        isA<SolanaError>().having(
+          (e) => e.code,
+          'code',
+          SolanaErrorCode.heliusApiKeyRequired,
+        ),
+      );
+
+      await expectLater(helius.kitRpc.getSlot().send(), expectKeyRequired);
+      await expectLater(
+        helius.das.getAsset(const GetAssetRequest(id: 'asset-1')),
+        expectKeyRequired,
+      );
+      await expectLater(
+        helius.priorityFee.getPriorityFeeEstimate(
+          const GetPriorityFeeEstimateRequest(accountKeys: ['acct']),
+        ),
+        expectKeyRequired,
+      );
+      await expectLater(
+        helius.enhanced.getTransactions(
+          const GetTransactionsRequest(transactions: ['sig']),
+        ),
+        expectKeyRequired,
+      );
+      await expectLater(
+        helius.parsedEvents.parseTransactions(
+          const ParseTransactionsRequest(transactions: ['sig']),
+        ),
+        expectKeyRequired,
+      );
+      await expectLater(helius.webhooks.getAllWebhooks(), expectKeyRequired);
+      await expectLater(
+        helius.staking.getHeliusStakeAccounts(
+          const GetHeliusStakeAccountsRequest(owner: 'owner'),
+        ),
+        expectKeyRequired,
+      );
+      await expectLater(
+        helius.wallet.getBalances(const GetBalancesRequest(address: 'owner')),
+        expectKeyRequired,
+      );
+      await expectLater(
+        helius.admin.getProjectUsage('proj-1'),
+        expectKeyRequired,
+      );
+      await expectLater(helius.websocket.connect(), expectKeyRequired);
+      await expectLater(
+        helius.parsedStreams.describeProgram('program'),
+        expectKeyRequired,
+      );
+      await expectLater(
+        helius.transactions.broadcastTransaction(
+          const BroadcastTransactionRequest(transaction: 'base64-tx'),
+        ),
+        expectKeyRequired,
+      );
+      await expectLater(
+        helius.transactions.getComputeUnits(
+          const CreateSmartTransactionInput(instructions: []),
+        ),
+        expectKeyRequired,
+      );
+
+      expect(
+        requests,
+        isEmpty,
+        reason: 'no non-Sender API may make a network call without an API key',
       );
     });
   });

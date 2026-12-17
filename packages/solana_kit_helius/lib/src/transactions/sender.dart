@@ -57,30 +57,37 @@ class SenderUnavailable extends SenderAccess {
   final String reason;
 }
 
-/// Decide whether a client can use Sender. Sender is mainnet-only and needs
+/// Decides whether a client can use Sender. Sender is mainnet-only and needs
 /// an API key, unless [senderUrl] is set: then Sender goes there (a proxy can
 /// add the key) and the key is sent only if the client has one.
+///
+/// [senderUrl] must be an absolute HTTPS URL with a non-empty host. Invalid
+/// URLs are rejected without echoing the raw URL string so embedded credentials
+/// are never leaked into error messages.
 ///
 /// A devnet [isDevnet] blocks Sender, so a devnet client behind a custom
 /// base URL does not send devnet transactions to mainnet.
 SenderAccess resolveSenderAccess({
-  required String apiKey,
   required bool isDevnet,
+  String? apiKey,
   String? senderUrl,
 }) {
   if (isDevnet) {
     return const SenderUnavailable(senderMainnetOnlyMessage);
   }
-  if (senderUrl != null) {
-    if (Uri.tryParse(senderUrl) == null || !Uri.parse(senderUrl).isAbsolute) {
-      return SenderUnavailable('Invalid senderUrl: $senderUrl');
+  final normalizedApiKey = _normalizeNonEmpty(apiKey);
+  final trimmedSenderUrl = _normalizeNonEmpty(senderUrl);
+  if (trimmedSenderUrl != null) {
+    final uri = _parseValidSenderUri(trimmedSenderUrl);
+    if (uri == null) {
+      return SenderUnavailable(_invalidSenderUrlMessage(trimmedSenderUrl));
     }
-    return SenderAvailable(apiKey: apiKey, url: senderUrl);
+    return SenderAvailable(apiKey: normalizedApiKey, url: trimmedSenderUrl);
   }
-  if (apiKey.trim().isEmpty) {
+  if (normalizedApiKey == null) {
     return const SenderUnavailable(senderApiKeyRequiredMessage);
   }
-  return SenderAvailable(apiKey: apiKey);
+  return SenderAvailable(apiKey: normalizedApiKey);
 }
 
 /// Throws the reason Sender is unavailable, or returns where to send and
@@ -103,31 +110,76 @@ SenderTarget requireSenderTarget(SenderAccess access) {
 
 /// Builds the Sender URL: [url] (default [senderFastUrlDefault], keeping its
 /// own query string) plus `swqos_only=true` for SWQOS-only, `mev-protect=true`
-/// for MEV Protect, and `api-key` when there is a key. Throws
-/// [ArgumentError] without a key or a [url].
+/// for MEV Protect, and `api-key` when there is a key.
+///
+/// Requires HTTPS with a non-empty host for any custom [url], percent-encodes
+/// query values including `api-key`, and throws [ArgumentError] without leaking
+/// credentials when neither a key nor a valid [url] is supplied.
 String senderFastUrl({
   required bool swqosOnly,
   required bool mevProtect,
   String? apiKey,
   String? url,
 }) {
-  if ((url == null || url.isEmpty) &&
-      (apiKey == null || apiKey.trim().isEmpty)) {
-    throw ArgumentError.value(
-      apiKey,
-      'apiKey',
-      'An API key is required to use Sender, or provide a senderUrl that '
-          'adds it.',
-    );
+  final trimmedUrl = _normalizeNonEmpty(url);
+  final normalizedKey = _normalizeNonEmpty(apiKey);
+  if (trimmedUrl == null && normalizedKey == null) {
+    throw ArgumentError.value(null, 'apiKey', senderApiKeyRequiredMessage);
   }
-  final target = Uri.parse(url ?? senderFastUrlDefault);
-  final queryParameters = <String, String>{
-    ...target.queryParameters,
+
+  final Uri target;
+  if (trimmedUrl != null) {
+    final parsed = _parseValidSenderUri(trimmedUrl);
+    if (parsed == null) {
+      throw ArgumentError.value(
+        null,
+        'url',
+        _invalidSenderUrlMessage(trimmedUrl),
+      );
+    }
+    target = parsed;
+  } else {
+    target = Uri.parse(senderFastUrlDefault);
+  }
+
+  final queryParameters = <String, Object?>{
+    ...target.queryParametersAll,
     if (swqosOnly) 'swqos_only': 'true',
     if (mevProtect) 'mev-protect': 'true',
-    if (apiKey != null && apiKey.trim().isNotEmpty) 'api-key': apiKey,
+    'api-key': ?normalizedKey,
   };
-  return target.replace(queryParameters: queryParameters).toString();
+  return target
+      .replace(
+        queryParameters: queryParameters.isEmpty ? null : queryParameters,
+      )
+      .toString();
+}
+
+String? _normalizeNonEmpty(String? value) {
+  if (value == null) return null;
+  final trimmed = value.trim();
+  return trimmed.isEmpty ? null : trimmed;
+}
+
+Uri? _parseValidSenderUri(String url) {
+  final uri = Uri.tryParse(url);
+  if (uri == null ||
+      !uri.isAbsolute ||
+      uri.scheme != 'https' ||
+      !uri.hasAuthority ||
+      uri.host.isEmpty) {
+    return null;
+  }
+  return uri;
+}
+
+String _invalidSenderUrlMessage(String url) {
+  final uri = Uri.tryParse(url);
+  if (uri != null && uri.isAbsolute && uri.scheme != 'https') {
+    return 'Invalid senderUrl: must use HTTPS.';
+  }
+  return 'Invalid senderUrl: must be an absolute HTTPS URL with a non-empty '
+      'host.';
 }
 
 /// Tip account addresses used by the Helius sender infrastructure.

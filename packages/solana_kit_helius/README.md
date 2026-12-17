@@ -232,9 +232,12 @@ void main() {
 
 ## Sender transport security
 
-`sendViaSender`, `sendBundleWithSender`, `senderFastUrl`, and `senderPingUrl` require HTTPS by default. Use `SenderRegion.defaultRegion` for Helius's global HTTPS endpoint, which automatically routes to the nearest location.
+Sender submissions (`TransactionsClient.sendTransactionWithSender`, `TransactionsClient.broadcastTransaction`, `sendViaSender`, `sendBundleWithSender`, and the auth payment helpers) target the HTTPS mainnet gateway (`https://mainnet.helius-rpc.com/fast`) with the client's API key, or a custom HTTPS `HeliusConfig.senderUrl` proxy.
 
-Helius's regional Sender hosts use plain HTTP. Selecting one throws `ArgumentError` before any request is sent. Only controlled tests in non-release builds can opt in with `allowInsecureHttpForTesting: true` (on `SendBundleOptions` for bundles). This exposes signed transactions to network observers; release builds reject regional HTTP even with the override enabled. The exported `senderEndpoints` map lists the provider's raw URLs and does not validate transport.
+- **HTTPS and host validation:** `resolveSenderAccess` and `senderFastUrl` require an absolute `https://` URL with a non-empty host; cleartext `http://` and hostless or malformed URLs are rejected before signing or making any network request, without echoing the raw URL or embedded credentials in error messages.
+- **Keyless Sender proxy:** `HeliusConfig(senderUrl: 'https://...')` allows omitting `apiKey` when a server-side proxy injects `api-key` for Sender submissions. All non-Sender Helius APIs (`kitRpc`, DAS, priority fees, enhanced, Parsed Events, webhooks, staking, wallet, admin, WebSockets, Parsed Streams, and `broadcastTransaction` RPC polling) still require an `apiKey` and reject calls before touching the network.
+- **Mainnet only:** Sender rejects devnet clients (and devnet RPC URLs in lower-level payment helpers) at call time before signing or sending.
+- **Credential redaction:** Transport exceptions and HTTP/JSON-RPC error bodies from Sender endpoints redact `api-key` query parameters and URL credentials.
 
 ## Testing strategy
 

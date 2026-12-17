@@ -20,11 +20,13 @@ class AdminClient {
 
   /// Returns usage statistics for the given [projectId].
   Future<ProjectUsage> getProjectUsage(String projectId) async {
+    if (_apiKey.trim().isEmpty) {
+      throw SolanaError(SolanaErrorCode.heliusApiKeyRequired);
+    }
     final uri = Uri.parse(_baseUrl).replace(
       pathSegments: [
-        ...Uri.parse(
-          _baseUrl,
-        ).pathSegments.where((segment) => segment.isNotEmpty),
+        ...Uri.parse(_baseUrl).pathSegments
+            .where((segment) => segment.isNotEmpty),
         'admin',
         'projects',
         projectId,

@@ -123,12 +123,10 @@ void main() {
         }),
       );
 
-      final sigs = await sendBundleWithSender(
-        httpClient,
-        rpcClient,
-        [_signedTx(1), _signedTx(2)],
-        senderTarget: const SenderTarget(apiKey: 'test-key'),
-      );
+      final sigs = await sendBundleWithSender(httpClient, rpcClient, [
+        _signedTx(1),
+        _signedTx(2),
+      ], senderTarget: const SenderTarget(apiKey: 'test-key'));
 
       expect(requests, hasLength(1));
       expect(sigs, [_expectedSig(1), _expectedSig(2)]);
@@ -336,13 +334,90 @@ void main() {
         rpcClient,
         [_signedTx(1)],
         senderTarget: const SenderTarget(apiKey: 'test-key'),
-        options: const SendBundleOptions(
-          mevProtect: true,
-          pollIntervalMs: 1,
-        ),
+        options: const SendBundleOptions(mevProtect: true, pollIntervalMs: 1),
       );
 
       expect(signatures, [_expectedSig(1)]);
+    });
+
+    test(
+      'rejects cleartext proxy URLs before network without leaking secrets',
+      () async {
+        var httpCalls = 0;
+        final httpClient = MockClient((request) async {
+          httpCalls++;
+          return http.Response('{}', 200);
+        });
+        final rpcClient = JsonRpcClient(
+          url: 'https://api.helius-rpc.com',
+          client: httpClient,
+        );
+
+        await expectLater(
+          sendBundleWithSender(
+            httpClient,
+            rpcClient,
+            [_signedTx(1)],
+            senderTarget: const SenderTarget(
+              url: 'http://user:pass@proxy.example.com/fast?api-key=secret-1',
+            ),
+          ),
+          throwsA(
+            isA<ArgumentError>().having(
+              (e) => e.toString(),
+              'toString',
+              allOf(
+                contains('HTTPS'),
+                isNot(contains('secret-1')),
+                isNot(contains('user:pass')),
+              ),
+            ),
+          ),
+        );
+        expect(httpCalls, 0);
+      },
+    );
+
+    test('redacts api-key on transport and HTTP bundle errors', () async {
+      final rpcClient = JsonRpcClient(
+        url: 'https://api.helius-rpc.com',
+        client: MockClient((_) async => http.Response('{}', 200)),
+      );
+
+      final transportClient = MockClient(
+        (request) async => throw http.ClientException('boom', request.url),
+      );
+      await expectLater(
+        sendBundleWithSender(transportClient, rpcClient, [
+          _signedTx(1),
+        ], senderTarget: const SenderTarget(apiKey: 'bundle-secret-key')),
+        throwsA(
+          isA<http.ClientException>().having(
+            (e) => e.toString(),
+            'toString',
+            allOf(contains('REDACTED'), isNot(contains('bundle-secret-key'))),
+          ),
+        ),
+      );
+
+      final errorBodyClient = MockClient(
+        (request) async => http.Response(
+          'error for https://mainnet.helius-rpc.com/fast?api-key=bundle-secret-key',
+          500,
+        ),
+      );
+      await expectLater(
+        sendBundleWithSender(errorBodyClient, rpcClient, [
+          _signedTx(1),
+        ], senderTarget: const SenderTarget(apiKey: 'bundle-secret-key')),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            allOf(contains('REDACTED'), isNot(contains('bundle-secret-key'))),
+          ),
+        ),
+      );
     });
   });
 }

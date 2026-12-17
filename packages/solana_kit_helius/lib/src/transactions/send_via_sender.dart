@@ -1,11 +1,13 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
+import 'package:solana_kit_helius/src/internal/http_request.dart';
+import 'package:solana_kit_helius/src/internal/redact_url.dart';
 import 'package:solana_kit_helius/src/transactions/sender.dart';
 
 /// POSTs a base64 transaction to Sender — the mainnet gateway
-/// (`https://mainnet.helius-rpc.com/fast` with the client's API key), or a
-/// proxy via [target]'s `url` (upstream v5.0.0 #421).
+/// (`https://mainnet.helius-rpc.com/fast` with the client's API key), or an
+/// HTTPS proxy via [target]'s `url` (upstream v5.0.0 #421).
 ///
 /// `skipPreflight` is a caller-controlled passthrough (Sender no longer
 /// requires it to be `true`); it defaults to `true` for backward
@@ -19,38 +21,44 @@ Future<String> sendViaSender(
   bool mevProtect = false,
   http.Client? client,
 }) async {
-  final fastUrl = senderFastUrl(
-    apiKey: target.apiKey,
-    url: target.url,
-    swqosOnly: swqosOnly,
-    mevProtect: mevProtect,
+  final uri = Uri.parse(
+    senderFastUrl(
+      apiKey: target.apiKey,
+      url: target.url,
+      swqosOnly: swqosOnly,
+      mevProtect: mevProtect,
+    ),
   );
   final effectiveClient = client ?? http.Client(); // coverage:ignore-line
   final shouldClose = client == null; // coverage:ignore-line
 
   try {
-    final response = await effectiveClient.post(
-      Uri.parse(fastUrl),
-      headers: const {'content-type': 'application/json'},
-      body: jsonEncode({
-        'jsonrpc': '2.0',
-        'id': DateTime.now().millisecondsSinceEpoch.toString(),
-        'method': 'sendTransaction',
-        'params': [
-          transaction,
-          {
-            'encoding': 'base64',
-            'skipPreflight': skipPreflight,
-            'maxRetries': 0,
-          },
-        ],
-      }),
+    final response = await sendHeliusRequest(
+      uri,
+      () => effectiveClient.post(
+        uri,
+        headers: const {'content-type': 'application/json'},
+        body: jsonEncode({
+          'jsonrpc': '2.0',
+          'id': DateTime.now().millisecondsSinceEpoch.toString(),
+          'method': 'sendTransaction',
+          'params': [
+            transaction,
+            {
+              'encoding': 'base64',
+              'skipPreflight': skipPreflight,
+              'maxRetries': 0,
+            },
+          ],
+        }),
+      ),
     );
 
     if (response.statusCode < 200 || response.statusCode >= 300) {
-      final message = response.body.length > 200
-          ? response.body.substring(0, 200)
-          : response.body; // coverage:ignore-line
+      final redacted = redactUrlCredentials(response.body);
+      final message = redacted.length > 200
+          ? redacted.substring(0, 200)
+          : redacted; // coverage:ignore-line
       throw Exception('Sender HTTP ${response.statusCode}: $message');
     }
 
@@ -66,10 +74,14 @@ String _readSenderSignature(Object? body) {
   if (body case final Map<String, Object?> response) {
     final error = response['error'];
 
-    if (error != null) throw Exception(jsonEncode(error));
+    if (error != null) {
+      throw Exception(redactUrlCredentials(jsonEncode(error)));
+    }
 
     if (response['result'] case final String signature) return signature;
   }
 
-  throw Exception('Unexpected Sender response: ${jsonEncode(body)}');
+  throw Exception(
+    'Unexpected Sender response: ${redactUrlCredentials(jsonEncode(body))}',
+  );
 }

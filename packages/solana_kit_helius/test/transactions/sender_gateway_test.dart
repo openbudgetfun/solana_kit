@@ -7,10 +7,7 @@ import 'package:test/test.dart';
 void main() {
   group('resolveSenderAccess (upstream v5.0.0 #421)', () {
     test('unavailable with a reason on a devnet client', () {
-      final access = resolveSenderAccess(
-        apiKey: 'test-key',
-        isDevnet: true,
-      );
+      final access = resolveSenderAccess(apiKey: 'test-key', isDevnet: true);
 
       expect(access, isA<SenderUnavailable>());
       expect((access as SenderUnavailable).reason, contains('mainnet'));
@@ -26,18 +23,53 @@ void main() {
       );
     });
 
-    test('unavailable with an invalid senderUrl', () {
+    test('unavailable with an invalid senderUrl without leaking secrets', () {
+      for (final badUrl in [
+        'not a url :: secret-token-123',
+        'http://user:pass@proxy.example.com/fast?api-key=secret-456',
+        'ftp://proxy.example.com/fast?token=secret-789',
+        'https:///no-host?api-key=secret-abc',
+        'https://',
+      ]) {
+        final access = resolveSenderAccess(
+          apiKey: '',
+          isDevnet: false,
+          senderUrl: badUrl,
+        );
+
+        expect(access, isA<SenderUnavailable>(), reason: 'badUrl=$badUrl');
+        final reason = (access as SenderUnavailable).reason;
+        expect(reason, contains('Invalid senderUrl'));
+        expect(reason, isNot(contains('secret-')));
+        expect(reason, isNot(contains('user:pass')));
+        expect(reason, isNot(contains('proxy.example.com')));
+      }
+    });
+
+    test('treats empty or whitespace senderUrl as unset', () {
+      for (final empty in ['', '   ']) {
+        final access = resolveSenderAccess(
+          apiKey: '',
+          isDevnet: false,
+          senderUrl: empty,
+        );
+        expect(access, isA<SenderUnavailable>());
+        expect(
+          (access as SenderUnavailable).reason,
+          senderApiKeyRequiredMessage,
+        );
+      }
+    });
+
+    test('keeps senderUrl mainnet-only on devnet', () {
       final access = resolveSenderAccess(
         apiKey: '',
-        isDevnet: false,
-        senderUrl: 'not a url ::',
+        isDevnet: true,
+        senderUrl: 'https://proxy.example.com/fast',
       );
 
       expect(access, isA<SenderUnavailable>());
-      expect(
-        (access as SenderUnavailable).reason,
-        contains('Invalid senderUrl'),
-      );
+      expect((access as SenderUnavailable).reason, senderMainnetOnlyMessage);
     });
 
     test('available with a senderUrl proxy and no key', () {
@@ -49,7 +81,7 @@ void main() {
 
       expect(access, isA<SenderAvailable>());
       final available = access as SenderAvailable;
-      expect(available.apiKey, '');
+      expect(available.apiKey, isNull);
       expect(available.url, 'https://proxy.example.com/fast');
     });
 
@@ -93,10 +125,7 @@ void main() {
         url: 'https://proxy.example.com/fast?tenant=one',
       );
 
-      expect(
-        url,
-        startsWith('https://proxy.example.com/fast?tenant=one'),
-      );
+      expect(url, startsWith('https://proxy.example.com/fast?tenant=one'));
       expect(url, contains('swqos_only=true'));
       expect(url, contains('mev-protect=true'));
     });
@@ -108,10 +137,42 @@ void main() {
         apiKey: 'abc',
       );
 
-      expect(
-        url,
-        'https://mainnet.helius-rpc.com/fast?api-key=abc',
+      expect(url, 'https://mainnet.helius-rpc.com/fast?api-key=abc');
+    });
+
+    test('percent-encodes special characters in apiKey', () {
+      final url = senderFastUrl(
+        swqosOnly: false,
+        mevProtect: false,
+        apiKey: 'a&b=c',
       );
+
+      expect(url, 'https://mainnet.helius-rpc.com/fast?api-key=a%26b%3Dc');
+    });
+
+    test('rejects cleartext or hostless custom URLs without leaking them', () {
+      for (final badUrl in [
+        'http://proxy.example.com/fast?api-key=secret-key',
+        'https:///fast?token=secret-token',
+        'https://',
+        'not a url secret-value',
+      ]) {
+        expect(
+          () => senderFastUrl(swqosOnly: false, mevProtect: false, url: badUrl),
+          throwsA(
+            isA<ArgumentError>().having(
+              (e) => e.toString(),
+              'toString',
+              allOf(
+                contains('Invalid senderUrl'),
+                isNot(contains('secret-')),
+                isNot(contains('proxy.example.com')),
+              ),
+            ),
+          ),
+          reason: 'badUrl=$badUrl',
+        );
+      }
     });
   });
 
@@ -139,15 +200,34 @@ void main() {
       expect(tip, BigInt.from(1500000));
     });
 
-    test('throws when the ceiling is below the tier minimum', () {
+    test('throws before contacting the feed when ceiling is below minimum', () {
+      var fetched = false;
       expect(
         () => determineTipSol(
           swqosOnly: false,
           maxTipLamports: 100,
-          fetchTipFloor: () async => 0.0015,
+          fetchTipFloor: () async {
+            fetched = true;
+            return 0.0015;
+          },
         ),
         throwsArgumentError,
       );
+      expect(fetched, isFalse);
+    });
+
+    test('falls back to tier minimum on non-finite feed values', () async {
+      for (final value in [
+        double.nan,
+        double.infinity,
+        double.negativeInfinity,
+      ]) {
+        final tip = await determineTipSol(
+          swqosOnly: false,
+          fetchTipFloor: () async => value,
+        );
+        expect(tip, BigInt.from(minTipLamportsMax));
+      }
     });
 
     test('raises a below-minimum converted tip to the tier minimum', () async {
