@@ -71,6 +71,6 @@ void main() {
 <!-- dprint-ignore -->
 | `solana_kit_associated_token_account` version | [`associated-token-account`](https://github.com/solana-program/associated-token-account) | Released                |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| `0.4.0` – `0.9.2`                             | `program@v8.0.0`                                                                         | 2026-05-30 – 2026-11-29 |
+| `0.4.0` – `0.9.3`                             | `program@v8.0.0`                                                                         | 2026-05-30 – 2026-12-11 |
 
 <!-- upstream-support:end -->
