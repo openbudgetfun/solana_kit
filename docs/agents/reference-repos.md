@@ -54,7 +54,7 @@ Each program repo is pinned to a specific tag or commit in `config/reference-rep
 | `.repos/metaplex-foundation/mpl-token-metadata`       | [metaplex-foundation/mpl-token-metadata](https://github.com/metaplex-foundation/mpl-token-metadata)             | commit `353d01be`                          | `solana_kit_mpl_token_metadata`; Shank IDL at `idls/token_metadata.json`               |
 | `.repos/metaplex-foundation/mpl-core`                 | [metaplex-foundation/mpl-core](https://github.com/metaplex-foundation/mpl-core)                                 | tag `release/core@0.15.3`                  | `solana_kit_mpl_core`; Shank IDL at `idls/mpl_core.json`                               |
 | `.repos/Squads-Protocol/v4`                           | [Squads-Protocol/v4](https://github.com/Squads-Protocol/v4)                                                     | commit `af94153f`                          | `solana_kit_squads`; multisig Shank IDL                                                |
-| `.repos/solana-foundation/solana-attestation-service` | [solana-foundation/solana-attestation-service](https://github.com/solana-foundation/solana-attestation-service) | commit `5b64cf09` (2026-09-01, no tag yet) | `solana_kit_attestation_service`; Shank IDL at `idl/solana_attestation_service.json`   |
+| `.repos/solana-foundation/solana-attestation-service` | [solana-foundation/solana-attestation-service](https://github.com/solana-foundation/solana-attestation-service) | `ts-client-v2.1.0`                         | `solana_kit_attestation_service`; Codama IDL at `idl/solana_attestation_service.json`  |
 
 ## Updating a pinned version
 

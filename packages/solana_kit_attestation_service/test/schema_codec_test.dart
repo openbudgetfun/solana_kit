@@ -339,6 +339,47 @@ void main() {
       );
     });
 
+    test('rejects repeated names before encoding or decoding', () {
+      final schema = makeSchema(
+        [SchemaDataType.u8, SchemaDataType.u8, SchemaDataType.u16],
+        ['id', 'age', 'id'],
+      );
+      final duplicateName = throwsA(
+        isA<ArgumentError>().having(
+          (error) => error.message,
+          'message',
+          contains('field names must be unique'),
+        ),
+      );
+
+      expect(() => getAttestationDataCodec(schema), duplicateName);
+      expect(
+        () => serializeAttestationData(schema, {'id': 1, 'age': 2}),
+        duplicateName,
+      );
+      expect(
+        () => deserializeAttestationData(schema, content([1, 2, 3, 0])),
+        duplicateName,
+      );
+    });
+
+    test('rejects out-of-range values inside a vector', () {
+      final schema = makeSchema([SchemaDataType.vecU8], ['scores']);
+
+      expect(
+        () => serializeAttestationData(schema, {
+          'scores': [1, 256],
+        }),
+        throwsA(
+          isA<SolanaError>().having(
+            (error) => error.code,
+            'code',
+            SolanaErrorCode.codecsNumberOutOfRange,
+          ),
+        ),
+      );
+    });
+
     test('throws when field names and layout lengths disagree', () {
       expect(
         () => getAttestationDataCodec(

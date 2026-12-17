@@ -22,11 +22,14 @@ const { renderVisitor } = await import(join(RENDERER_DIR, "dist/index.node.js"))
 const { visit } = await import(join(RENDERER_DIR, "node_modules/@codama/visitors-core/dist/index.node.mjs"));
 const {
   accountNode,
+  arrayTypeNode,
   definedTypeLinkNode,
   definedTypeNode,
+  enumEmptyVariantTypeNode,
+  enumTypeNode,
   instructionArgumentNode,
   numberTypeNode,
-
+  prefixedCountNode,
   structFieldTypeNode,
   structTypeNode,
 } = await import(join(RENDERER_DIR, "node_modules/@codama/nodes/dist/index.node.mjs"));
@@ -158,14 +161,7 @@ function prepareSquadsMultisigRoot(root) {
   return root;
 }
 
-// The Attestation Service is a pinocchio/shank program whose accounts are
-// tagged with a 1-byte type discriminator that the shank IDL does not model.
-// Prepend a `discriminator` u8 field to every account struct so the generated
-// codecs read and write it, mirroring the upstream TS client's codama
-// transformer in scripts/generate-clients.js. The `layout` arguments of
-// createSchema and changeSchemaVersion are retyped from a byte blob to a
-// u32-prefixed array of the `schemaDataType` enum — identical wire format,
-// and the same typed API the upstream client renders.
+// Variant order is the wire discriminant in SAS program/src/state/schema.rs.
 const SCHEMA_DATA_TYPE_VARIANTS = [
   "U8", "U16", "U32", "U64", "U128",
   "I8", "I16", "I32", "I64", "I128",
@@ -176,75 +172,106 @@ const SCHEMA_DATA_TYPE_VARIANTS = [
 ];
 
 function prepareSolanaAttestationServiceRoot(root) {
-  const accounts = root.accounts ?? [];
-
-  if (accounts.length !== 3) {
-    throw new Error(
-      `prepareSolanaAttestationServiceRoot: expected 3 accounts, found ${accounts.length}`,
-    );
+  if (root.kind !== "rootNode" || root.program?.name !== "solana_attestation_service") {
+    throw new Error("Expected the Solana Attestation Service Codama IDL");
   }
 
-  for (const account of accounts) {
-    if (account.type?.kind !== "struct") {
-      throw new Error(
-        `prepareSolanaAttestationServiceRoot: account ${account.name} has no struct type`,
-      );
+  const { program } = root;
+  // These empty structs exist solely to declare seeds. Never drop a real
+  // account if upstream adds data to one of them.
+  const pdaOnly = new Set(["schemaMint", "attestationMint", "eventAuthority", "sasAuthority"]);
+  const dataAccounts = new Set(["attestation", "credential", "schema"]);
+  const accounts = [];
+  for (const account of program.accounts) {
+    const { name, data, pda } = account;
+    if (account.kind !== "accountNode" || data?.kind !== "structTypeNode" || !Array.isArray(data.fields)) {
+      throw new Error(`Invalid SAS account struct: ${name}`);
     }
-
-    if (account.type.fields.some((field) => field.name === "discriminator")) {
-      throw new Error(
-        `prepareSolanaAttestationServiceRoot: account ${account.name} already has a discriminator field`,
-      );
-    }
-
-    account.type.fields.unshift({ name: "discriminator", type: "u8" });
-  }
-
-  if (root.types?.some((node) => node.name === "schemaDataType")) {
-    throw new Error(
-      "prepareSolanaAttestationServiceRoot: schemaDataType already defined",
-    );
-  }
-
-  root.types = [
-    ...(root.types ?? []),
-    {
-      name: "schemaDataType",
-      type: {
-        kind: "enum",
-        variants: SCHEMA_DATA_TYPE_VARIANTS.map((name) => ({ name })),
-      },
-    },
-  ];
-
-  let retyped = 0;
-
-  for (const instruction of root.instructions ?? []) {
-    if (!["CreateSchema", "ChangeSchemaVersion"].includes(instruction.name)) {
+    if (pdaOnly.delete(name)) {
+      if (
+        data.fields.length !== 0 ||
+        pda?.kind !== "pdaLinkNode" ||
+        pda.name !== name ||
+        !program.pdas.some((node) => node.kind === "pdaNode" && node.name === name)
+      ) {
+        throw new Error(`Expected an empty SAS PDA account: ${name}`);
+      }
       continue;
     }
-
-    for (const argument of instruction.args ?? []) {
-      if (argument.name === "layout") {
-        if (argument.type !== "bytes") {
-          throw new Error(
-            `prepareSolanaAttestationServiceRoot: ${instruction.name}.layout is not bytes`,
-          );
-        }
-
-        argument.type = { vec: { defined: "schemaDataType" } };
-        retyped += 1;
-      }
+    if (
+      !dataAccounts.delete(name) ||
+      data.fields.length === 0 ||
+      data.fields.some((field) => field.name === "discriminator")
+    ) {
+      throw new Error(`Unexpected SAS data account: ${name}`);
     }
+    // The program writes the tag before the Rust struct.
+    data.fields.unshift(structFieldTypeNode({ name: "discriminator", type: numberTypeNode("u8") }));
+    accounts.push(account);
+  }
+  if (pdaOnly.size || dataAccounts.size) {
+    throw new Error(`Missing SAS accounts: ${[...pdaOnly, ...dataAccounts].join(", ")}`);
   }
 
-  if (retyped !== 2) {
-    throw new Error(
-      `prepareSolanaAttestationServiceRoot: expected 2 layout arguments, retyped ${retyped}`,
+  for (const name of ["createSchema", "changeSchemaVersion"]) {
+    const instruction = program.instructions.find((node) => node.name === name);
+    const layouts = instruction?.arguments.filter((arg) => arg.name === "layout");
+    const type = layouts?.[0]?.type;
+    if (
+      layouts?.length !== 1 ||
+      type?.kind !== "sizePrefixTypeNode" ||
+      type.type?.kind !== "bytesTypeNode" ||
+      type.prefix?.kind !== "numberTypeNode" ||
+      type.prefix.format !== "u32" ||
+      type.prefix.endian !== "le"
+    ) {
+      throw new Error(`Expected u32-prefixed SAS layout bytes on ${name}`);
+    }
+    layouts[0].type = arrayTypeNode(
+      definedTypeLinkNode("schemaDataType"),
+      prefixedCountNode(type.prefix),
     );
   }
 
-  return root;
+  // CloseAttestationEvent encodes the body after the eight-byte self-CPI tag.
+  // Its first field already carries the event's own one-byte discriminator.
+  const [event] = program.events;
+  const tag = event?.discriminators?.[0];
+  const kind = event?.data?.fields?.[0];
+  if (
+    program.events.length !== 1 ||
+    event.name !== "closeAttestationEvent" ||
+    event.discriminators?.length !== 1 ||
+    tag?.offset !== 0 ||
+    tag.constant?.value?.encoding !== "base16" ||
+    tag.constant.value.data !== "e445a52e51cb9a1d" ||
+    event.data?.kind !== "structTypeNode" ||
+    kind?.name !== "discriminator" ||
+    kind.type?.format !== "u8" ||
+    program.definedTypes.length !== 0
+  ) {
+    throw new Error("Unexpected SAS event or defined types");
+  }
+
+  return {
+    ...root,
+    program: {
+      ...program,
+      // Match the program name previously normalized by nodes-from-anchor.
+      name: "solanaAttestationService",
+      accounts,
+      // Keep the package's handwritten PDA helpers and AttestationServiceError.
+      pdas: [],
+      errors: [],
+      definedTypes: [
+        definedTypeNode({ name: event.name, type: event.data }),
+        definedTypeNode({
+          name: "schemaDataType",
+          type: enumTypeNode(SCHEMA_DATA_TYPE_VARIANTS.map((name) => enumEmptyVariantTypeNode(name))),
+        }),
+      ],
+    },
+  };
 }
 
 function prepareStakeRoot(root) {
@@ -349,10 +376,9 @@ function prepareStakeRoot(root) {
 // Map: repo-name → { idlPath, outputDir, packageDir }
 //
 // Entries without `idlPath` read `.repos/solana-program/<repo>/idl.json`,
-// which is a Codama-native root node. Entries with `idlPath` point at an
-// Anchor/shank-format IDL that is converted with @codama/nodes-from-anchor
-// first; `programName` pins the renderer-facing program name so generated
-// identifiers and barrel files stay stable across upstream regeneration.
+// which is a Codama-native root node. For Anchor/shank IDLs converted
+// with @codama/nodes-from-anchor, `programName` keeps generated identifiers
+// and barrel files stable across upstream regeneration.
 const PROGRAMS = [
   { repo: "system",              pkg: "solana_kit_system" },
   { repo: "token",               pkg: "solana_kit_token" },
@@ -385,7 +411,6 @@ const PROGRAMS = [
     pkg: "solana_kit_attestation_service",
     idlPath:
       ".repos/solana-foundation/solana-attestation-service/idl/solana_attestation_service.json",
-    programName: "solana_attestation_service",
   },
 ];
 
@@ -505,7 +530,9 @@ for (const { repo, pkg, idlPath: idlPathOverride, programName } of PROGRAMS) {
     // the whole run before other programs are generated.
     let root;
 
-    if (idlJson.kind === "rootNode") {
+    if (repo === "solana-attestation-service") {
+      root = prepareSolanaAttestationServiceRoot(idlJson);
+    } else if (idlJson.kind === "rootNode") {
       root = repo === "stake"
         ? prepareStakeRoot(idlJson)
         : repo === "token-2022"
@@ -530,9 +557,6 @@ for (const { repo, pkg, idlPath: idlPathOverride, programName } of PROGRAMS) {
         root = rootNodeFromAnchor(fixed);
       } else if (repo === "squads-multisig") {
         const fixed = prepareSquadsMultisigRoot(idlJson);
-        root = rootNodeFromAnchor(fixed);
-      } else if (repo === "solana-attestation-service") {
-        const fixed = prepareSolanaAttestationServiceRoot(idlJson);
         root = rootNodeFromAnchor(fixed);
       } else {
         root = rootNodeFromAnchor(idlJson);

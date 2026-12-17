@@ -129,17 +129,17 @@ final _attestationAlt = Attestation(
 
 final Uint8List _eventData = bytes([9, 9]);
 final _event = CloseAttestationEvent(
-  discriminator: 7,
+  discriminator: 0,
   schema: a1,
   attestationData: _eventData,
 );
 final _eventClone = CloseAttestationEvent(
-  discriminator: 7,
+  discriminator: 0,
   schema: a1,
   attestationData: _eventData,
 );
 final _eventAlt = CloseAttestationEvent(
-  discriminator: 7,
+  discriminator: 0,
   schema: a2,
   attestationData: _eventData,
 );
@@ -180,6 +180,25 @@ void main() {
         _eventAlt,
         'CloseAttestationEvent',
       );
+    });
+
+    test('reads the close event body after the self-CPI tag', () {
+      // program/src/events.rs encodes the tag, event kind, schema and blob.
+      final envelope = bytes([
+        0xe4, 0x45, 0xa5, 0x2e, 0x51, 0xcb, 0x9a, 0x1d, //
+        0, ...Uint8List(32), //
+        2, 0, 0, 0, 9, 9,
+      ]);
+      final codec = getCloseAttestationEventCodec();
+      final (event, end) = codec.read(envelope, 8);
+
+      expect(
+        identifySolanaAttestationServiceInstruction(envelope),
+        SolanaAttestationServiceInstruction.emitEvent,
+      );
+      expect(event, _event);
+      expect(end, envelope.length);
+      expect(codec.encode(event), envelope.sublist(8));
     });
 
     test('round trips the schema data type enum', () {
