@@ -51,35 +51,25 @@ getEnableMemoTransfersInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'enableMemoTransfers instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'enableMemoTransfers instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (EnableMemoTransfersInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(30),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(0),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(30)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(0)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      EnableMemoTransfersInstructionData(),
-      newOffset,
-    );
+    return (EnableMemoTransfersInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

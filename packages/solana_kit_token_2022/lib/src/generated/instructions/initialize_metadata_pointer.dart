@@ -89,26 +89,19 @@ getInitializeMetadataPointerInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeMetadataPointer instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeMetadataPointer instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeMetadataPointerInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(39),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(0),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(39)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(0)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
@@ -168,9 +161,7 @@ Instruction getInitializeMetadataPointerInstruction({
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: mint, role: AccountRole.writable),
-    ],
+    accounts: [AccountMeta(address: mint, role: AccountRole.writable)],
     data: getInitializeMetadataPointerInstructionDataEncoder().encode(
       instructionData,
     ),

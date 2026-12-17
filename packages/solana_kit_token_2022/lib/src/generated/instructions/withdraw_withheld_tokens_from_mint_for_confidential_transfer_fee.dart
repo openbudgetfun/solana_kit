@@ -66,24 +66,17 @@ getWithdrawWithheldTokensFromMintForConfidentialTransferFeeInstructionDataDecode
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'withdrawWithheldTokensFromMintForConfidentialTransferFee instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'withdrawWithheldTokensFromMintForConfidentialTransferFee instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (WithdrawWithheldTokensFromMintForConfidentialTransferFeeInstructionData, int)
   readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(37),
-    ).read(bytes, offset + 0);
-    getConstantDecoder(
-      getU8Encoder().encode(1),
-    ).read(bytes, offset + 1);
+    getConstantDecoder(getU8Encoder().encode(37)).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(1)).read(bytes, offset + 1);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
@@ -116,10 +109,7 @@ getWithdrawWithheldTokensFromMintForConfidentialTransferFeeInstructionDataDecode
     VariableSizeDecoder<Map<String, Object?>>() =>
       VariableSizeDecoder<
         WithdrawWithheldTokensFromMintForConfidentialTransferFeeInstructionData
-      >(
-        read: readTopLevel,
-        maxSize: structDecoder.maxSize,
-      ),
+      >(read: readTopLevel, maxSize: structDecoder.maxSize),
   };
 }
 

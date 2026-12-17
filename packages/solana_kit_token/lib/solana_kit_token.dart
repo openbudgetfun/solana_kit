@@ -36,34 +36,14 @@
 /// - `getCreateMintInstructionPlan`: create a new token mint
 /// - `getMintToAtaInstructionPlan`: mint tokens to an ATA (created if needed)
 /// - `getTransferToAtaInstructionPlan`: transfer to a recipient's ATA
+/// - `assertValidTokenTransferDestination`: validate a transfer destination
+///   against on-chain recipient and token account state
 library;
 
 export 'package:solana_kit_associated_token_account/solana_kit_associated_token_account.dart';
 
+export 'src/assert_valid_token_transfer_destination.dart';
 export 'src/create_mint.dart';
-export 'src/generated/token.dart'
-    hide
-        AssociatedTokenInstruction,
-        CreateAssociatedTokenIdempotentInstructionData,
-        CreateAssociatedTokenInstructionData,
-        RecoverNestedAssociatedTokenInstructionData,
-        associatedTokenErrorInvalidOwner,
-        getAssociatedTokenErrorMessage,
-        getCreateAssociatedTokenIdempotentInstruction,
-        getCreateAssociatedTokenIdempotentInstructionDataCodec,
-        getCreateAssociatedTokenIdempotentInstructionDataDecoder,
-        getCreateAssociatedTokenIdempotentInstructionDataEncoder,
-        getCreateAssociatedTokenInstruction,
-        getCreateAssociatedTokenInstructionDataCodec,
-        getCreateAssociatedTokenInstructionDataDecoder,
-        getCreateAssociatedTokenInstructionDataEncoder,
-        getRecoverNestedAssociatedTokenInstruction,
-        getRecoverNestedAssociatedTokenInstructionDataCodec,
-        getRecoverNestedAssociatedTokenInstructionDataDecoder,
-        getRecoverNestedAssociatedTokenInstructionDataEncoder,
-        isAssociatedTokenError,
-        parseCreateAssociatedTokenIdempotentInstruction,
-        parseCreateAssociatedTokenInstruction,
-        parseRecoverNestedAssociatedTokenInstruction;
+export 'src/generated/token.dart';
 export 'src/mint_to_ata.dart';
 export 'src/transfer_to_ata.dart';

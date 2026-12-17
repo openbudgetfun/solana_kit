@@ -28,9 +28,7 @@ Encoder<RevokeInstructionData> getRevokeInstructionDataEncoder() {
 
   return transformEncoder(
     structEncoder,
-    (RevokeInstructionData value) => <String, Object?>{
-      'discriminator': 5,
-    },
+    (RevokeInstructionData value) => <String, Object?>{'discriminator': 5},
   );
 }
 
@@ -40,29 +38,21 @@ Decoder<RevokeInstructionData> getRevokeInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'revoke instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'revoke instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (RevokeInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(5),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(5)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      RevokeInstructionData(),
-      newOffset,
-    );
+    return (RevokeInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

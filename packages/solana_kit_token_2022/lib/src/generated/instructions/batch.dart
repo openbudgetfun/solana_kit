@@ -16,9 +16,7 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class BatchInstructionData {
-  const BatchInstructionData({
-    required this.data,
-  }) : discriminator = 255;
+  const BatchInstructionData({required this.data}) : discriminator = 255;
 
   final int discriminator;
   final List<Map<String, Object?>> data;
@@ -73,29 +71,22 @@ Decoder<BatchInstructionData> getBatchInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'batch instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'batch instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (BatchInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(255),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(255)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
     return (
-      BatchInstructionData(
-        data: map['data']! as List<Map<String, Object?>>,
-      ),
+      BatchInstructionData(data: map['data']! as List<Map<String, Object?>>),
       newOffset,
     );
   }
@@ -134,9 +125,7 @@ Instruction getBatchInstruction({
 
   required List<Map<String, Object?>> data,
 }) {
-  final instructionData = BatchInstructionData(
-    data: data,
-  );
+  final instructionData = BatchInstructionData(data: data);
 
   return Instruction(
     programAddress: programAddress,

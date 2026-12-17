@@ -16,9 +16,7 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class TransferInstructionData {
-  const TransferInstructionData({
-    required this.amount,
-  }) : discriminator = 3;
+  const TransferInstructionData({required this.amount}) : discriminator = 3;
 
   final int discriminator;
   final BigInt amount;
@@ -46,29 +44,22 @@ Decoder<TransferInstructionData> getTransferInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'transfer instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'transfer instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (TransferInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(3),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(3)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
     return (
-      TransferInstructionData(
-        amount: map['amount']! as BigInt,
-      ),
+      TransferInstructionData(amount: map['amount']! as BigInt),
       newOffset,
     );
   }
@@ -111,9 +102,7 @@ Instruction getTransferInstruction({
   required BigInt amount,
   bool authorityIsSigner = true,
 }) {
-  final instructionData = TransferInstructionData(
-    amount: amount,
-  );
+  final instructionData = TransferInstructionData(amount: amount);
 
   return Instruction(
     programAddress: programAddress,

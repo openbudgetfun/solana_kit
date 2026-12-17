@@ -3,7 +3,7 @@
 // Usage: node scripts/generate_program_packages.mjs [--check] [--program=<repo>]
 //   --check: only report which packages would change, don't write files
 //   --program: only generate the package for the selected repository
-import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "fs";
+import { cpSync, existsSync, mkdtempSync, readFileSync, readdirSync, rmSync } from "fs";
 import { tmpdir } from "os";
 import { join, resolve } from "path";
 import { fileURLToPath } from "url";
@@ -458,12 +458,102 @@ const LINK_OVERRIDES = {
   },
 };
 
+const EXPECTED_ASSOCIATED_TOKEN_PROGRAM_ADDRESS =
+  "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL";
+const EXPECTED_ASSOCIATED_TOKEN_INSTRUCTIONS = [
+  "createAssociatedToken",
+  "createAssociatedTokenIdempotent",
+  "recoverNestedAssociatedToken",
+  "createAssociatedTokenWithArgs",
+];
+const EXPECTED_ASSOCIATED_TOKEN_PDAS = ["associatedToken"];
+const EXPECTED_ASSOCIATED_TOKEN_ERRORS = ["invalidOwner"];
+const EXPECTED_ASSOCIATED_TOKEN_DEFINED_TYPES = ["createMode"];
+
+// Token and Token-2022 IDLs bundle `associatedToken` in `additionalPrograms`,
+// while Dart exposes the canonical handwritten `solana_kit_associated_token_account`
+// package (re-exported by both `solana_kit_token` and `solana_kit_token_2022`).
+// Assert the bundled secondary program's exact identity and surface so any
+// unexpected additional program or new ATA instruction fails generation loudly,
+// then omit it before rendering.
+function omitCanonicalAssociatedTokenProgram(root, label) {
+  const additionalPrograms = root.additionalPrograms ?? [];
+  if (additionalPrograms.length !== 1) {
+    throw new Error(
+      `${label}: expected 1 additionalProgram (associatedToken), found ${additionalPrograms.length}`,
+    );
+  }
+
+  const [associatedToken] = additionalPrograms;
+  if (
+    associatedToken?.kind !== "programNode" ||
+    associatedToken.name !== "associatedToken" ||
+    associatedToken.publicKey !== EXPECTED_ASSOCIATED_TOKEN_PROGRAM_ADDRESS
+  ) {
+    throw new Error(
+      `${label}: unexpected additionalProgram ${associatedToken?.name}@${associatedToken?.publicKey}`,
+    );
+  }
+
+  const accounts = (associatedToken.accounts ?? []).map((node) => node.name);
+  if (accounts.length !== 0) {
+    throw new Error(
+      `${label}: unexpected associatedToken accounts: ${accounts.join(", ")}`,
+    );
+  }
+
+  const assertNames = (field, actual, expected) => {
+    if (
+      actual.length !== expected.length ||
+      actual.some((name, index) => name !== expected[index])
+    ) {
+      throw new Error(
+        `${label}: unexpected associatedToken ${field}: [${actual.join(", ")}] (expected [${expected.join(", ")}])`,
+      );
+    }
+  };
+
+  assertNames(
+    "instructions",
+    (associatedToken.instructions ?? []).map((node) => node.name),
+    EXPECTED_ASSOCIATED_TOKEN_INSTRUCTIONS,
+  );
+  assertNames(
+    "pdas",
+    (associatedToken.pdas ?? []).map((node) => node.name),
+    EXPECTED_ASSOCIATED_TOKEN_PDAS,
+  );
+  assertNames(
+    "errors",
+    (associatedToken.errors ?? []).map((node) => node.name),
+    EXPECTED_ASSOCIATED_TOKEN_ERRORS,
+  );
+  assertNames(
+    "definedTypes",
+    (associatedToken.definedTypes ?? []).map((node) => node.name),
+    EXPECTED_ASSOCIATED_TOKEN_DEFINED_TYPES,
+  );
+
+  return {
+    ...root,
+    additionalPrograms: [],
+  };
+}
+
+function prepareTokenRoot(root) {
+  return omitCanonicalAssociatedTokenProgram(root, "prepareTokenRoot");
+}
+
 // Retarget each account's TLV extension region at the hand-written link.
 //
 // The region is `remainderOption(hiddenPrefix(array(extension, remainder)))`;
 // only the innermost array is replaced, so the option and hidden-prefix
 // wrappers keep coming from the IDL and the wire format is unchanged.
 function prepareToken2022Root(root) {
+  const preparedRoot = omitCanonicalAssociatedTokenProgram(
+    root,
+    "prepareToken2022Root",
+  );
   let rewritten = 0;
   const visit = (node) => {
     if (Array.isArray(node)) {
@@ -486,7 +576,7 @@ function prepareToken2022Root(root) {
     }
     Object.values(node).forEach(visit);
   };
-  visit(root);
+  visit(preparedRoot);
 
   if (rewritten !== 2) {
     throw new Error(
@@ -494,7 +584,7 @@ function prepareToken2022Root(root) {
     );
   }
 
-  return root;
+  return preparedRoot;
 }
 
 for (const { repo, pkg, idlPath: idlPathOverride, programName } of PROGRAMS) {
@@ -519,10 +609,11 @@ for (const { repo, pkg, idlPath: idlPathOverride, programName } of PROGRAMS) {
   console.log(`Generating ${pkg} from ${repo}...`);
   const idlJson = JSON.parse(readFileSync(idlPath, "utf-8"));
 
-  const checkDirectory = CHECK_ONLY
-    ? mkdtempSync(join(tmpdir(), "solana-kit-program-generation-"))
-    : undefined;
-  const renderDir = checkDirectory == null ? outDir : join(checkDirectory, repo);
+  // Always render inside an isolated temporary directory whose path preserves
+  // `<pkg>/lib/src/generated` so `linkOverrides` resolves relative imports and
+  // `dart format` uses identical settings in both write and `--check` modes.
+  const stageDirectory = mkdtempSync(join(tmpdir(), "solana-kit-program-generation-"));
+  const renderDir = join(stageDirectory, pkg, "lib/src/generated");
 
   try {
     // Preparing the root runs the repository's IDL assertions, so it belongs
@@ -535,9 +626,11 @@ for (const { repo, pkg, idlPath: idlPathOverride, programName } of PROGRAMS) {
     } else if (idlJson.kind === "rootNode") {
       root = repo === "stake"
         ? prepareStakeRoot(idlJson)
-        : repo === "token-2022"
-          ? prepareToken2022Root(idlJson)
-          : idlJson;
+        : repo === "token"
+          ? prepareTokenRoot(idlJson)
+          : repo === "token-2022"
+            ? prepareToken2022Root(idlJson)
+            : idlJson;
     } else {
       // Anchor/shank-format IDL: pin the renderer-facing program name, then
       // convert with @codama/nodes-from-anchor.
@@ -575,6 +668,8 @@ for (const { repo, pkg, idlPath: idlPathOverride, programName } of PROGRAMS) {
     } else if (CHECK_ONLY) {
       console.log(`  ✓ ${pkg} generated output is current`);
     } else {
+      rmSync(outDir, { recursive: true, force: true });
+      cpSync(renderDir, outDir, { recursive: true });
       console.log(`  ✓ ${pkg} generated to ${outDir}`);
     }
   } catch (error) {
@@ -584,7 +679,7 @@ for (const { repo, pkg, idlPath: idlPathOverride, programName } of PROGRAMS) {
     if (error.stack) console.error(error.stack.split("\n").slice(0, 5).join("\n"));
     process.exitCode = 1;
   } finally {
-    if (checkDirectory) rmSync(checkDirectory, { recursive: true, force: true });
+    rmSync(stageDirectory, { recursive: true, force: true });
   }
 }
 

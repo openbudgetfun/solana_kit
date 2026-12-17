@@ -89,7 +89,7 @@ Generated with `codama-renderers-dart` from the metaplex-foundation / mpl-token-
 <!-- dprint-ignore -->
 | `solana_kit` version | [`mpl-token-metadata`](https://github.com/metaplex-foundation/mpl-token-metadata) | Released     |
 | -------------------- | --------------------------------------------------------------------------------- | ------------ |
-| _next release_       | `353d01be4af3`                                                                    | _unreleased_ |
+| _next release_       | `js@v4.0.0`                                                                       | _unreleased_ |
 | `0.9.0` – `0.9.3`    | `349e061053c6`                                                                    | —            |
 
 <!-- upstream-support:end -->

@@ -16,9 +16,8 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class UnwrapLamportsInstructionData {
-  const UnwrapLamportsInstructionData({
-    required this.amount,
-  }) : discriminator = 45;
+  const UnwrapLamportsInstructionData({required this.amount})
+    : discriminator = 45;
 
   final int discriminator;
   final BigInt? amount;
@@ -53,32 +52,25 @@ getUnwrapLamportsInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'unwrapLamports instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'unwrapLamports instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (UnwrapLamportsInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(45),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(45)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
     return (
-      UnwrapLamportsInstructionData(
-        amount: map['amount'] as BigInt?,
-      ),
+      UnwrapLamportsInstructionData(amount: map['amount'] as BigInt?),
       newOffset,
     );
   }
@@ -121,9 +113,7 @@ Instruction getUnwrapLamportsInstruction({
   required BigInt? amount,
   bool authorityIsSigner = true,
 }) {
-  final instructionData = UnwrapLamportsInstructionData(
-    amount: amount,
-  );
+  final instructionData = UnwrapLamportsInstructionData(amount: amount);
 
   return Instruction(
     programAddress: programAddress,

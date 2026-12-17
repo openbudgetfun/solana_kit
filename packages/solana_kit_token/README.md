@@ -103,7 +103,7 @@ void main() {
 - `getCreateAssociatedTokenAccountInstruction` (re-exported from ATA package)
 - `parseTransferInstruction`, `parseMintToInstruction`, and other generated parsers
 - `tokenProgramAddress` constant
-- `getCreateMintInstructionPlan`, `getMintToAtaInstructionPlan`, `getTransferToAtaInstructionPlan` (ergonomic helpers)
+- `getCreateMintInstructionPlan`, `getMintToAtaInstructionPlan`, `getTransferToAtaInstructionPlan`, `assertValidTokenTransferDestination` (ergonomic helpers)
 
 ## Re-exports
 
@@ -113,12 +113,42 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 
 `getCreateMintInstructionPlan` keeps account creation and mint initialization in one atomic group. Use the transaction planner to keep both instructions together. If transaction limits require splitting this group, the standard executor rejects it before submitting either transaction, protecting the uninitialized mint.
 
+## Migration notes (0.11.0)
+
+Regenerating the SPL Token client with the current `codama-renderers-dart` generator introduces two intentional hardening changes:
+
+1. **Fixed instruction discriminators**: Generated `*InstructionData` constructors no longer accept an explicit `discriminator:` named parameter; each instruction type hardcodes its canonical SPL Token tag.
+2. **Exact account byte lengths**: Generated account decoders enforce exact SPL Token account sizes (`getMintDecoder()` requires `82` bytes, `getTokenDecoder()` requires `165` bytes, `getMultisigDecoder()` requires `355` bytes) and throw `SolanaErrorCode.codecsInvalidByteLength` on truncated or trailing bytes.
+
+```dart
+import 'dart:typed_data';
+
+import 'package:solana_kit_token/solana_kit_token.dart';
+
+void migrate(Uint8List splTokenBytes, Uint8List token2022Bytes) {
+  // Remove explicit discriminator arguments:
+  // Before: TransferInstructionData(discriminator: 3, amount: BigInt.from(10))
+  final transferData = TransferInstructionData(amount: BigInt.from(10));
+
+  // SPL Token accounts must have exact length (82 Mint, 165 Token, 355 Multisig):
+  final token = getTokenDecoder().decode(splTokenBytes);
+
+  // For Token-2022 extended accounts (>165 bytes), use solana_kit_token_2022
+  // or slice the 165-byte base prefix before decoding with solana_kit_token:
+  final baseToken = getTokenDecoder().decode(
+    Uint8List.sublistView(token2022Bytes, 0, tokenSize),
+  );
+  print('${transferData.amount} ${token.amount} ${baseToken.amount}');
+}
+```
+
 ## Upstream reference
 
 <!-- upstream-support:start -->
 <!-- dprint-ignore -->
 | `solana_kit_token` version | [`token`](https://github.com/solana-program/token) | Released                |
 | -------------------------- | -------------------------------------------------- | ----------------------- |
+| _next release_             | `js@v0.19.0`                                       | _unreleased_            |
 | `0.10.1` – `0.10.3`        | `js@v0.18.0`                                       | 2026-11-01 – 2026-12-11 |
 | `0.10.0`                   | `js@v0.17.0`                                       | 2026-10-12              |
 | `0.8.2` – `0.9.0`          | `js@v0.16.1`                                       | 2026-09-06 – 2026-09-21 |
@@ -129,4 +159,4 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 
 <!-- upstream-support:end -->
 
-Generated layer mirrors [solana-program/token](https://github.com/solana-program/token) at `js@v0.17.0`.
+Generated layer mirrors [solana-program/token](https://github.com/solana-program/token) at `js@v0.19.0`.

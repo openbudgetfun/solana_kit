@@ -16,9 +16,8 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class InitializeMultisigInstructionData {
-  const InitializeMultisigInstructionData({
-    required this.m,
-  }) : discriminator = 2;
+  const InitializeMultisigInstructionData({required this.m})
+    : discriminator = 2;
 
   final int discriminator;
   final int m;
@@ -48,34 +47,24 @@ getInitializeMultisigInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeMultisig instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeMultisig instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeMultisigInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(2),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(2)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      InitializeMultisigInstructionData(
-        m: map['m']! as int,
-      ),
-      newOffset,
-    );
+    return (InitializeMultisigInstructionData(m: map['m']! as int), newOffset);
   }
 
   return switch (structDecoder) {
@@ -113,9 +102,7 @@ Instruction getInitializeMultisigInstruction({
   required Address rent,
   required int m,
 }) {
-  final instructionData = InitializeMultisigInstructionData(
-    m: m,
-  );
+  final instructionData = InitializeMultisigInstructionData(m: m);
 
   return Instruction(
     programAddress: programAddress,

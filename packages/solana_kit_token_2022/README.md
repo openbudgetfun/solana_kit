@@ -143,7 +143,7 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 <!-- dprint-ignore -->
 | `solana_kit_token_2022` version | [`token-2022`](https://github.com/solana-program/token-2022) | Released                |
 | ------------------------------- | ------------------------------------------------------------ | ----------------------- |
-| _next release_                  | `js@v0.20.2`                                                 | _unreleased_            |
+| _next release_                  | `js@v0.21.0`                                                 | _unreleased_            |
 | `0.10.2` – `0.10.3`             | `js@v0.20.1`                                                 | 2026-11-29 – 2026-12-11 |
 | `0.10.1`                        | `js@v0.20.0`                                                 | 2026-11-01              |
 | `0.10.0`                        | `js@v0.19.0`                                                 | 2026-10-12              |
@@ -156,6 +156,6 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 
 <!-- upstream-support:end -->
 
-Generated layer mirrors [solana-program/token-2022](https://github.com/solana-program/token-2022) at `js@v0.19.0`.
+Generated layer mirrors [solana-program/token-2022](https://github.com/solana-program/token-2022) at `js@v0.21.0`.
 
 Accounts decode their TLV extension region the way the program reads it: entries are walked until an `Uninitialized` header or the end of the data. Accounts allocated with unused space — including the two-byte padding that keeps a mint from colliding with the multisig account length — decode correctly, and padding is never reported as an extension.

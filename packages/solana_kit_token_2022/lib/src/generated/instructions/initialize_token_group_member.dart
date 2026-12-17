@@ -63,14 +63,11 @@ getInitializeTokenGroupMemberInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializeTokenGroupMember instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializeTokenGroupMember instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializeTokenGroupMemberInstructionData, int) readTopLevel(
@@ -87,10 +84,7 @@ getInitializeTokenGroupMemberInstructionDataDecoder() {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      InitializeTokenGroupMemberInstructionData(),
-      newOffset,
-    );
+    return (InitializeTokenGroupMemberInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

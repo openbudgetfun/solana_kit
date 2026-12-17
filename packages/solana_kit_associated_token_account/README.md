@@ -33,6 +33,8 @@ Future<void> main() async {
 
 The cluster accepts CreateWithArgs only after `replace_ata_with_p_ata` (`pata6uFabFDejC1U7rpmFj9s1FhmiPyWk6D51U1ksx3`) activates. `getCreateAssociatedTokenInstruction` and `getCreateAssociatedTokenIdempotentInstruction` are unchanged.
 
+`getRecoverNestedAssociatedTokenInstruction` also accepts an optional eighth readonly `nestedTokenProgram` account for mixed-mint recovery where the nested token account belongs to a different token program than the owner token account, and an optional `multiSigners` list for multisig wallet recovery (marking `walletAddress` writable non-signer, populating slot 8 with `nestedTokenProgram ?? tokenProgram`, and appending each multisig signer as a readonly signer in order).
+
 ```dart
 import 'package:solana_kit_addresses/solana_kit_addresses.dart';
 import 'package:solana_kit_associated_token_account/solana_kit_associated_token_account.dart';

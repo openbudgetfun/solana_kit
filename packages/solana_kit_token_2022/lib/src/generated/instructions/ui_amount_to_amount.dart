@@ -17,9 +17,8 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class UiAmountToAmountInstructionData {
-  const UiAmountToAmountInstructionData({
-    required this.uiAmount,
-  }) : discriminator = 24;
+  const UiAmountToAmountInstructionData({required this.uiAmount})
+    : discriminator = 24;
 
   final int discriminator;
   final String uiAmount;
@@ -49,32 +48,25 @@ getUiAmountToAmountInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'uiAmountToAmount instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'uiAmountToAmount instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (UiAmountToAmountInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(24),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(24)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
     return (
-      UiAmountToAmountInstructionData(
-        uiAmount: map['uiAmount']! as String,
-      ),
+      UiAmountToAmountInstructionData(uiAmount: map['uiAmount']! as String),
       newOffset,
     );
   }
@@ -113,15 +105,11 @@ Instruction getUiAmountToAmountInstruction({
   required Address mint,
   required String uiAmount,
 }) {
-  final instructionData = UiAmountToAmountInstructionData(
-    uiAmount: uiAmount,
-  );
+  final instructionData = UiAmountToAmountInstructionData(uiAmount: uiAmount);
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: mint, role: AccountRole.readonly),
-    ],
+    accounts: [AccountMeta(address: mint, role: AccountRole.readonly)],
     data: getUiAmountToAmountInstructionDataEncoder().encode(instructionData),
   );
 }

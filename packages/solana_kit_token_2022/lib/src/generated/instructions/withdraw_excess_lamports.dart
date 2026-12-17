@@ -42,32 +42,24 @@ getWithdrawExcessLamportsInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'withdrawExcessLamports instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'withdrawExcessLamports instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (WithdrawExcessLamportsInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(38),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(38)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      WithdrawExcessLamportsInstructionData(),
-      newOffset,
-    );
+    return (WithdrawExcessLamportsInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

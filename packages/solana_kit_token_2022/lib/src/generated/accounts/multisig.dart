@@ -82,26 +82,20 @@ Decoder<Multisig> getMultisigDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'multisig account decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'multisig account decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (Multisig, int) readTopLevel(Uint8List bytes, int offset) {
     if (bytes.length - offset < 355) {
-      throw SolanaError(
-        SolanaErrorCode.codecsInvalidByteLength,
-        {
-          'codecDescription': 'multisig discriminator',
-          'expected': 355,
-          'bytesLength': bytes.length - offset,
-        },
-      );
+      throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+        'codecDescription': 'multisig discriminator',
+        'expected': 355,
+        'bytesLength': bytes.length - offset,
+      });
     }
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {

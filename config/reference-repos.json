@@ -13,17 +13,6 @@
       "checkedCommit": "37301ae0f2e8073039f2ecda1dc5f4d5e87145ac"
     },
     {
-      "name": "espresso-cash-public",
-      "path": ".repos/espresso-cash-public",
-      "url": "https://github.com/brij-digital/espresso-cash-public",
-      "ref": {
-        "type": "branch",
-        "value": "master"
-      },
-      "notes": "Dart Solana reference from brij-digital/espresso-cash-public (default branch master)",
-      "checkedCommit": "77150680d6bfcd4029996b073594d73305189d91"
-    },
-    {
       "name": "helius-sdk",
       "path": ".repos/helius-labs/helius-sdk",
       "url": "https://github.com/helius-labs/helius-sdk",
@@ -41,15 +30,15 @@
       "url": "https://github.com/solana-mobile/mobile-wallet-adapter",
       "ref": {
         "type": "tag",
-        "value": "@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.2"
+        "value": "@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.3"
       },
-      "notes": "Solana Mobile Wallet Adapter reference. The same commit carries @solana-mobile/wallet-standard-mobile@0.7.1, so one tag pins the protocol kit and the wallet standard",
+      "notes": "Solana Mobile Wallet Adapter reference. The same commit carries @solana-mobile/wallet-standard-mobile@0.7.2 and @solana-mobile/mobile-wallet-adapter-protocol@3.0.3, so one tag pins the protocol kit and the wallet standard",
       "package": "solana_kit_mobile_wallet_adapter",
       "packages": [
         "solana_kit_mobile_wallet_adapter",
         "solana_kit_mobile_wallet_adapter_protocol"
       ],
-      "checkedCommit": "2695142af5203c6c938da12222e9fc61dbe227dc"
+      "checkedCommit": "e4e572545d98cd6c1746c803f6c0729761d19549"
     },
     {
       "name": "system",
@@ -70,11 +59,11 @@
       "url": "https://github.com/solana-program/token",
       "ref": {
         "type": "tag",
-        "value": "js@v0.18.0"
+        "value": "js@v0.19.0"
       },
       "package": "solana_kit_token",
-      "notes": "SPL Token JS client. js@v0.17.0 only bumps the Codama JS renderer and regenerates the TypeScript client; idl.json is byte-identical, so the Dart output is unchanged",
-      "checkedCommit": "31646dce3df0a03d468a14913f01b9fd3c3adad0"
+      "notes": "SPL Token JS client. js@v0.19.0 keeps the main Token program IDL identical to js@v0.18.0 (only additionalPrograms.associatedToken adds p-ata CreateWithArgs and RecoverNested nestedTokenProgram + multiSigners, which Dart serves via the shared handwritten solana_kit_associated_token_account package) and adds assertValidTokenTransferDestination",
+      "checkedCommit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939"
     },
     {
       "name": "token-2022",
@@ -82,11 +71,11 @@
       "url": "https://github.com/solana-program/token-2022",
       "ref": {
         "type": "tag",
-        "value": "js@v0.20.2"
+        "value": "js@v0.21.0"
       },
       "package": "solana_kit_token_2022",
-      "notes": "SPL Token-2022 JS client. js@v0.17.0 renamed the program node to its canonical camelCase name and swapped the generated extension array for a hand-written TLV codec that stops at the first Uninitialized header, so accounts with unused extension space (including two-byte multisig padding) decode instead of throwing. js@v0.19.0 only bumps the Codama JS renderer and regenerates the TypeScript client; idl.json is byte-identical, so the Dart output is unchanged",
-      "checkedCommit": "0273c2438be4de072703fa6d2c0641938a1ba0f9"
+      "notes": "SPL Token-2022 JS client. js@v0.17.0 renamed the program node to its canonical camelCase name and swapped the generated extension array for a hand-written TLV codec that stops at the first Uninitialized header, so accounts with unused extension space (including two-byte multisig padding) decode instead of throwing. js@v0.21.0 keeps the main Token-2022 program IDL identical to js@v0.20.2; only additionalPrograms.associatedToken adds p-ata CreateWithArgs and RecoverNested nestedTokenProgram + multiSigners, which Dart serves via the shared handwritten solana_kit_associated_token_account package",
+      "checkedCommit": "1fffe42e6531fc4863b79d6681f87a979ea483c8"
     },
     {
       "name": "subscriptions",
@@ -233,12 +222,12 @@
       "path": ".repos/metaplex-foundation/mpl-token-metadata",
       "url": "https://github.com/metaplex-foundation/mpl-token-metadata",
       "ref": {
-        "type": "commit",
-        "value": "353d01be4af3018e1daf49d0cd35ba9f731d9c9c"
+        "type": "tag",
+        "value": "js@v4.0.0"
       },
       "package": "solana_kit_mpl_token_metadata",
-      "notes": "Metaplex Token Metadata Shank IDL at idls/token_metadata.json for Codama Dart generation. The move from 349e0610 only fixes the JS client repository URL; the IDL is byte-identical",
-      "checkedCommit": "353d01be4af3018e1daf49d0cd35ba9f731d9c9c"
+      "notes": "Metaplex Token Metadata Shank IDL at idls/token_metadata.json for Codama Dart generation. Pinned to official release tag js@v4.0.0; idls/token_metadata.json is byte-identical to 353d01be (only JS build/CI/deps changed)",
+      "checkedCommit": "7ce760f9e010cb9819ffd7dd86986a44691bd1f8"
     },
     {
       "name": "mpl-core",

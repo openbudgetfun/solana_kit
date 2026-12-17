@@ -18,9 +18,8 @@ import '../types/extension_type.dart';
 
 @immutable
 class ReallocateInstructionData {
-  const ReallocateInstructionData({
-    required this.newExtensionTypes,
-  }) : discriminator = 29;
+  const ReallocateInstructionData({required this.newExtensionTypes})
+    : discriminator = 29;
 
   final int discriminator;
   final List<ExtensionType> newExtensionTypes;
@@ -60,20 +59,15 @@ Decoder<ReallocateInstructionData> getReallocateInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'reallocate instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'reallocate instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (ReallocateInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(29),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(29)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);

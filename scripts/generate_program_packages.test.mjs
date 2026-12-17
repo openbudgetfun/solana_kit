@@ -34,6 +34,7 @@ async function runGenerator(t, { check = true, generated = "fresh", existing = "
 
   const fsMock = mock.module("fs", {
     namedExports: {
+      cpSync: (src, dest, ...args) => fs.cpSync(mapPath(src), mapPath(dest), ...args),
       existsSync: file => fs.existsSync(mapPath(file)),
       mkdtempSync: (prefix, ...args) => fs.mkdtempSync(prefix, ...args),
       readFileSync: (file, ...args) => fs.readFileSync(mapPath(file), ...args),
@@ -63,8 +64,9 @@ async function runGenerator(t, { check = true, generated = "fresh", existing = "
   });
   const nodesMock = mock.module(join(rendererDir, "node_modules/@codama/nodes/dist/index.node.mjs"), {
     namedExports: Object.fromEntries([
-      "accountNode", "definedTypeLinkNode", "definedTypeNode", "instructionArgumentNode",
-      "numberTypeNode", "structFieldTypeNode", "structTypeNode",
+      "accountNode", "arrayTypeNode", "definedTypeLinkNode", "definedTypeNode",
+      "enumEmptyVariantTypeNode", "enumTypeNode", "instructionArgumentNode",
+      "numberTypeNode", "prefixedCountNode", "structFieldTypeNode", "structTypeNode",
     ].map(name => [name, (...args) => ({ kind: name, args })])),
   });
   t.after(() => {
@@ -121,6 +123,32 @@ test("write mode updates generated output", async (t) => {
   assert.deepEqual(result.temporaryEntries, []);
 });
 
+function associatedTokenProgram() {
+  return {
+    kind: "programNode",
+    name: "associatedToken",
+    publicKey: "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+    accounts: [],
+    instructions: [
+      { name: "createAssociatedToken" },
+      { name: "createAssociatedTokenIdempotent" },
+      { name: "recoverNestedAssociatedToken" },
+      { name: "createAssociatedTokenWithArgs" },
+    ],
+    pdas: [{ name: "associatedToken" }],
+    errors: [{ name: "invalidOwner" }],
+    definedTypes: [{ name: "createMode" }],
+  };
+}
+
+function tokenIdl() {
+  return {
+    kind: "rootNode",
+    program: { name: "token", accounts: [] },
+    additionalPrograms: [associatedTokenProgram()],
+  };
+}
+
 // The Token-2022 account TLV region is `remainderOption(hiddenPrefix(array))`;
 // only the inner array is retargeted so the option and hidden-prefix framing
 // keep coming from the IDL.
@@ -151,10 +179,68 @@ function token2022Idl(accountNames) {
         },
       })),
     },
+    additionalPrograms: [associatedTokenProgram()],
   };
 }
 
-test("token-2022 retargets the TLV region at the hand-written link", async (t) => {
+test("token omits the validated redundant associatedToken additional program", async (t) => {
+  const result = await runGenerator(t, {
+    program: "token",
+    idl: tokenIdl(),
+    existing: "fresh",
+  });
+
+  assert.equal(result.exitCode, 0);
+  const { root: renderedIdl } = result.renderedRoots[0];
+  assert.equal(renderedIdl.program.name, "token");
+  assert.deepEqual(renderedIdl.additionalPrograms, []);
+});
+
+test("token rejects an IDL with extra additionalPrograms", async (t) => {
+  const extraProgram = tokenIdl();
+  extraProgram.additionalPrograms.push({
+    kind: "programNode",
+    name: "otherProgram",
+    publicKey: "11111111111111111111111111111111",
+  });
+  assert.equal((await runGenerator(t, { program: "token", idl: extraProgram })).exitCode, 1);
+});
+
+test("token rejects an IDL with unexpected associatedToken address", async (t) => {
+  const wrongAddress = tokenIdl();
+  wrongAddress.additionalPrograms[0].publicKey = "11111111111111111111111111111111";
+  assert.equal((await runGenerator(t, { program: "token", idl: wrongAddress })).exitCode, 1);
+});
+
+test("token rejects an IDL with unexpected associatedToken instructions", async (t) => {
+  const newInstruction = tokenIdl();
+  newInstruction.additionalPrograms[0].instructions.push({ name: "unexpectedAtaInstruction" });
+  assert.equal((await runGenerator(t, { program: "token", idl: newInstruction })).exitCode, 1);
+});
+
+test("token rejects an IDL missing associatedToken additionalProgram", async (t) => {
+  const missingAdditional = tokenIdl();
+  missingAdditional.additionalPrograms = [];
+  assert.equal((await runGenerator(t, { program: "token", idl: missingAdditional })).exitCode, 1);
+});
+
+test("unrelated programs do not omit additionalPrograms", async (t) => {
+  const secondary = {
+    kind: "programNode",
+    name: "extra",
+    publicKey: "11111111111111111111111111111111",
+  };
+  const result = await runGenerator(t, {
+    program: "system",
+    idl: { kind: "rootNode", program: { name: "system" }, additionalPrograms: [secondary] },
+    existing: "fresh",
+  });
+
+  assert.equal(result.exitCode, 0);
+  assert.deepEqual(result.renderedRoots[0].root.additionalPrograms, [secondary]);
+});
+
+test("token-2022 retargets the TLV region at the hand-written link and omits associatedToken", async (t) => {
   const idl = token2022Idl(["mint", "token"]);
   // Matching fixture content keeps `--check` succeeding; the assertions below
   // inspect what the generator handed to the renderer.
@@ -167,6 +253,7 @@ test("token-2022 retargets the TLV region at the hand-written link", async (t) =
   assert.equal(result.exitCode, 0);
   const { options, root: renderedIdl } = result.renderedRoots[0];
 
+  assert.deepEqual(renderedIdl.additionalPrograms, []);
   // The retarget happens on the root the generator passes to the renderer.
   assert.equal(renderedIdl.program.accounts.length, 2);
   for (const account of renderedIdl.program.accounts) {
@@ -196,6 +283,15 @@ test("token-2022 rejects an IDL that drifts from the expected TLV shape", async 
   idl.program.accounts[0].data.fields[0].type.item.type.item.name = "renamed";
 
   const result = await runGenerator(t, { program: "token-2022", idl });
+
+  assert.equal(result.exitCode, 1);
+});
+
+test("token-2022 rejects an IDL that drifts from the expected associatedToken surface", async (t) => {
+  const driftedAta = token2022Idl(["mint", "token"]);
+  driftedAta.additionalPrograms[0].errors.push({ name: "unexpectedError" });
+
+  const result = await runGenerator(t, { program: "token-2022", idl: driftedAta });
 
   assert.equal(result.exitCode, 1);
 });

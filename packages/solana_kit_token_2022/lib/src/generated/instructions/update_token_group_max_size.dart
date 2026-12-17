@@ -16,18 +16,17 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class UpdateTokenGroupMaxSizeInstructionData {
-  UpdateTokenGroupMaxSizeInstructionData({
-    required this.maxSize,
-  }) : discriminator = Uint8List.fromList([
-         0x6c,
-         0x25,
-         0xab,
-         0x8f,
-         0xf8,
-         0x1e,
-         0x12,
-         0x6e,
-       ]);
+  UpdateTokenGroupMaxSizeInstructionData({required this.maxSize})
+    : discriminator = Uint8List.fromList([
+        0x6c,
+        0x25,
+        0xab,
+        0x8f,
+        0xf8,
+        0x1e,
+        0x12,
+        0x6e,
+      ]);
 
   final Uint8List discriminator;
   final BigInt maxSize;
@@ -69,14 +68,11 @@ getUpdateTokenGroupMaxSizeInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'updateTokenGroupMaxSize instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'updateTokenGroupMaxSize instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (UpdateTokenGroupMaxSizeInstructionData, int) readTopLevel(

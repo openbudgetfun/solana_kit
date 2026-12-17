@@ -40,29 +40,21 @@ Decoder<CloseAccountInstructionData> getCloseAccountInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'closeAccount instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'closeAccount instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (CloseAccountInstructionData, int) readTopLevel(Uint8List bytes, int offset) {
-    getConstantDecoder(
-      getU8Encoder().encode(9),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(9)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
     }
 
-    return (
-      CloseAccountInstructionData(),
-      newOffset,
-    );
+    return (CloseAccountInstructionData(), newOffset);
   }
 
   return switch (structDecoder) {

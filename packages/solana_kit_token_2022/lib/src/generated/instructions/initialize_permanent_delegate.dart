@@ -16,9 +16,8 @@ import 'package:solana_kit_instructions/solana_kit_instructions.dart';
 
 @immutable
 class InitializePermanentDelegateInstructionData {
-  const InitializePermanentDelegateInstructionData({
-    required this.delegate,
-  }) : discriminator = 35;
+  const InitializePermanentDelegateInstructionData({required this.delegate})
+    : discriminator = 35;
 
   final int discriminator;
   final Address delegate;
@@ -48,23 +47,18 @@ getInitializePermanentDelegateInstructionDataDecoder() {
   ]);
 
   Never throwInvalidByteLength(int expected, int bytesLength) {
-    throw SolanaError(
-      SolanaErrorCode.codecsInvalidByteLength,
-      {
-        'codecDescription': 'initializePermanentDelegate instruction decoder',
-        'expected': expected,
-        'bytesLength': bytesLength,
-      },
-    );
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': 'initializePermanentDelegate instruction decoder',
+      'expected': expected,
+      'bytesLength': bytesLength,
+    });
   }
 
   (InitializePermanentDelegateInstructionData, int) readTopLevel(
     Uint8List bytes,
     int offset,
   ) {
-    getConstantDecoder(
-      getU8Encoder().encode(35),
-    ).read(bytes, offset + 0);
+    getConstantDecoder(getU8Encoder().encode(35)).read(bytes, offset + 0);
     final (map, newOffset) = structDecoder.read(bytes, offset);
     if (newOffset != bytes.length) {
       throwInvalidByteLength(newOffset - offset, bytes.length - offset);
@@ -121,9 +115,7 @@ Instruction getInitializePermanentDelegateInstruction({
 
   return Instruction(
     programAddress: programAddress,
-    accounts: [
-      AccountMeta(address: mint, role: AccountRole.writable),
-    ],
+    accounts: [AccountMeta(address: mint, role: AccountRole.writable)],
     data: getInitializePermanentDelegateInstructionDataEncoder().encode(
       instructionData,
     ),
