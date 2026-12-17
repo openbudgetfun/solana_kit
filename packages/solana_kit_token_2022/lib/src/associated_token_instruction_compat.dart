@@ -83,7 +83,8 @@ final class ParsedRecoverNestedAssociatedToken
 
 /// Parses a legacy Associated Token Account [instruction] (`0` create, `1`
 /// create idempotent, `2` recover nested) using the canonical
-/// `solana_kit_associated_token_account` parsers.
+/// `solana_kit_associated_token_account` parsers, enforcing the exact 1-byte
+/// legacy instruction payload length.
 ///
 /// For `CreateAssociatedTokenWithArgs` (discriminator `3`), call
 /// [parseCreateAssociatedTokenWithArgsInstruction] directly.
@@ -91,24 +92,33 @@ ParsedAssociatedTokenInstruction parseAssociatedTokenInstruction(
   Instruction instruction,
 ) {
   final data = instruction.data ?? Uint8List(0);
-  if (containsBytes(data, getU8Encoder().encode(0), 0)) {
-    return ParsedCreateAssociatedToken(
-      data: parseCreateAssociatedTokenInstruction(instruction),
-    );
-  }
-  if (containsBytes(data, getU8Encoder().encode(1), 0)) {
-    return ParsedCreateAssociatedTokenIdempotent(
-      data: parseCreateAssociatedTokenIdempotentInstruction(instruction),
-    );
-  }
-  if (containsBytes(data, getU8Encoder().encode(2), 0)) {
-    return ParsedRecoverNestedAssociatedToken(
-      data: parseRecoverNestedAssociatedTokenInstruction(instruction),
-    );
+  final instructionType = identifyAssociatedTokenInstruction(data);
+
+  if (data.length != 1) {
+    throw SolanaError(SolanaErrorCode.codecsInvalidByteLength, {
+      'codecDescription': '${instructionType.name} instruction decoder',
+      'expected': 1,
+      'bytesLength': data.length,
+    });
   }
 
-  throw SolanaError(SolanaErrorCode.programClientsFailedToIdentifyInstruction, {
-    'instructionData': data,
-    'programName': 'associatedToken',
-  });
+  return switch (instructionType) {
+    AssociatedTokenInstruction.createAssociatedToken =>
+      ParsedCreateAssociatedToken(
+        data: parseCreateAssociatedTokenInstruction(instruction),
+      ),
+    AssociatedTokenInstruction.createAssociatedTokenIdempotent =>
+      ParsedCreateAssociatedTokenIdempotent(
+        data: parseCreateAssociatedTokenIdempotentInstruction(instruction),
+      ),
+    AssociatedTokenInstruction.recoverNestedAssociatedToken =>
+      ParsedRecoverNestedAssociatedToken(
+        data: parseRecoverNestedAssociatedTokenInstruction(instruction),
+      ),
+    AssociatedTokenInstruction.createAssociatedTokenWithArgs =>
+      throw SolanaError(
+        SolanaErrorCode.programClientsFailedToIdentifyInstruction,
+        {'instructionData': data, 'programName': 'associatedToken'},
+      ),
+  };
 }

@@ -339,5 +339,70 @@ void main() {
         expect(parsedWithArgs.accountLength, 165);
       },
     );
+
+    test(
+      'keeps prefix-only identification while rejecting trailing bytes in legacy parser',
+      () {
+        const cases =
+            <
+              (
+                int,
+                token2022.AssociatedTokenInstruction,
+                String,
+              )
+            >[
+              (
+                0,
+                token2022.AssociatedTokenInstruction.createAssociatedToken,
+                'createAssociatedToken instruction decoder',
+              ),
+              (
+                1,
+                token2022
+                    .AssociatedTokenInstruction
+                    .createAssociatedTokenIdempotent,
+                'createAssociatedTokenIdempotent instruction decoder',
+              ),
+              (
+                2,
+                token2022
+                    .AssociatedTokenInstruction
+                    .recoverNestedAssociatedToken,
+                'recoverNestedAssociatedToken instruction decoder',
+              ),
+            ];
+
+        for (final (tag, expectedType, expectedDescription) in cases) {
+          final trailingData = Uint8List.fromList([tag, 0xff]);
+          expect(
+            token2022.identifyAssociatedTokenInstruction(trailingData),
+            expectedType,
+          );
+          expect(
+            () => token2022.parseAssociatedTokenInstruction(
+              Instruction(
+                programAddress: token2022.associatedTokenProgramAddress,
+                data: trailingData,
+              ),
+            ),
+            throwsA(
+              isA<SolanaError>()
+                  .having(
+                    (e) => e.code,
+                    'code',
+                    SolanaErrorCode.codecsInvalidByteLength,
+                  )
+                  .having((e) => e.context['expected'], 'expected', 1)
+                  .having((e) => e.context['bytesLength'], 'bytesLength', 2)
+                  .having(
+                    (e) => e.context['codecDescription'],
+                    'codecDescription',
+                    expectedDescription,
+                  ),
+            ),
+          );
+        }
+      },
+    );
   });
 }
