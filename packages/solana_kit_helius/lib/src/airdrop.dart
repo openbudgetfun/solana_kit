@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:solana_kit_addresses/solana_kit_addresses.dart';
 import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_helius/src/helius_client.dart';
@@ -73,9 +75,15 @@ extension HeliusAirdrop on HeliusClient {
 GetRecentSignatureConfirmationPromise _confirmationStrategy(
   Rpc rpc,
   RpcSubscriptions subscriptions,
-) => createRecentSignatureConfirmationPromiseFactory(
-  RecentSignatureConfirmationConfig(
+) {
+  // Kit starts both callbacks concurrently. Read the status only after the
+  // listener is attached so a confirmation during setup cannot fall between
+  // the one-shot lookup and the first notification.
+  final listening = Completer<void>();
+  final config = RecentSignatureConfirmationConfig(
     getSignatureStatuses: (signatures, {required abortSignal}) async {
+      await getAbortableFuture(listening.future, abortSignal);
+      if (abortSignal.isCancelled) throw const AbortError();
       final response = await rpc
           .getSignatureStatuses(signatures.map(Signature.new).toList())
           .send(RpcSendOptions(abortSignal: abortSignal.future));
@@ -98,19 +106,24 @@ GetRecentSignatureConfirmationPromise _confirmationStrategy(
                 SignatureNotificationsConfig(commitment: commitment),
               )
               .subscribe(RpcSubscribeOptions(abortSignal: abortSignal));
-          await for (final event in stream) {
+          final done = stream.forEach((event) {
             switch (event) {
               case {'value': 'receivedSignature'}:
                 onNotification(err: null, received: true);
               case {'value': {'err': final error}}:
                 onNotification(err: error, received: false);
               default:
-                throw const FormatException('Invalid signature notification.');
+                throw const FormatException(
+                  'Invalid signature notification.',
+                );
             }
-          }
+          });
+          listening.complete();
+          await done;
         },
-  ),
-);
+  );
+  return createRecentSignatureConfirmationPromiseFactory(config);
+}
 
 SignatureStatus? _parseStatus(Object? status) => switch (status) {
   null => null,

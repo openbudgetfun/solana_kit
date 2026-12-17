@@ -205,6 +205,68 @@ void main() {
       },
     );
 
+    test('checks for an airdrop that landed during the handshake', () async {
+      final handshake = Completer<void>();
+      final faucet = _Faucet(handshake: handshake.future);
+      final result = faucet.client.airdrop(testAccountAddressA, _one);
+      await faucet.ready;
+      expect(faucet.requests, hasLength(1));
+
+      // The server won't replay a notification for an earlier confirmation.
+      faucet.status = {'confirmationStatus': 'confirmed', 'err': null};
+      handshake.complete();
+      expect(await result, testSignatureValue);
+      expect(faucet.requests.map((request) => request.first), [
+        'requestAirdrop',
+        'getSignatureStatuses',
+      ]);
+      await faucet.transport.lastConfig.signal.future;
+    });
+
+    test('listens for notifications when the status lookup starts', () async {
+      late final _Faucet faucet;
+      faucet = _Faucet(
+        onStatusLookup: () => faucet.transport.publishNotification({
+          'value': {'err': null},
+        }),
+      );
+      final result = await faucet.client.airdrop(testAccountAddressA, _one);
+      expect(result, testSignatureValue);
+      await faucet.transport.lastConfig.signal.future;
+    });
+
+    test('cancelling a pending handshake skips the status lookup', () async {
+      final handshake = Completer<void>();
+      final faucet = _Faucet(handshake: handshake.future);
+      final source = CancellationTokenSource();
+      final result = faucet.client.airdrop(
+        testAccountAddressA,
+        _one,
+        abortSignal: source.token,
+      );
+      await faucet.ready;
+      source.cancel();
+      await expectLater(result, throwsA(isA<AbortError>()));
+      await faucet.transport.lastConfig.signal.future;
+      handshake.complete();
+      await pumpEventQueue();
+      expect(faucet.requests, hasLength(1));
+    });
+
+    test('a failed handshake skips the status lookup', () async {
+      final handshake = Completer<void>();
+      final faucet = _Faucet(handshake: handshake.future);
+      final result = faucet.client.airdrop(testAccountAddressA, _one);
+      await faucet.ready;
+      final failure = StateError('Subscription rejected');
+      final rejected = expectLater(result, throwsA(same(failure)));
+      handshake.completeError(failure);
+      await rejected;
+      await faucet.transport.lastConfig.signal.future;
+      await pumpEventQueue();
+      expect(faucet.requests, hasLength(1));
+    });
+
     test(
       'waits past confirmed and a receipt for a finalized notification',
       () async {
@@ -386,7 +448,9 @@ final Matcher _privateFailure = throwsA(
 class _Faucet {
   _Faucet({
     HeliusCluster cluster = HeliusCluster.devnet,
-    Object? status,
+    this.status,
+    Future<void>? handshake,
+    void Function()? onStatusLookup,
     String? signature,
     Map<String, Object?>? error,
   }) {
@@ -397,7 +461,11 @@ class _Faucet {
         mevProtect: true,
         subscriptionsFactory: (url) {
           urls.add(url);
-          return createSolanaRpcSubscriptionsFromTransport(transport.transport);
+          return createSolanaRpcSubscriptionsFromTransport((config) async {
+            final streams = await transport.transport(config);
+            if (handshake != null) await handshake;
+            return streams;
+          });
         },
       ),
       client: MockClient((request) async {
@@ -405,6 +473,7 @@ class _Faucet {
         final body = jsonDecode(request.body) as Map<String, Object?>;
         final method = body['method']! as String;
         requests.add([method, body['params']]);
+        if (method == 'getSignatureStatuses') onStatusLookup?.call();
         final result = switch (method) {
           'requestAirdrop' => signature ?? testSignatureValue.value,
           'getSignatureStatuses' => {
@@ -425,6 +494,7 @@ class _Faucet {
   }
 
   late final HeliusClient client;
+  Object? status;
   final requests = <List<Object?>>[];
   final urls = <String>[];
   final transport = CapturingSubscriptionsTransport();
