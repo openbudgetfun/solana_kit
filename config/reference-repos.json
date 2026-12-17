@@ -62,7 +62,7 @@
         "value": "js@v0.19.0"
       },
       "package": "solana_kit_token",
-      "notes": "SPL Token JS client. js@v0.19.0 keeps the main Token program IDL identical to js@v0.18.0 (only additionalPrograms.associatedToken adds p-ata CreateWithArgs and optional RecoverNested nestedTokenProgram, which Dart serves via the shared handwritten solana_kit_associated_token_account package) and adds assertValidTokenTransferDestination",
+      "notes": "SPL Token JS client. js@v0.19.0 keeps the main Token program IDL identical to js@v0.18.0 (only additionalPrograms.associatedToken adds p-ata CreateWithArgs and RecoverNested nestedTokenProgram + multiSigners, which Dart serves via the shared handwritten solana_kit_associated_token_account package) and adds assertValidTokenTransferDestination",
       "checkedCommit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939"
     },
     {
@@ -74,7 +74,7 @@
         "value": "js@v0.21.0"
       },
       "package": "solana_kit_token_2022",
-      "notes": "SPL Token-2022 JS client. js@v0.17.0 renamed the program node to its canonical camelCase name and swapped the generated extension array for a hand-written TLV codec that stops at the first Uninitialized header, so accounts with unused extension space (including two-byte multisig padding) decode instead of throwing. js@v0.21.0 keeps the main Token-2022 program IDL identical to js@v0.20.2; only additionalPrograms.associatedToken adds p-ata CreateWithArgs and optional RecoverNested nestedTokenProgram, which Dart serves via the shared handwritten solana_kit_associated_token_account package",
+      "notes": "SPL Token-2022 JS client. js@v0.17.0 renamed the program node to its canonical camelCase name and swapped the generated extension array for a hand-written TLV codec that stops at the first Uninitialized header, so accounts with unused extension space (including two-byte multisig padding) decode instead of throwing. js@v0.21.0 keeps the main Token-2022 program IDL identical to js@v0.20.2; only additionalPrograms.associatedToken adds p-ata CreateWithArgs and RecoverNested nestedTokenProgram + multiSigners, which Dart serves via the shared handwritten solana_kit_associated_token_account package",
       "checkedCommit": "1fffe42e6531fc4863b79d6681f87a979ea483c8"
     },
     {

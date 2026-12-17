@@ -74,10 +74,18 @@ getRecoverNestedAssociatedTokenInstructionDataCodec() {
 ///
 /// Accounts are: nested associated account (writable), nested token mint
 /// (readonly), destination associated account (writable), owner associated
-/// account (readonly), owner token mint (readonly), wallet (writableSigner),
-/// and [tokenProgram] (readonly). When [nestedTokenProgram] is provided, it is
-/// appended as an optional eighth readonly account for mixed-mint recovery
-/// where the nested mint uses a different token program from the owner mint.
+/// account (readonly), owner token mint (readonly), wallet (writableSigner for
+/// single-owner recovery, or writable non-signer when [multiSigners] is
+/// non-empty), and [tokenProgram] (readonly).
+///
+/// When [nestedTokenProgram] is provided, it is placed at index 7 (slot 8) as a
+/// readonly account for mixed-mint recovery where the nested mint uses a
+/// different token program from the owner mint.
+///
+/// When [multiSigners] is non-empty, [walletAddress] is marked writable
+/// (non-signer), slot 8 (index 7) is always included as readonly
+/// [nestedTokenProgram] defaulting to [tokenProgram], and each address in
+/// [multiSigners] is appended in order as a readonlySigner.
 Instruction getRecoverNestedAssociatedTokenInstruction({
   required Address programAddress,
   required Address nestedAssociatedAccountAddress,
@@ -88,8 +96,14 @@ Instruction getRecoverNestedAssociatedTokenInstruction({
   required Address walletAddress,
   required Address tokenProgram,
   Address? nestedTokenProgram,
+  List<Address>? multiSigners,
 }) {
   const instructionData = RecoverNestedAssociatedTokenInstructionData();
+  final hasMultiSigners = multiSigners != null && multiSigners.isNotEmpty;
+  final resolvedNestedTokenProgram = hasMultiSigners
+      ? (nestedTokenProgram ?? tokenProgram)
+      : nestedTokenProgram;
+
   return Instruction(
     programAddress: programAddress,
     accounts: [
@@ -107,10 +121,21 @@ Instruction getRecoverNestedAssociatedTokenInstruction({
         role: AccountRole.readonly,
       ),
       AccountMeta(address: ownerTokenMintAddress, role: AccountRole.readonly),
-      AccountMeta(address: walletAddress, role: AccountRole.writableSigner),
+      AccountMeta(
+        address: walletAddress,
+        role: hasMultiSigners
+            ? AccountRole.writable
+            : AccountRole.writableSigner,
+      ),
       AccountMeta(address: tokenProgram, role: AccountRole.readonly),
-      if (nestedTokenProgram != null)
-        AccountMeta(address: nestedTokenProgram, role: AccountRole.readonly),
+      if (resolvedNestedTokenProgram != null)
+        AccountMeta(
+          address: resolvedNestedTokenProgram,
+          role: AccountRole.readonly,
+        ),
+      if (hasMultiSigners)
+        for (final signer in multiSigners)
+          AccountMeta(address: signer, role: AccountRole.readonlySigner),
     ],
     data: getRecoverNestedAssociatedTokenInstructionDataEncoder().encode(
       instructionData,
