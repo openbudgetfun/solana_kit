@@ -170,6 +170,13 @@ Uri? _parseValidSenderUri(String url) {
       uri.host.isEmpty) {
     return null;
   }
+  if (uri.hasQuery) {
+    try {
+      uri.queryParametersAll;
+    } on FormatException {
+      return null;
+    }
+  }
   return uri;
 }
 

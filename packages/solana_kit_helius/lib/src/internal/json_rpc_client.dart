@@ -75,17 +75,26 @@ class JsonRpcClient {
       );
     }
 
-    final json = jsonDecode(response.body) as Map<String, Object?>;
+    final decoded = decodeJsonRedacted(response.body);
+    if (decoded is! Map<String, Object?>) {
+      throw const FormatException(
+        'Invalid JSON-RPC response: expected a JSON object',
+      );
+    }
+    final json = decoded;
 
     if (json.containsKey('error')) {
       final error = json['error']! as Map<String, Object?>;
+      final message = error['message'];
       throw createSolanaError(
         SolanaErrorCode.heliusRpcError,
         context: {
           SolanaErrorContextKeys.methodName: method,
           SolanaErrorContextKeys.operation: 'heliusJsonRpc',
           SolanaErrorContextKeys.url: redactUrl(url),
-          'message': error['message'] ?? 'Unknown RPC error',
+          'message': message != null
+              ? redactUrlCredentials('$message')
+              : 'Unknown RPC error',
         },
       );
     }

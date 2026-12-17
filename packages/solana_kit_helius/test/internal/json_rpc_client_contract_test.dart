@@ -168,5 +168,35 @@ void main() {
         ),
       );
     });
+
+    test(
+      'does not leak echoed credentials when HTTP 200 body is malformed JSON',
+      () async {
+        const sentinel = 'SENTINEL_JSONRPC_MALFORMED_200';
+        final client = JsonRpcClient(
+          url: 'https://example.invalid/rpc?secret=$sentinel',
+          client: MockClient(
+            (request) async => http.Response(
+              '<html>bad gateway ${request.url}</html>',
+              200,
+              headers: {'content-type': 'text/html'},
+            ),
+          ),
+        );
+
+        await expectLater(
+          client.call('getHealth'),
+          throwsA(
+            isA<FormatException>()
+                .having((error) => error.source, 'source', isNull)
+                .having(
+                  (error) => error.toString(),
+                  'toString',
+                  isNot(contains(sentinel)),
+                ),
+          ),
+        );
+      },
+    );
   });
 }

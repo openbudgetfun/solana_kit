@@ -259,6 +259,69 @@ void main() {
       );
     });
 
+    test(
+      'redacts proxy secret/access-key/password/userinfo on ClientException '
+      'and malformed HTTP 200 JSON via RestClient.postUri',
+      () async {
+        const sentinel = 'PROBE_TX_SENDER_1';
+        final config = HeliusConfig(
+          apiKey: sentinel,
+          senderUrl:
+              'https://user:$sentinel@example.invalid/fast'
+              '?secret=$sentinel&access-key=$sentinel&password=$sentinel',
+        );
+
+        final transportClient = MockClient(
+          (request) async =>
+              throw http.ClientException('boom ${request.url}', request.url),
+        );
+        final heliusTransport = createHelius(config, client: transportClient);
+        await expectLater(
+          heliusTransport.transactions.sendTransactionWithSender(
+            const BroadcastTransactionRequest(transaction: 'base64-tx-data'),
+          ),
+          throwsA(
+            isA<http.ClientException>()
+                .having(
+                  (e) => e.toString(),
+                  'toString',
+                  isNot(contains(sentinel)),
+                )
+                .having(
+                  (e) => e.uri?.toString() ?? '',
+                  'uri',
+                  allOf(contains('REDACTED'), isNot(contains(sentinel))),
+                ),
+          ),
+        );
+
+        final malformed200Client = MockClient(
+          (request) async => http.Response(
+            '<html>malformed ${request.url}</html>',
+            200,
+          ),
+        );
+        final heliusMalformed = createHelius(
+          config,
+          client: malformed200Client,
+        );
+        await expectLater(
+          heliusMalformed.transactions.sendTransactionWithSender(
+            const BroadcastTransactionRequest(transaction: 'base64-tx-data'),
+          ),
+          throwsA(
+            isA<FormatException>()
+                .having((e) => e.source, 'source', isNull)
+                .having(
+                  (e) => e.toString(),
+                  'toString',
+                  isNot(contains(sentinel)),
+                ),
+          ),
+        );
+      },
+    );
+
     test('handles a bare-string JSON response', () async {
       final client = MockClient((request) async {
         return http.Response(jsonEncode('sig-bare'), 200);

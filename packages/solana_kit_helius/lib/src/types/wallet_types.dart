@@ -394,11 +394,14 @@ class Identity {
     this.type,
     this.name,
     this.category,
-    this.tags = const [],
+    List<String>? tags,
     this.pfpUrl,
     this.domain,
-    this.socials = const {},
-  });
+    Map<String, Object?>? socials,
+  }) : tags = tags ?? const [],
+       socials = socials ?? const {},
+       _includeTags = tags != null,
+       _includeSocials = socials != null;
 
   /// Creates an [Identity] from a JSON map.
   ///
@@ -441,10 +444,10 @@ class Identity {
       type: type,
       name: name,
       category: category,
-      tags: tags ?? const [],
+      tags: tags,
       pfpUrl: pfpUrl,
       domain: domain,
-      socials: socials ?? const {},
+      socials: socials,
     );
   }
 
@@ -472,17 +475,28 @@ class Identity {
   /// Social profiles linked to the wallet.
   final Map<String, Object?> socials;
 
+  final bool _includeTags;
+  final bool _includeSocials;
+
   /// Serializes this identity to a JSON map.
-  Map<String, Object?> toJson() => {
-    if (address != null) 'address': address,
-    if (type != null) 'type': type,
-    if (name != null) 'name': name,
-    if (category != null) 'category': category,
-    if (tags.isNotEmpty) 'tags': tags,
-    if (pfpUrl != null) 'pfpUrl': pfpUrl,
-    if (domain != null) 'domain': domain,
-    if (socials.isNotEmpty) 'socials': socials,
-  };
+  ///
+  /// Preserves explicitly supplied empty `tags` or `socials` so both v4/v5
+  /// payloads (without `socials`) and legacy profile payloads (with empty or
+  /// populated `socials`) round-trip losslessly through [Identity.fromJson].
+  Map<String, Object?> toJson() {
+    final includeSocials =
+        _includeSocials || address == null || type == null || name == null;
+    return {
+      if (address != null) 'address': address,
+      if (type != null) 'type': type,
+      if (name != null) 'name': name,
+      if (category != null) 'category': category,
+      if (_includeTags) 'tags': tags,
+      if (pfpUrl != null) 'pfpUrl': pfpUrl,
+      if (domain != null) 'domain': domain,
+      if (includeSocials) 'socials': socials,
+    };
+  }
 }
 
 /// Wallet balances including native SOL and token balances.
@@ -709,10 +723,10 @@ class ResolvedBatchIdentity extends Identity implements BatchIdentityResult {
     required String type,
     super.name,
     super.category,
-    super.tags = const [],
+    super.tags,
     super.pfpUrl,
     super.domain,
-    super.socials = const {},
+    super.socials,
     this.inputDomain,
   }) : super(address: address, type: type);
 
@@ -739,10 +753,10 @@ class ResolvedBatchIdentity extends Identity implements BatchIdentityResult {
       type: type,
       name: name,
       category: r.optString('category'),
-      tags: tags ?? const [],
+      tags: tags,
       pfpUrl: r.optString('pfpUrl'),
       domain: r.optString('domain'),
-      socials: socials ?? const {},
+      socials: socials,
       inputDomain: r.optString('inputDomain'),
     );
   }

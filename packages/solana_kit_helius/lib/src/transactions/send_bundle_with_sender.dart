@@ -125,7 +125,7 @@ Future<List<String>> sendBundleWithSender(
     );
   }
 
-  final body = jsonDecode(response.body);
+  final body = decodeJsonRedacted(response.body);
   if (body is Map<String, Object?> && body['error'] != null) {
     throw StateError(
       'Sender bundle error: ${redactUrlCredentials('${body['error']}')}',

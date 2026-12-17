@@ -62,7 +62,7 @@ Future<String> sendViaSender(
       throw Exception('Sender HTTP ${response.statusCode}: $message');
     }
 
-    return _readSenderSignature(jsonDecode(response.body));
+    return _readSenderSignature(decodeJsonRedacted(response.body));
   } finally {
     if (shouldClose) effectiveClient.close(); // coverage:ignore-line
   }

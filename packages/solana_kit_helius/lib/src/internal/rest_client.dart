@@ -154,6 +154,6 @@ class RestClient {
     }
 
     if (response.body.isEmpty) return null;
-    return jsonDecode(response.body);
+    return decodeJsonRedacted(response.body);
   }
 }

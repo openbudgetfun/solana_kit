@@ -10,9 +10,10 @@ Future<http.Response> sendHeliusRequest(
     return await send();
   } on http.ClientException {
     // Client exceptions may embed the complete URL in both message and URI.
+    final redacted = redactUrl(uri.toString());
     throw http.ClientException(
       'Helius HTTP request failed',
-      Uri.parse(redactUrl(uri.toString())),
+      Uri.tryParse(redacted),
     );
   }
 }

@@ -73,6 +73,13 @@ void main() {
     );
 
     expectJsonRoundTrip(
+      'Identity roundtrips legacy profile shape with empty socials',
+      {'name': 'sample', 'socials': <String, Object?>{}},
+      Identity.fromJson,
+      (value) => value.toJson(),
+    );
+
+    expectJsonRoundTrip(
       'Identity roundtrips official Helius v5 shape without socials',
       {
         'address': 'HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664',
@@ -80,6 +87,19 @@ void main() {
         'name': 'Binance 1',
         'category': 'Centralized Exchange',
         'tags': ['Centralized Exchange'],
+      },
+      Identity.fromJson,
+      (value) => value.toJson(),
+    );
+
+    expectJsonRoundTrip(
+      'Identity roundtrips official Helius v5 shape with explicit empty tags',
+      {
+        'address': 'HXsKP7wrBWaQ8T2Vtjry3Nj3oUgwYcqq9vrHDM12G664',
+        'type': 'exchange',
+        'name': 'Binance 1',
+        'category': 'Centralized Exchange',
+        'tags': <String>[],
       },
       Identity.fromJson,
       (value) => value.toJson(),
@@ -97,6 +117,106 @@ void main() {
       },
       ResolvedBatchIdentity.fromJson,
       (value) => value.toJson(),
+    );
+
+    expectJsonRoundTrip(
+      'ResolvedBatchIdentity roundtrips official Helius v5 shape with empty '
+      'tags',
+      {
+        'address': '7v91N7iZ9mNicL8WfG6cgSCKyRXydQjLh6UYBWwm6y1Q',
+        'type': 'wallet',
+        'name': 'toly',
+        'category': 'Key Opinion Leader',
+        'tags': <String>[],
+      },
+      ResolvedBatchIdentity.fromJson,
+      (value) => value.toJson(),
+    );
+
+    expectJsonRoundTrip(
+      'ResolvedBatchIdentity roundtrips legacy shape with empty socials and no '
+      'name',
+      {'address': 'addr', 'type': 'exchange', 'socials': <String, Object?>{}},
+      ResolvedBatchIdentity.fromJson,
+      (value) => value.toJson(),
+    );
+
+    test(
+      'Identity and ResolvedBatchIdentity typed constructors round-trip '
+      'losslessly',
+      () {
+        const legacyIdentity = Identity(name: 'sample', socials: {});
+        final legacyJson = legacyIdentity.toJson();
+        expect(legacyJson, {'name': 'sample', 'socials': <String, Object?>{}});
+        final redecodedLegacy = Identity.fromJson(legacyJson);
+        expect(redecodedLegacy.name, 'sample');
+        expect(redecodedLegacy.socials, isEmpty);
+
+        const legacyDefaultSocials = Identity(name: 'sample');
+        final legacyDefaultJson = legacyDefaultSocials.toJson();
+        expect(legacyDefaultJson, {
+          'name': 'sample',
+          'socials': <String, Object?>{},
+        });
+        expect(Identity.fromJson(legacyDefaultJson).name, 'sample');
+
+        const v5EmptyTags = Identity(
+          address: 'addr-1',
+          type: 'exchange',
+          name: 'Binance 1',
+          category: 'Centralized Exchange',
+          tags: [],
+        );
+        final v5EmptyTagsJson = v5EmptyTags.toJson();
+        expect(v5EmptyTagsJson, {
+          'address': 'addr-1',
+          'type': 'exchange',
+          'name': 'Binance 1',
+          'category': 'Centralized Exchange',
+          'tags': <String>[],
+        });
+        expect(v5EmptyTagsJson.containsKey('socials'), isFalse);
+        final redecodedV5 = Identity.fromJson(v5EmptyTagsJson);
+        expect(redecodedV5.tags, isEmpty);
+        expect(redecodedV5.toJson(), v5EmptyTagsJson);
+
+        const v5OmittedTags = Identity(
+          address: 'addr-1',
+          type: 'exchange',
+          name: 'Binance 1',
+        );
+        expect(v5OmittedTags.toJson(), {
+          'address': 'addr-1',
+          'type': 'exchange',
+          'name': 'Binance 1',
+        });
+
+        const legacyBatch = ResolvedBatchIdentity(
+          address: 'addr',
+          type: 'exchange',
+          socials: {},
+        );
+        final legacyBatchJson = legacyBatch.toJson();
+        expect(legacyBatchJson, {
+          'address': 'addr',
+          'type': 'exchange',
+          'socials': <String, Object?>{},
+        });
+        final redecodedBatch = ResolvedBatchIdentity.fromJson(legacyBatchJson);
+        expect(redecodedBatch.address, 'addr');
+        expect(redecodedBatch.type, 'exchange');
+        expect(redecodedBatch.socials, isEmpty);
+
+        const legacyBatchDefault = ResolvedBatchIdentity(
+          address: 'addr',
+          type: 'exchange',
+        );
+        final redecodedBatchDefault = ResolvedBatchIdentity.fromJson(
+          legacyBatchDefault.toJson(),
+        );
+        expect(redecodedBatchDefault.address, 'addr');
+        expect(redecodedBatchDefault.type, 'exchange');
+      },
     );
 
     expectJsonRoundTrip(

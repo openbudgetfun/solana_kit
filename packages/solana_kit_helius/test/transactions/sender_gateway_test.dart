@@ -30,6 +30,7 @@ void main() {
         'ftp://proxy.example.com/fast?token=secret-789',
         'https:///no-host?api-key=secret-abc',
         'https://',
+        'https://proxy.example.com/fast?secret=%FFsecret-malformed',
       ]) {
         final access = resolveSenderAccess(
           apiKey: '',
@@ -156,6 +157,7 @@ void main() {
         'https:///fast?token=secret-token',
         'https://',
         'not a url secret-value',
+        'https://proxy.example.com/fast?secret=%FFsecret-malformed',
       ]) {
         expect(
           () => senderFastUrl(swqosOnly: false, mevProtect: false, url: badUrl),

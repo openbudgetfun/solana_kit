@@ -186,5 +186,67 @@ void main() {
         ),
       );
     });
+
+    test(
+      'redacts proxy secret/access-key/password/userinfo on ClientException '
+      'and malformed HTTP 200 JSON',
+      () async {
+        const sentinel = 'PROBE_SENDER_VIA_1';
+        const proxyTarget = SenderTarget(
+          url:
+              'https://user:$sentinel@example.invalid/fast'
+              '?secret=$sentinel&access-key=$sentinel&password=$sentinel',
+          apiKey: sentinel,
+        );
+
+        final networkClient = MockClient(
+          (request) async =>
+              throw http.ClientException('failed ${request.url}', request.url),
+        );
+        await expectLater(
+          sendViaSender(
+            'base64-tx',
+            target: proxyTarget,
+            client: networkClient,
+          ),
+          throwsA(
+            isA<http.ClientException>()
+                .having(
+                  (e) => e.toString(),
+                  'toString',
+                  isNot(contains(sentinel)),
+                )
+                .having(
+                  (e) => e.uri?.toString() ?? '',
+                  'uri',
+                  allOf(contains('REDACTED'), isNot(contains(sentinel))),
+                ),
+          ),
+        );
+
+        final malformed200Client = MockClient(
+          (request) async => http.Response(
+            '<html>bad gateway ${request.url}</html>',
+            200,
+          ),
+        );
+        await expectLater(
+          sendViaSender(
+            'base64-tx',
+            target: proxyTarget,
+            client: malformed200Client,
+          ),
+          throwsA(
+            isA<FormatException>()
+                .having((e) => e.source, 'source', isNull)
+                .having(
+                  (e) => e.toString(),
+                  'toString',
+                  isNot(contains(sentinel)),
+                ),
+          ),
+        );
+      },
+    );
   });
 }
