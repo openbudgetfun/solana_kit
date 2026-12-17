@@ -113,6 +113,35 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 
 `getCreateMintInstructionPlan` keeps account creation and mint initialization in one atomic group. Use the transaction planner to keep both instructions together. If transaction limits require splitting this group, the standard executor rejects it before submitting either transaction, protecting the uninitialized mint.
 
+## Migration notes (0.11.0)
+
+Regenerating the SPL Token client with the current `codama-renderers-dart` generator introduces two intentional hardening changes:
+
+1. **Fixed instruction discriminators**: Generated `*InstructionData` constructors no longer accept an explicit `discriminator:` named parameter; each instruction type hardcodes its canonical SPL Token tag.
+2. **Exact account byte lengths**: Generated account decoders enforce exact SPL Token account sizes (`getMintDecoder()` requires `82` bytes, `getTokenDecoder()` requires `165` bytes, `getMultisigDecoder()` requires `355` bytes) and throw `SolanaErrorCode.codecsInvalidByteLength` on truncated or trailing bytes.
+
+```dart
+import 'dart:typed_data';
+
+import 'package:solana_kit_token/solana_kit_token.dart';
+
+void migrate(Uint8List splTokenBytes, Uint8List token2022Bytes) {
+  // Remove explicit discriminator arguments:
+  // Before: TransferInstructionData(discriminator: 3, amount: BigInt.from(10))
+  final transferData = TransferInstructionData(amount: BigInt.from(10));
+
+  // SPL Token accounts must have exact length (82 Mint, 165 Token, 355 Multisig):
+  final token = getTokenDecoder().decode(splTokenBytes);
+
+  // For Token-2022 extended accounts (>165 bytes), use solana_kit_token_2022
+  // or slice the 165-byte base prefix before decoding with solana_kit_token:
+  final baseToken = getTokenDecoder().decode(
+    Uint8List.sublistView(token2022Bytes, 0, tokenSize),
+  );
+  print('${transferData.amount} ${token.amount} ${baseToken.amount}');
+}
+```
+
 ## Upstream reference
 
 <!-- upstream-support:start -->

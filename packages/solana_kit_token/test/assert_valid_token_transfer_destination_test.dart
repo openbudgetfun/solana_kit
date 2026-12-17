@@ -654,56 +654,153 @@ void main() {
       );
     });
 
-    test('value semantics on details and error toString', () {
-      const a = UnexpectedOwnerDestinationDetails(owner: _otherProgram);
-      const b = UnexpectedOwnerDestinationDetails(owner: _otherProgram);
-      expect(a, equals(b));
-      expect(a.hashCode, equals(b.hashCode));
-      expect(a.toString(), contains(_otherProgram.value));
+    test(
+      'value semantics, inequality, reasons, and toString on details and error',
+      () {
+        // Construct non-const instances so operator== does not short-circuit on
+        // identical() via const canonicalization.
+        final ownerA = UnexpectedOwnerDestinationDetails(
+          owner: Address(_otherProgram.value),
+        );
+        final ownerB = UnexpectedOwnerDestinationDetails(
+          owner: Address(_otherProgram.value),
+        );
+        final ownerDiff = UnexpectedOwnerDestinationDetails(
+          owner: Address(_mint.value),
+        );
+        expect(identical(ownerA, ownerB), isFalse);
+        expect(ownerA == ownerA, isTrue);
+        expect(ownerA, equals(ownerB));
+        expect(ownerA.hashCode, equals(ownerB.hashCode));
+        expect(ownerA, isNot(equals(ownerDiff)));
+        expect(ownerA, isNot(equals(const FrozenDestinationDetails())));
+        expect(
+          ownerA.reason,
+          InvalidTokenTransferDestinationReason.unexpectedOwner,
+        );
+        expect(
+          ownerA.toString(),
+          'UnexpectedOwnerDestinationDetails(owner: $_otherProgram)',
+        );
 
-      const m1 = MintMismatchDestinationDetails(mint: _mint);
-      const m2 = MintMismatchDestinationDetails(mint: _mint);
-      expect(m1, equals(m2));
-      expect(m1.hashCode, equals(m2.hashCode));
-      expect(m1.toString(), contains(_mint.value));
+        final mintA = MintMismatchDestinationDetails(
+          mint: Address(_mint.value),
+        );
+        final mintB = MintMismatchDestinationDetails(
+          mint: Address(_mint.value),
+        );
+        final mintDiff = MintMismatchDestinationDetails(
+          mint: Address(_otherMint.value),
+        );
+        expect(identical(mintA, mintB), isFalse);
+        expect(mintA == mintA, isTrue);
+        expect(mintA, equals(mintB));
+        expect(mintA.hashCode, equals(mintB.hashCode));
+        expect(mintA, isNot(equals(mintDiff)));
+        expect(mintA, isNot(equals(ownerA)));
+        expect(
+          mintA.reason,
+          InvalidTokenTransferDestinationReason.mintMismatch,
+        );
+        expect(
+          mintA.toString(),
+          'MintMismatchDestinationDetails(mint: $_mint)',
+        );
 
-      const o1 = TokenOwnerMismatchDestinationDetails(tokenOwner: _otherOwner);
-      const o2 = TokenOwnerMismatchDestinationDetails(tokenOwner: _otherOwner);
-      expect(o1, equals(o2));
-      expect(o1.hashCode, equals(o2.hashCode));
-      expect(o1.toString(), contains(_otherOwner.value));
+        final tokenOwnerA = TokenOwnerMismatchDestinationDetails(
+          tokenOwner: Address(_otherOwner.value),
+        );
+        final tokenOwnerB = TokenOwnerMismatchDestinationDetails(
+          tokenOwner: Address(_otherOwner.value),
+        );
+        final tokenOwnerDiff = TokenOwnerMismatchDestinationDetails(
+          tokenOwner: Address(_onCurveRecipient.value),
+        );
+        expect(identical(tokenOwnerA, tokenOwnerB), isFalse);
+        expect(tokenOwnerA == tokenOwnerA, isTrue);
+        expect(tokenOwnerA, equals(tokenOwnerB));
+        expect(tokenOwnerA.hashCode, equals(tokenOwnerB.hashCode));
+        expect(tokenOwnerA, isNot(equals(tokenOwnerDiff)));
+        expect(tokenOwnerA, isNot(equals(mintA)));
+        expect(
+          tokenOwnerA.reason,
+          InvalidTokenTransferDestinationReason.tokenOwnerMismatch,
+        );
+        expect(
+          tokenOwnerA.toString(),
+          'TokenOwnerMismatchDestinationDetails(tokenOwner: $_otherOwner)',
+        );
 
-      const error = InvalidTokenTransferDestinationError(
-        message: 'boom',
-        destination: _otherOwner,
-        recipient: _onCurveRecipient,
-        details: FrozenDestinationDetails(),
-      );
-      expect(error.toString(), 'InvalidTokenTransferDestinationError: boom');
-      expect(
-        const UnfundedRecipientDestinationDetails(),
-        equals(const UnfundedRecipientDestinationDetails()),
-      );
-      expect(
-        const OffCurveDestinationDetails().hashCode,
-        equals(const OffCurveDestinationDetails().hashCode),
-      );
-      expect(
-        const AtaMismatchDestinationDetails().toString(),
-        'AtaMismatchDestinationDetails()',
-      );
-      expect(
-        const MissingTokenAccountDestinationDetails().toString(),
-        'MissingTokenAccountDestinationDetails()',
-      );
-      expect(
-        const NotTokenAccountDestinationDetails().toString(),
-        'NotTokenAccountDestinationDetails()',
-      );
-      expect(
-        const FrozenDestinationDetails().toString(),
-        'FrozenDestinationDetails()',
-      );
-    });
+        final unitCases =
+            <
+              (
+                InvalidTokenTransferDestinationDetails Function(),
+                InvalidTokenTransferDestinationReason,
+                String,
+              )
+            >[
+              (
+                UnfundedRecipientDestinationDetails.new,
+                InvalidTokenTransferDestinationReason.unfundedRecipient,
+                'UnfundedRecipientDestinationDetails()',
+              ),
+              (
+                OffCurveDestinationDetails.new,
+                InvalidTokenTransferDestinationReason.offCurve,
+                'OffCurveDestinationDetails()',
+              ),
+              (
+                AtaMismatchDestinationDetails.new,
+                InvalidTokenTransferDestinationReason.ataMismatch,
+                'AtaMismatchDestinationDetails()',
+              ),
+              (
+                MissingTokenAccountDestinationDetails.new,
+                InvalidTokenTransferDestinationReason.missingTokenAccount,
+                'MissingTokenAccountDestinationDetails()',
+              ),
+              (
+                NotTokenAccountDestinationDetails.new,
+                InvalidTokenTransferDestinationReason.notTokenAccount,
+                'NotTokenAccountDestinationDetails()',
+              ),
+              (
+                FrozenDestinationDetails.new,
+                InvalidTokenTransferDestinationReason.frozen,
+                'FrozenDestinationDetails()',
+              ),
+            ];
+
+        for (var i = 0; i < unitCases.length; i++) {
+          final (build, expectedReason, expectedRepr) = unitCases[i];
+          final first = build();
+          final second = build();
+          final other = unitCases[(i + 1) % unitCases.length].$1();
+
+          expect(identical(first, second), isFalse);
+          expect(first == first, isTrue);
+          expect(first, equals(second));
+          expect(first.hashCode, equals(second.hashCode));
+          expect(first, isNot(equals(other)));
+          expect(first, isNot(equals(ownerA)));
+          expect(first.reason, expectedReason);
+          expect(first.toString(), expectedRepr);
+        }
+
+        final error = InvalidTokenTransferDestinationError(
+          message: 'boom',
+          destination: _otherOwner,
+          recipient: _onCurveRecipient,
+          details: ownerA,
+        );
+        expect(error.destination, _otherOwner);
+        expect(error.recipient, _onCurveRecipient);
+        expect(
+          error.reason,
+          InvalidTokenTransferDestinationReason.unexpectedOwner,
+        );
+        expect(error.toString(), 'InvalidTokenTransferDestinationError: boom');
+      },
+    );
   });
 }

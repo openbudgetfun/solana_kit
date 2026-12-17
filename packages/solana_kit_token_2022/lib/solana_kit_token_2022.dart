@@ -11,6 +11,7 @@ library;
 
 export 'package:solana_kit_associated_token_account/solana_kit_associated_token_account.dart';
 
+export 'src/associated_token_instruction_compat.dart';
 export 'src/extensions.dart';
 export 'src/generated/token2022.dart';
 export 'src/get_initialize_instructions_for_extensions.dart';

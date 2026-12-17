@@ -12,6 +12,13 @@ Comparing `idl.json` at `js@v0.18.0` and `js@v0.19.0`:
 - Only `additionalPrograms[0]` (`associatedToken`) changed: it added `createAssociatedTokenWithArgs` (plus `createMode`) and updated `recoverNestedAssociatedToken` with an optional eighth readonly `nestedTokenProgram` account (for mixed-mint recovery) and optional `multiSigners`. Because `solana_kit_token` re-exports the canonical handwritten `solana_kit_associated_token_account` package, `scripts/generate_program_packages.mjs` strictly validates `additionalPrograms[0]` (identity, program address, instructions, PDAs, errors, defined types) and omits the redundant secondary program before rendering.
 - Generator reproducibility: `packages/solana_kit_token/lib/src/generated/` was regenerated against the pinned `js@v0.19.0` IDL, the redundant `associatedToken` files and barrel `hide` list were removed, and `node scripts/generate_program_packages.mjs --check --program=token` passes cleanly.
 
+## Breaking changes from regeneration
+
+Regenerating `solana_kit_token` with the current `codama-renderers-dart` generator brings in two intentional hardening changes already present in `solana_kit_token_2022` (recorded with `major` intent in `.changeset/upstream-sync-token-ata-mwa-mpl.md`, which resolves to pre-1.0 `0.11.0`):
+
+- **Fixed instruction discriminators**: Generated `*InstructionData` constructors no longer accept an explicit `discriminator:` named parameter (e.g. migrate `TransferInstructionData(discriminator: 3, amount: amount)` to `TransferInstructionData(amount: amount)`).
+- **Exact account decoder byte lengths**: `getMintDecoder()` (`82` bytes), `getTokenDecoder()` (`165` bytes), and `getMultisigDecoder()` (`355` bytes) now reject truncated or trailing bytes with `SolanaErrorCode.codecsInvalidByteLength`. Callers decoding Token-2022 extended accounts should use `solana_kit_token_2022` or slice the base prefix (`Uint8List.sublistView(data, 0, tokenSize)` / `mintSize`).
+
 ## Ported
 
 | Upstream change                                                                        | Dart counterpart                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
