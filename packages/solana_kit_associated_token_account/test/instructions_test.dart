@@ -78,9 +78,8 @@ void main() {
       );
 
       expect(
-        parseCreateAssociatedTokenIdempotentInstruction(
-          instruction,
-        ).discriminator,
+        parseCreateAssociatedTokenIdempotentInstruction(instruction)
+            .discriminator,
         1,
       );
       expect(
@@ -93,33 +92,72 @@ void main() {
   });
 
   group('recover nested associated token', () {
-    test('uses discriminator 2 and seven accounts', () {
-      final instruction = getRecoverNestedAssociatedTokenInstruction(
-        programAddress: associatedTokenProgramAddress,
-        nestedAssociatedAccountAddress: ata,
-        nestedTokenMintAddress: mint,
-        destinationAssociatedAccountAddress: payer,
-        ownerAssociatedAccountAddress: owner,
-        ownerTokenMintAddress: const Address(
-          'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
-        ),
-        walletAddress: payer,
-        tokenProgram: tokenProgram,
-      );
+    test(
+      'uses discriminator 2 and seven accounts without nestedTokenProgram',
+      () {
+        final instruction = getRecoverNestedAssociatedTokenInstruction(
+          programAddress: associatedTokenProgramAddress,
+          nestedAssociatedAccountAddress: ata,
+          nestedTokenMintAddress: mint,
+          destinationAssociatedAccountAddress: payer,
+          ownerAssociatedAccountAddress: owner,
+          ownerTokenMintAddress: const Address(
+            'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
+          ),
+          walletAddress: payer,
+          tokenProgram: tokenProgram,
+        );
 
-      expect(instruction.accounts, hasLength(7));
-      expect(instruction.accounts![5].role, AccountRole.writableSigner);
-      expect(
-        parseRecoverNestedAssociatedTokenInstruction(instruction).discriminator,
-        2,
-      );
-      expect(
-        getRecoverNestedAssociatedTokenInstructionDataCodec().decode(
-          instruction.data!,
-        ),
-        const RecoverNestedAssociatedTokenInstructionData(),
-      );
-    });
+        expect(instruction.accounts, hasLength(7));
+        expect(instruction.accounts![5].role, AccountRole.writableSigner);
+        expect(instruction.accounts![6].address, tokenProgram);
+        expect(instruction.accounts![6].role, AccountRole.readonly);
+        expect(
+          parseRecoverNestedAssociatedTokenInstruction(instruction)
+              .discriminator,
+          2,
+        );
+        expect(
+          getRecoverNestedAssociatedTokenInstructionDataCodec().decode(
+            instruction.data!,
+          ),
+          const RecoverNestedAssociatedTokenInstructionData(),
+        );
+      },
+    );
+
+    test(
+      'appends optional eighth readonly nestedTokenProgram account when passed',
+      () {
+        const nestedTokenProgram = Address(
+          'TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb',
+        );
+        final instruction = getRecoverNestedAssociatedTokenInstruction(
+          programAddress: associatedTokenProgramAddress,
+          nestedAssociatedAccountAddress: ata,
+          nestedTokenMintAddress: mint,
+          destinationAssociatedAccountAddress: payer,
+          ownerAssociatedAccountAddress: owner,
+          ownerTokenMintAddress: const Address(
+            'Es9vMFrzaCERmJfrF4H2FYD4KCoNkY11McCe8BenwNYB',
+          ),
+          walletAddress: payer,
+          tokenProgram: tokenProgram,
+          nestedTokenProgram: nestedTokenProgram,
+        );
+
+        expect(instruction.accounts, hasLength(8));
+        expect(instruction.accounts![6].address, tokenProgram);
+        expect(instruction.accounts![6].role, AccountRole.readonly);
+        expect(instruction.accounts![7].address, nestedTokenProgram);
+        expect(instruction.accounts![7].role, AccountRole.readonly);
+        expect(
+          parseRecoverNestedAssociatedTokenInstruction(instruction)
+              .discriminator,
+          2,
+        );
+      },
+    );
   });
 
   group('data class value semantics', () {

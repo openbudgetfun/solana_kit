@@ -71,6 +71,13 @@ getRecoverNestedAssociatedTokenInstructionDataCodec() {
 }
 
 /// Creates the nested ATA recovery instruction.
+///
+/// Accounts are: nested associated account (writable), nested token mint
+/// (readonly), destination associated account (writable), owner associated
+/// account (readonly), owner token mint (readonly), wallet (writableSigner),
+/// and [tokenProgram] (readonly). When [nestedTokenProgram] is provided, it is
+/// appended as an optional eighth readonly account for mixed-mint recovery
+/// where the nested mint uses a different token program from the owner mint.
 Instruction getRecoverNestedAssociatedTokenInstruction({
   required Address programAddress,
   required Address nestedAssociatedAccountAddress,
@@ -80,6 +87,7 @@ Instruction getRecoverNestedAssociatedTokenInstruction({
   required Address ownerTokenMintAddress,
   required Address walletAddress,
   required Address tokenProgram,
+  Address? nestedTokenProgram,
 }) {
   const instructionData = RecoverNestedAssociatedTokenInstructionData();
   return Instruction(
@@ -101,6 +109,8 @@ Instruction getRecoverNestedAssociatedTokenInstruction({
       AccountMeta(address: ownerTokenMintAddress, role: AccountRole.readonly),
       AccountMeta(address: walletAddress, role: AccountRole.writableSigner),
       AccountMeta(address: tokenProgram, role: AccountRole.readonly),
+      if (nestedTokenProgram != null)
+        AccountMeta(address: nestedTokenProgram, role: AccountRole.readonly),
     ],
     data: getRecoverNestedAssociatedTokenInstructionDataEncoder().encode(
       instructionData,

@@ -103,7 +103,7 @@ void main() {
 - `getCreateAssociatedTokenAccountInstruction` (re-exported from ATA package)
 - `parseTransferInstruction`, `parseMintToInstruction`, and other generated parsers
 - `tokenProgramAddress` constant
-- `getCreateMintInstructionPlan`, `getMintToAtaInstructionPlan`, `getTransferToAtaInstructionPlan` (ergonomic helpers)
+- `getCreateMintInstructionPlan`, `getMintToAtaInstructionPlan`, `getTransferToAtaInstructionPlan`, `assertValidTokenTransferDestination` (ergonomic helpers)
 
 ## Re-exports
 
@@ -119,7 +119,8 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 <!-- dprint-ignore -->
 | `solana_kit_token` version | [`token`](https://github.com/solana-program/token) | Released                |
 | -------------------------- | -------------------------------------------------- | ----------------------- |
-| `0.10.1` – `0.10.2`        | `js@v0.18.0`                                       | 2026-11-01 – 2026-11-29 |
+| _next release_             | `js@v0.19.0`                                       | _unreleased_            |
+| `0.10.1` – `0.10.3`        | `js@v0.18.0`                                       | 2026-11-01 – 2026-12-11 |
 | `0.10.0`                   | `js@v0.17.0`                                       | 2026-10-12              |
 | `0.8.2` – `0.9.0`          | `js@v0.16.1`                                       | 2026-09-06 – 2026-09-21 |
 | `0.8.0` – `0.8.1`          | `js@v0.16.0`                                       | 2026-08-30              |
@@ -129,4 +130,4 @@ The full `solana_kit_associated_token_account` API surface is re-exported so cal
 
 <!-- upstream-support:end -->
 
-Generated layer mirrors [solana-program/token](https://github.com/solana-program/token) at `js@v0.17.0`.
+Generated layer mirrors [solana-program/token](https://github.com/solana-program/token) at `js@v0.19.0`.

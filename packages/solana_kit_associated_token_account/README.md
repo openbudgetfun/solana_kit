@@ -33,6 +33,8 @@ Future<void> main() async {
 
 The cluster accepts CreateWithArgs only after `replace_ata_with_p_ata` (`pata6uFabFDejC1U7rpmFj9s1FhmiPyWk6D51U1ksx3`) activates. `getCreateAssociatedTokenInstruction` and `getCreateAssociatedTokenIdempotentInstruction` are unchanged.
 
+`getRecoverNestedAssociatedTokenInstruction` also accepts an optional eighth readonly `nestedTokenProgram` account for mixed-mint recovery where the nested token account belongs to a different token program than the owner token account.
+
 ```dart
 import 'package:solana_kit_addresses/solana_kit_addresses.dart';
 import 'package:solana_kit_associated_token_account/solana_kit_associated_token_account.dart';
@@ -71,6 +73,6 @@ void main() {
 <!-- dprint-ignore -->
 | `solana_kit_associated_token_account` version | [`associated-token-account`](https://github.com/solana-program/associated-token-account) | Released                |
 | --------------------------------------------- | ---------------------------------------------------------------------------------------- | ----------------------- |
-| `0.4.0` – `0.9.2`                             | `program@v8.0.0`                                                                         | 2026-05-30 – 2026-11-29 |
+| `0.4.0` – `0.9.3`                             | `program@v8.0.0`                                                                         | 2026-05-30 – 2026-12-11 |
 
 <!-- upstream-support:end -->

@@ -36,10 +36,13 @@
 /// - `getCreateMintInstructionPlan`: create a new token mint
 /// - `getMintToAtaInstructionPlan`: mint tokens to an ATA (created if needed)
 /// - `getTransferToAtaInstructionPlan`: transfer to a recipient's ATA
+/// - `assertValidTokenTransferDestination`: validate a transfer destination
+///   against on-chain recipient and token account state
 library;
 
 export 'package:solana_kit_associated_token_account/solana_kit_associated_token_account.dart';
 
+export 'src/assert_valid_token_transfer_destination.dart';
 export 'src/create_mint.dart';
 export 'src/generated/token.dart'
     hide
