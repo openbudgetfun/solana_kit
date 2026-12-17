@@ -539,7 +539,9 @@ Future<void> assertValidTokenTransferDestination(
           _isTokenAccountData(existingDestination.data, tokenProgram) &&
           existingDestination.data[_tokenAccountStateOffset] <
               AccountState.values.length
-      ? decodeToken(existingDestination).data
+      ? getTokenDecoder().decode(
+          Uint8List.sublistView(existingDestination.data, 0, tokenSize),
+        )
       : null;
 
   if (token == null || token.state == AccountState.uninitialized) {
