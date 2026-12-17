@@ -4,6 +4,7 @@ import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_helius/src/sensitive_string.dart';
 import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_helius/src/types/enums.dart';
+import 'package:solana_kit_rpc_subscriptions/solana_kit_rpc_subscriptions.dart';
 
 /// Configuration for connecting to Helius APIs.
 ///
@@ -26,6 +27,7 @@ class HeliusConfig {
     this.parsedEventsUrl,
     this.parsedEventsTimeoutMs,
     this.senderUrl,
+    this.subscriptionsFactory = createSolanaRpcSubscriptions,
   }) : _apiKey = SensitiveString(apiKey) {
     final hasKey = apiKey.trim().isNotEmpty;
     final hasSenderProxy = senderUrl != null && senderUrl!.trim().isNotEmpty;
@@ -73,6 +75,12 @@ class HeliusConfig {
   /// host. With it, [apiKey] may be omitted for Sender-only usage; when
   /// present, the API key is still appended. Sender stays mainnet-only.
   final String? senderUrl;
+
+  /// Creates the standard Kit subscriptions client on first use.
+  ///
+  /// A custom factory receives the authenticated [wsUrl] and must keep it
+  /// private. The default opens sockets only when a caller subscribes.
+  final RpcSubscriptions Function(String url) subscriptionsFactory;
 
   /// Whether to route transactions away from validators statistically linked
   /// to sandwich attacks.

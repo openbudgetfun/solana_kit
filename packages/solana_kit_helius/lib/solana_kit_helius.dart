@@ -6,6 +6,7 @@
 library;
 
 export 'src/admin/admin_client.dart';
+export 'src/airdrop.dart';
 export 'src/auth/auth_client.dart';
 export 'src/auth/build_token_transfer.dart';
 export 'src/auth/checkout.dart';

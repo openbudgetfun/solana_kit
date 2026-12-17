@@ -6,6 +6,7 @@ import 'package:solana_kit_helius/src/das/das_client.dart';
 import 'package:solana_kit_helius/src/enhanced/enhanced_client.dart';
 import 'package:solana_kit_helius/src/helius_config.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
+import 'package:solana_kit_helius/src/internal/kit_rpc_errors.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 import 'package:solana_kit_helius/src/parsed_events/parsed_events_client.dart';
 import 'package:solana_kit_helius/src/priority_fee/priority_fee_client.dart';
@@ -21,6 +22,7 @@ import 'package:solana_kit_helius/src/websockets/parsed_streams.dart';
 import 'package:solana_kit_helius/src/zk/zk_client.dart';
 import 'package:solana_kit_rpc/solana_kit_rpc.dart';
 import 'package:solana_kit_rpc_spec/solana_kit_rpc_spec.dart';
+import 'package:solana_kit_rpc_subscriptions/solana_kit_rpc_subscriptions.dart';
 
 /// Creates a [HeliusClient] from a [HeliusConfig].
 ///
@@ -154,6 +156,29 @@ class HeliusClient {
   /// and third-party libraries that expect a standard `Rpc`, such as
   /// `fetchEncodedAccount(helius.kitRpc, address)`.
   final Rpc kitRpc;
+
+  late final RpcSubscriptions _subscriptions = _createSubscriptions();
+
+  /// Returns this client's shared Kit subscriptions on [HeliusConfig.wsUrl].
+  ///
+  /// Creating the client opens no sockets. Subscribe with a cancellation
+  /// token and cancel it to release the subscription.
+  RpcSubscriptions getKitRpcSubscriptions() => _subscriptions;
+
+  RpcSubscriptions _createSubscriptions() {
+    final url = config.wsUrl;
+    try {
+      return protectSubscriptionErrors(
+        config.subscriptionsFactory(url),
+        config.apiKey,
+      );
+    } on Object {
+      // A factory exception can include the authenticated URL.
+      throw SolanaError(SolanaErrorCode.heliusWebSocketError, {
+        'message': 'Could not initialize RPC subscriptions.',
+      });
+    }
+  }
 
   /// Digital Asset Standard (DAS) API methods.
   final DasClient das;

@@ -19,7 +19,7 @@ A Dart client for the [Helius API](https://github.com/helius-labs/helius-sdk), c
 - **Auth**: project and API key management
 - **Priority fees**: estimate priority fees for transactions
 - **RPC V2**: enhanced RPC methods with pagination and the full `getTransactionsForAddress` filter surface
-- **`kitRpc`**: a standard `solana_kit_rpc` client over the Helius transport
+- **Standard Kit clients** for RPC requests and subscriptions, plus confirmed devnet airdrops
 
 ## Upstream compatibility
 
@@ -167,6 +167,36 @@ Future<void> main() async {
 
   final slot = await helius.kitRpc.getSlot().send();
   print(slot);
+}
+```
+
+### Kit subscriptions and devnet airdrops
+
+`helius.getKitRpcSubscriptions()` returns the same standard `RpcSubscriptions` on each call. It uses the client's authenticated WebSocket URL without the HTTP MEV Protect flag. Sockets open on subscription. Cancel the subscription's token to release it.
+
+On devnet, `helius.airdrop` requests a positive amount in lamports and waits for `Commitment.confirmed` by default. It checks the signature status and listens for updates through the shared subscriptions client. The faucet is rate limited. Cancelling stops the wait and cannot undo a request that already reached the faucet.
+
+```dart
+import 'package:solana_kit_addresses/solana_kit_addresses.dart';
+import 'package:solana_kit_helius/solana_kit_helius.dart';
+import 'package:solana_kit_rpc_subscriptions/solana_kit_rpc_subscriptions.dart';
+import 'package:solana_kit_rpc_types/solana_kit_rpc_types.dart';
+
+Future<void> fundWallet(
+  String apiKey,
+  Address recipient,
+  CancellationToken abortSignal,
+) async {
+  final helius = createHelius(
+    HeliusConfig(apiKey: apiKey, cluster: HeliusCluster.devnet),
+  );
+  final signature = await helius.airdrop(
+    recipient,
+    lamports(BigInt.from(1000000000)),
+    commitment: Commitment.finalized,
+    abortSignal: abortSignal,
+  );
+  print(signature.value);
 }
 ```
 
