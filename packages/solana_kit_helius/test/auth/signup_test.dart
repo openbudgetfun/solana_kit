@@ -92,7 +92,8 @@ http.Client _checkoutClient({
         headers: {'content-type': 'application/json'},
       );
     }
-    if (request.url.host == 'sender.helius-rpc.com') {
+    if (request.url.host == 'mainnet.helius-rpc.com' &&
+        request.url.path == '/fast') {
       return http.Response(
         jsonEncode('sig123'),
         200,
@@ -150,20 +151,11 @@ http.Client _checkoutClient({
   });
 }
 
-/// RPC mock for `getLatestBlockhash` + `sendTransaction` and the Helius
-/// Sender `/fast` endpoint.
+/// RPC mock for `getLatestBlockhash` + `sendTransaction`.
 JsonRpcClient _rpcClient() {
   return JsonRpcClient(
     url: 'https://rpc',
     client: MockClient((request) async {
-      if (request.url.host == 'sender.helius-rpc.com') {
-        return http.Response(
-          jsonEncode('sig123'),
-          200,
-          headers: {'content-type': 'application/json'},
-        );
-      }
-
       final body = jsonDecode(request.body) as Map<String, Object?>;
       final method = body['method'];
       if (method == 'getLatestBlockhash') {
@@ -355,12 +347,8 @@ void main() {
         plan: 'developer',
       );
       expect(
-        () => authSignup(
-          rest,
-          'api-key',
-          request,
-          httpClient: _checkoutClient(),
-        ),
+        () =>
+            authSignup(rest, 'api-key', request, httpClient: _checkoutClient()),
         throwsA(isA<StateError>()),
       );
     });
@@ -404,12 +392,8 @@ void main() {
         lastName: 'Lovelace',
       );
       expect(
-        () => authSignup(
-          rest,
-          'api-key',
-          request,
-          httpClient: _checkoutClient(),
-        ),
+        () =>
+            authSignup(rest, 'api-key', request, httpClient: _checkoutClient()),
         throwsA(isA<StateError>()),
       );
     });
@@ -632,6 +616,7 @@ void main() {
             recipientAddress: '11111111111111111111111111111111',
             mintAddress: '11111111111111111111111111111111',
             amount: BigInt.one,
+            apiKey: 'test-key',
           ),
         ),
         throwsA(isA<StateError>()),

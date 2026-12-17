@@ -28,7 +28,7 @@ When you need to update an upstream pin, change the JSON config first instead of
 
 - `.repos/kit` — upstream TypeScript source from `anza-xyz/kit`, pinned to tag `v8.6.0` (last checked `37301ae0f2e8`)
 - `.repos/mobile-wallet-adapter` — Solana Mobile Wallet Adapter reference from `solana-mobile/mobile-wallet-adapter`, pinned to tag `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.3` (last checked `e4e572545d98`)
-- `.repos/helius-labs/helius-sdk` — Helius SDK reference from `helius-labs/helius-sdk`, pinned to the v4.0.0 release tag (last checked `022dbf028f9e`)
+- `.repos/helius-labs/helius-sdk` — Helius SDK reference from `helius-labs/helius-sdk`, pinned to the v5.0.0 release tag (last checked `83a0ae6ed140`)
 
 ### Retired comparison-only references
 

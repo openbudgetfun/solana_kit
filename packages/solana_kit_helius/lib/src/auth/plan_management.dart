@@ -11,6 +11,7 @@ import 'package:solana_kit_helius/src/auth/signup.dart';
 import 'package:solana_kit_helius/src/auth/signup_helpers.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
+import 'package:solana_kit_helius/src/transactions/sender.dart';
 import 'package:solana_kit_helius/src/types/auth_types.dart';
 
 /// Upgrades an existing project to a new plan, returning a payment link.
@@ -148,6 +149,8 @@ Future<SignupAndPayResult> signupAndPay(
   required Uint8List secretKey,
   String? userAgent,
   String? baseUrl,
+  String? senderUrl,
+  SenderAccess? senderAccess,
   JsonRpcClient? rpcClient,
   http.Client? client,
   Duration pollTimeout = checkoutPollTimeout,
@@ -194,6 +197,9 @@ Future<SignupAndPayResult> signupAndPay(
     paymentRequired.paymentLink,
     rpcClient: rpcClient,
     client: client,
+    apiKey: apiKey,
+    senderUrl: senderUrl,
+    senderAccess: senderAccess,
   );
   final paymentIntentId = paymentRequired.paymentLink.paymentIntentId;
   final outcome = await pollUntilTerminal(

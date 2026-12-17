@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_helius/src/types/parsed_streams_types.dart';
 import 'package:web_socket_channel/web_socket_channel.dart';
 
@@ -25,6 +26,7 @@ class ParsedStreamsClient {
     void Function(ParsedStreamsReconnectInfo)? onDisconnect,
     void Function(ParsedStreamsReconnectInfo)? onReconnect,
     WebSocketChannel Function(Uri)? channelFactory,
+    bool requireApiKey = false,
   }) : _url = url ?? parsedStreamsUrl(apiKey),
        _discoveryUrl = discoveryUrl ?? parsedStreamsDiscoveryUrl(apiKey),
        _reconnect = reconnect, // ignore: prefer_initializing_formals
@@ -32,7 +34,8 @@ class ParsedStreamsClient {
            maxReconnectAttempts,
        _onDisconnect = onDisconnect, // ignore: prefer_initializing_formals
        _onReconnect = onReconnect, // ignore: prefer_initializing_formals
-       _channelFactory = channelFactory ?? WebSocketChannel.connect;
+       _channelFactory = channelFactory ?? WebSocketChannel.connect,
+       _requireApiKey = requireApiKey; // ignore: prefer_initializing_formals
 
   final String _url;
   final String _discoveryUrl;
@@ -41,6 +44,7 @@ class ParsedStreamsClient {
   final void Function(ParsedStreamsReconnectInfo)? _onDisconnect;
   final void Function(ParsedStreamsReconnectInfo)? _onReconnect;
   final WebSocketChannel Function(Uri) _channelFactory;
+  final bool _requireApiKey;
 
   WebSocketChannel? _ws;
   // Cancelled by close(); the socket's own done/error handlers clear the rest.
@@ -77,6 +81,9 @@ class ParsedStreamsClient {
     ParsedTransactionFilter filter, {
     ParsedTransactionSubscribeOptions? options,
   }) async {
+    if (_requireApiKey) {
+      throw SolanaError(SolanaErrorCode.heliusApiKeyRequired);
+    }
     if (_closed) {
       throw StateError('Parsed Streams client closed');
     }
@@ -121,6 +128,9 @@ class ParsedStreamsClient {
 
   /// Unsubscribes the live subscription with [subscriptionId].
   Future<bool> parsedTransactionUnsubscribe(int subscriptionId) async {
+    if (_requireApiKey) {
+      throw SolanaError(SolanaErrorCode.heliusApiKeyRequired);
+    }
     final sub = _byServerId[subscriptionId];
 
     return sub == null ? false : _unsubscribeSub(sub);
@@ -132,6 +142,9 @@ class ParsedStreamsClient {
   /// versions, so check [ProgramDescription.id] in the result. Opens a
   /// short-lived connection to the discovery endpoint.
   Future<ProgramDescription> describeProgram(String program) async {
+    if (_requireApiKey) {
+      throw SolanaError(SolanaErrorCode.heliusApiKeyRequired);
+    }
     final channel = _channelFactory(Uri.parse(_discoveryUrl));
     final completer = Completer<ProgramDescription>();
     late final StreamSubscription<Object?> subscription;

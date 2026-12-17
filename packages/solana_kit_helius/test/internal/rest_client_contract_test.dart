@@ -186,5 +186,75 @@ void main() {
         ),
       );
     });
+
+    test(
+      'postUri redacts secret, access-key, password, userinfo, and malformed '
+      'query values in ClientException',
+      () async {
+        const sentinel = 'PROBE_REST_URI_42';
+        final rawUrls = [
+          'https://user:$sentinel@example.invalid/fast?secret=$sentinel&access-key=$sentinel&password=$sentinel&api-key=$sentinel',
+          'https://user:$sentinel@example.invalid/fast?secret=%FF$sentinel&api-key=$sentinel',
+        ];
+        for (final rawUrl in rawUrls) {
+          final client = RestClient(
+            baseUrl: 'https://example.invalid',
+            client: MockClient((request) async {
+              throw http.ClientException('boom ${request.url}', request.url);
+            }),
+          );
+
+          await expectLater(
+            client.postUri(Uri.parse(rawUrl), body: {'a': 1}),
+            throwsA(
+              isA<http.ClientException>()
+                  .having(
+                    (e) => e.toString(),
+                    'toString',
+                    isNot(contains(sentinel)),
+                  )
+                  .having(
+                    (e) => e.uri?.toString() ?? '',
+                    'uri',
+                    allOf(contains('REDACTED'), isNot(contains(sentinel))),
+                  ),
+            ),
+            reason: 'rawUrl=$rawUrl',
+          );
+        }
+      },
+    );
+
+    test(
+      'postUri does not leak echoed credentials in FormatException on HTTP 200 '
+      'malformed JSON',
+      () async {
+        const sentinel = 'PROBE_REST_JSON_42';
+        const echoedUrl =
+            'https://user:$sentinel@example.invalid/fast?secret=$sentinel&api-key=$sentinel';
+        final client = RestClient(
+          baseUrl: 'https://example.invalid',
+          client: MockClient(
+            (_) async => http.Response('not-json $echoedUrl', 200),
+          ),
+        );
+
+        await expectLater(
+          client.postUri(
+            Uri.parse('https://example.invalid/fast?secret=$sentinel'),
+            body: {'a': 1},
+          ),
+          throwsA(
+            isA<FormatException>()
+                .having((e) => e.source, 'source', isNull)
+                .having(
+                  (e) => e.toString(),
+                  'toString',
+                  isNot(contains(sentinel)),
+                ),
+          ),
+        );
+      },
+    );
   });
 }
