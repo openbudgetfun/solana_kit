@@ -383,23 +383,85 @@ class GetBalanceAtRequested {
 }
 
 /// Identity information for a wallet address.
+///
+/// Matches the official Helius Wallet API v4/v5 response shape (`address`,
+/// `type`, `name`, `category`, `tags`) while preserving legacy profile fields
+/// (`pfpUrl`, `domain`, `socials`) when present.
 class Identity {
   /// Creates an identity.
-  const Identity({required this.socials, this.name, this.pfpUrl, this.domain});
+  const Identity({
+    this.address,
+    this.type,
+    this.name,
+    this.category,
+    this.tags = const [],
+    this.pfpUrl,
+    this.domain,
+    this.socials = const {},
+  });
 
   /// Creates an [Identity] from a JSON map.
+  ///
+  /// Accepts official Helius Wallet API identity payloads (`address`, `type`,
+  /// `name`, optional `category` and `tags`, no `socials`) as well as legacy
+  /// profile payloads carrying `socials`. Rejects empty or malformed payloads
+  /// and validates that `tags` contains only strings and `socials` is a JSON
+  /// map when present.
   factory Identity.fromJson(Map<String, Object?> json) {
     final r = JsonReader(json);
+    final socials = _parseOptionalSocials(json);
+    final tags = _parseOptionalTags(json);
+    final address = r.optString('address');
+    final type = r.optString('type');
+    final name = r.optString('name');
+    final category = r.optString('category');
+    final pfpUrl = r.optString('pfpUrl');
+    final domain = r.optString('domain');
+
+    if (socials == null) {
+      if (address == null) {
+        throw const FormatException(
+          'JsonReader: required key "address" is absent or null',
+        );
+      }
+      if (type == null) {
+        throw const FormatException(
+          'JsonReader: required key "type" is absent or null',
+        );
+      }
+      if (name == null) {
+        throw const FormatException(
+          'JsonReader: required key "name" is absent or null',
+        );
+      }
+    }
+
     return Identity(
-      name: r.optString('name'),
-      pfpUrl: r.optString('pfpUrl'),
-      domain: r.optString('domain'),
-      socials: r.requireMap('socials'),
+      address: address,
+      type: type,
+      name: name,
+      category: category,
+      tags: tags ?? const [],
+      pfpUrl: pfpUrl,
+      domain: domain,
+      socials: socials ?? const {},
     );
   }
 
-  /// Display name associated with the wallet.
+  /// Solana wallet address, when present in the identity payload.
+  final String? address;
+
+  /// Type of entity (e.g. `"exchange"`, `"wallet"`), when present.
+  final String? type;
+
+  /// Display name associated with the wallet (e.g. `"Binance 1"`).
   final String? name;
+
+  /// Category classification (e.g. `"Centralized Exchange"`).
+  final String? category;
+
+  /// Additional classification tags.
+  final List<String> tags;
 
   /// Profile picture URL for the wallet.
   final String? pfpUrl;
@@ -412,10 +474,14 @@ class Identity {
 
   /// Serializes this identity to a JSON map.
   Map<String, Object?> toJson() => {
+    if (address != null) 'address': address,
+    if (type != null) 'type': type,
     if (name != null) 'name': name,
+    if (category != null) 'category': category,
+    if (tags.isNotEmpty) 'tags': tags,
     if (pfpUrl != null) 'pfpUrl': pfpUrl,
     if (domain != null) 'domain': domain,
-    'socials': socials,
+    if (socials.isNotEmpty) 'socials': socials,
   };
 }
 
@@ -639,42 +705,67 @@ class FundedByTransaction {
 class ResolvedBatchIdentity extends Identity implements BatchIdentityResult {
   /// Creates a resolved batch identity entry.
   const ResolvedBatchIdentity({
-    required this.address,
-    required this.type,
-    required super.socials,
+    required String address,
+    required String type,
     super.name,
+    super.category,
+    super.tags = const [],
     super.pfpUrl,
     super.domain,
+    super.socials = const {},
     this.inputDomain,
-  });
+  }) : super(address: address, type: type);
 
   /// Creates a resolved entry from a JSON map.
   factory ResolvedBatchIdentity.fromJson(Map<String, Object?> json) {
     final r = JsonReader(json);
+    if (r.optBool('unresolved') ?? false) {
+      throw const FormatException(
+        'ResolvedBatchIdentity: cannot decode an unresolved batch entry',
+      );
+    }
+    final address = r.requireString('address');
+    final type = r.requireString('type');
+    final socials = _parseOptionalSocials(json);
+    final tags = _parseOptionalTags(json);
+    final name = r.optString('name');
+    if (socials == null && name == null) {
+      throw const FormatException(
+        'JsonReader: required key "name" is absent or null',
+      );
+    }
     return ResolvedBatchIdentity(
-      address: r.requireString('address'),
-      type: r.requireString('type'),
-      name: r.optString('name'),
+      address: address,
+      type: type,
+      name: name,
+      category: r.optString('category'),
+      tags: tags ?? const [],
       pfpUrl: r.optString('pfpUrl'),
       domain: r.optString('domain'),
-      socials: r.requireMap('socials'),
+      socials: socials ?? const {},
       inputDomain: r.optString('inputDomain'),
     );
   }
 
   /// The resolved Solana wallet address.
   @override
-  final String address;
+  String get address => super.address!;
 
   /// The entity type (e.g. "exchange").
   @override
-  final String type;
+  String get type => super.type!;
 
   /// The SNS/ANS domain from the request, present when the input was a domain.
   final String? inputDomain;
 
   @override
   bool get unresolved => false;
+
+  @override
+  Map<String, Object?> toJson() => {
+    ...super.toJson(),
+    if (inputDomain != null) 'inputDomain': inputDomain,
+  };
 }
 
 /// A batch entry whose SNS/ANS domain input could not be resolved. The batch
@@ -685,8 +776,27 @@ class UnresolvedBatchIdentity implements BatchIdentityResult {
 
   /// Creates an unresolved entry from a JSON map.
   factory UnresolvedBatchIdentity.fromJson(Map<String, Object?> json) {
+    final r = JsonReader(json);
+    final unresolved = r.optBool('unresolved');
+    if (unresolved == false) {
+      throw const FormatException(
+        'UnresolvedBatchIdentity: expected "unresolved" to be true',
+      );
+    }
+    if (json['address'] != null) {
+      throw const FormatException(
+        'UnresolvedBatchIdentity: expected "address" to be null',
+      );
+    }
+    final type = r.optString('type');
+    if (type != null && type != 'unknown') {
+      throw FormatException(
+        'UnresolvedBatchIdentity: expected "type" to be "unknown", '
+        'got "$type"',
+      );
+    }
     return UnresolvedBatchIdentity(
-      inputDomain: JsonReader(json).requireString('inputDomain'),
+      inputDomain: r.requireString('inputDomain'),
     );
   }
 
@@ -701,6 +811,14 @@ class UnresolvedBatchIdentity implements BatchIdentityResult {
 
   @override
   bool get unresolved => true;
+
+  @override
+  Map<String, Object?> toJson() => {
+    'address': null,
+    'type': type,
+    'inputDomain': inputDomain,
+    'unresolved': true,
+  };
 }
 
 /// One entry in a batch identity response: resolved, or an SNS/ANS domain
@@ -724,4 +842,36 @@ sealed class BatchIdentityResult {
 
   /// Whether the entry's domain input could not be resolved.
   bool get unresolved;
+
+  /// Serializes this batch identity entry to a JSON map.
+  Map<String, Object?> toJson();
+}
+
+List<String>? _parseOptionalTags(Map<String, Object?> json) {
+  final raw = json['tags'];
+  if (raw == null) return null;
+  if (raw is! List<Object?>) {
+    throw const FormatException(
+      'JsonReader: key "tags" must be a list of strings',
+    );
+  }
+  final tags = <String>[];
+  for (final item in raw) {
+    if (item is! String) {
+      throw const FormatException(
+        'JsonReader: key "tags" must contain only strings',
+      );
+    }
+    tags.add(item);
+  }
+  return List<String>.unmodifiable(tags);
+}
+
+Map<String, Object?>? _parseOptionalSocials(Map<String, Object?> json) {
+  final raw = json['socials'];
+  if (raw == null) return null;
+  if (raw is! Map<String, Object?>) {
+    throw const FormatException('JsonReader: key "socials" must be a JSON map');
+  }
+  return Map<String, Object?>.unmodifiable(raw);
 }
