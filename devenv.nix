@@ -9,6 +9,7 @@
 let
   currentDir = builtins.dirOf __curPos.file;
   extra = inputs.ifiokjr-nixpkgs.packages.${pkgs.stdenv.system};
+  monoPkgs = inputs.ifiokjr-nixpkgs-monochange.packages.${pkgs.stdenv.system};
 in
 {
   packages =
@@ -27,7 +28,7 @@ in
       taplo
       zizmor
       extra.mdt
-      extra.monochange
+      monoPkgs.monochange
       extra.pnpm
       extra.surfpool
       extra.agave

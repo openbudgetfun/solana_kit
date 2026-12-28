@@ -10,6 +10,12 @@ inputs:
     inputs:
       nixpkgs:
         follows: nixpkgs
+  ifiokjr-nixpkgs-monochange:
+    # Monochange 0.27.1, without upgrading unrelated development tools.
+    url: github:ifiokjr/nixpkgs/9674b3678e2123536d1635949adaf98bdd4e3c1f
+    inputs:
+      nixpkgs:
+        follows: nixpkgs
   nixpkgs:
     url: github:NixOS/nixpkgs/nixpkgs-unstable
 allowUnfree: true
