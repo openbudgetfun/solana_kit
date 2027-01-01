@@ -146,12 +146,12 @@
       "url": "https://github.com/solana-program/stake",
       "ref": {
         "type": "tag",
-        "value": "js@v0.11.0"
+        "value": "js@v0.11.1"
       },
       "package": "solana_kit_stake",
       "issue": 136,
-      "notes": "Solana stake JS client. js@v0.10.0 moves the Codama IDL format to 1.9.2 and the program version to 5.0.0, but the IDL is byte-identical apart from those version fields and the renderer emits no program version, so the Dart output is unchanged",
-      "checkedCommit": "ba25b6c883e0144f0dded94ac8448acb65237e1d"
+      "notes": "Solana stake JS client. js@v0.11.1 updates deactivate-delinquent instruction docs and adds JS parsers that strip older sysvar account lists; generating Dart at js@v0.11.0 and js@v0.11.1 produces identical output, and Dart parsers decode instruction data only",
+      "checkedCommit": "8fd8e40462c63917244ad1808eecbdef11e29585"
     },
     {
       "name": "config",
@@ -184,12 +184,12 @@
       "url": "https://github.com/solana-program/loader-v4",
       "ref": {
         "type": "commit",
-        "value": "76f8ce27d3bcb7492e5adb83c6eae8b5a6d2ee39"
+        "value": "b49f57575b9bb6c46a57e843c06768ab5a524da6"
       },
       "package": "solana_kit_loader",
       "issue": 138,
-      "notes": "Pinned to a commit because upstream still publishes no versioned release for this program. The move to 76f8ce27 only bumps the Codama JS renderer and regenerates the TypeScript client; idl.json is byte-identical, so the Dart output is unchanged",
-      "checkedCommit": "76f8ce27d3bcb7492e5adb83c6eae8b5a6d2ee39"
+      "notes": "Pinned to a commit because upstream still publishes no versioned release for this program. The move to b49f575 updates LICENSE, lockfiles, and the Codama JS renderer; idl.json is byte-identical, so the Dart output is unchanged",
+      "checkedCommit": "b49f57575b9bb6c46a57e843c06768ab5a524da6"
     },
     {
       "name": "account-compression",
@@ -202,7 +202,7 @@
       "package": "solana_kit_spl_account_compression",
       "issue": 131,
       "notes": "SPL Account Compression IDL for Codama Dart code generation (default branch ac-mainnet-tag)",
-      "checkedCommit": "b229799e395cb78867e3753cf27534ecac375843"
+      "checkedCommit": "d9c46a98cb54b20c08082ff1ab47697847576005"
     },
     {
       "name": "mpl-bubblegum",
@@ -247,11 +247,11 @@
       "url": "https://github.com/Squads-Protocol/v4",
       "ref": {
         "type": "commit",
-        "value": "af94153ff77a28b6effe46b9c94baaa93742b48c"
+        "value": "8c41b259aea113d2160f2581498262e32c440dba"
       },
       "package": "solana_kit_squads",
       "notes": "Squads V4 multisig Shank IDL at sdk/multisig/idl/squads_multisig_program.json for Codama Dart generation",
-      "checkedCommit": "af94153ff77a28b6effe46b9c94baaa93742b48c"
+      "checkedCommit": "8c41b259aea113d2160f2581498262e32c440dba"
     },
     {
       "name": "solana-attestation-service",

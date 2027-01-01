@@ -88,6 +88,7 @@ Future<void> handleTransactionFailure(Object error) async {
 <!-- dprint-ignore -->
 | `solana_kit_stake` version | [`stake`](https://github.com/solana-program/stake) | Released                |
 | -------------------------- | -------------------------------------------------- | ----------------------- |
+| _next release_             | `js@v0.11.1`                                       | _unreleased_            |
 | `0.7.1` – `0.7.3`          | `js@v0.11.0`                                       | 2026-11-01 – 2026-12-11 |
 | `0.7.0`                    | `js@v0.10.0`                                       | 2026-10-12              |
 | `0.5.2` – `0.6.0`          | `js@v0.9.1`                                        | 2026-09-06 – 2026-09-21 |
