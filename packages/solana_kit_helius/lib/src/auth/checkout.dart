@@ -10,6 +10,7 @@ import 'package:solana_kit_helius/src/auth/payment_url.dart';
 import 'package:solana_kit_helius/src/auth/plan_catalog.dart';
 import 'package:solana_kit_helius/src/auth/retry.dart';
 import 'package:solana_kit_helius/src/internal/json_reader.dart';
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/types/auth_types.dart';
 
 const checkoutPollInterval = Duration(seconds: 1);
@@ -398,7 +399,7 @@ Future<CheckoutInitializeResponse> getPaymentIntent(
   http.Client? client,
   String baseUrl = heliusDeveloperApiUrl,
 }) => _authRequest(
-  '/checkout/${Uri.encodeComponent(paymentIntentId)}',
+  '/checkout/${encodeHeliusPathSegment(paymentIntentId, 'paymentIntentId')}',
   CheckoutInitializeResponse.fromJson,
   jwt: jwt,
   method: 'GET',
@@ -414,7 +415,7 @@ Future<CheckoutStatusResponse> getPaymentStatus(
   http.Client? client,
   String baseUrl = heliusDeveloperApiUrl,
 }) => _authRequest(
-  '/checkout/${Uri.encodeComponent(paymentIntentId)}/status',
+  '/checkout/${encodeHeliusPathSegment(paymentIntentId, 'paymentIntentId')}/status',
   CheckoutStatusResponse.fromJson,
   jwt: jwt,
   method: 'GET',

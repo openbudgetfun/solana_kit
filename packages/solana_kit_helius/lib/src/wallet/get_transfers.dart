@@ -1,3 +1,4 @@
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 import 'package:solana_kit_helius/src/types/wallet_types.dart';
 
@@ -23,7 +24,7 @@ Future<List<WalletTransfer>> walletGetTransfers(
   }
 
   final path =
-      '/v0/addresses/${Uri.encodeComponent(request.address)}/transfers?api-key=$apiKey';
+      '/v0/addresses/${encodeHeliusPathSegment(request.address, 'wallet')}/transfers?api-key=$apiKey';
   final result = await restClient.get(
     path,
     queryParameters: queryParams.isNotEmpty ? queryParams : null,

@@ -5,6 +5,7 @@ import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:solana_kit_helius/src/auth/oauth_token_exchange.dart';
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 
 final class DeveloperSignupResponse {
   const DeveloperSignupResponse({
@@ -143,6 +144,7 @@ Future<DeveloperProjectDetails> developerGetProject(
   http.Client? client,
   String baseUrl = heliusDeveloperApiUrl,
 }) async {
+  encodeHeliusPathSegment(projectId, 'id');
   final result = await _developerApiRequest(
     ['projects', projectId],
     jwt: jwt,
@@ -161,6 +163,7 @@ Future<DeveloperApiKey> developerCreateApiKey(
   http.Client? client,
   String baseUrl = heliusDeveloperApiUrl,
 }) async {
+  encodeHeliusPathSegment(projectId, 'projectId');
   final result = await _developerApiRequest(
     ['projects', projectId, 'add-key'],
     jwt: jwt,

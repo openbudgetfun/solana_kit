@@ -78,6 +78,56 @@ void main() {
       expect(identity.tags, isEmpty);
     });
 
+    test('encodes the wallet address as one path segment', () async {
+      late Uri captured;
+      final client = MockClient((request) async {
+        captured = request.url;
+        return http.Response(
+          jsonEncode(<String, Object?>{
+            'address': 'wallet-addr',
+            'type': 'wallet',
+            'name': 'Wallet',
+            'category': 'Wallet',
+            'tags': <String>[],
+          }),
+          200,
+          headers: {'content-type': 'application/json'},
+        );
+      });
+      final helius = createHelius(
+        HeliusConfig(apiKey: 'test-key'),
+        client: client,
+      );
+
+      await helius.wallet.getIdentity(
+        const GetIdentityRequest(
+          address: '../../v1/x?api-key=attacker#',
+        ),
+      );
+
+      expect(captured.pathSegments, [
+        'v0',
+        'addresses',
+        '../../v1/x?api-key=attacker#',
+        'identity',
+      ]);
+      expect(captured.queryParameters, {'api-key': 'test-key'});
+    });
+
+    test('rejects empty and dot-segment wallet addresses', () async {
+      final helius = createHelius(
+        HeliusConfig(apiKey: 'test-key'),
+        client: MockClient((_) async => http.Response('{}', 200)),
+      );
+
+      for (final address in ['', '.', '..']) {
+        await expectLater(
+          helius.wallet.getIdentity(GetIdentityRequest(address: address)),
+          throwsA(isA<ArgumentError>()),
+        );
+      }
+    });
+
     test('throws on malformed identity response payload', () async {
       final client = MockClient((request) async {
         return http.Response(

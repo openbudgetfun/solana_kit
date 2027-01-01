@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:solana_kit_errors/solana_kit_errors.dart';
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/redact_url.dart';
 import 'package:solana_kit_helius/src/types/admin_types.dart';
 
@@ -23,6 +24,8 @@ class AdminClient {
     if (_apiKey.trim().isEmpty) {
       throw SolanaError(SolanaErrorCode.heliusApiKeyRequired);
     }
+
+    encodeHeliusPathSegment(projectId, 'projectId');
     final uri = Uri.parse(_baseUrl).replace(
       pathSegments: [
         ...Uri.parse(_baseUrl).pathSegments

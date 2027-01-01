@@ -1,3 +1,4 @@
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 import 'package:solana_kit_helius/src/types/enhanced_types.dart';
 
@@ -31,7 +32,7 @@ Future<List<EnhancedTransaction>> enhancedGetTransactionsByAddress(
   }
 
   final result = await restClient.get(
-    '/v0/addresses/${request.address}/transactions?api-key=$apiKey',
+    '/v0/addresses/${encodeHeliusPathSegment(request.address, 'address')}/transactions?api-key=$apiKey',
     queryParameters: queryParams.isNotEmpty ? queryParams : null,
   );
   final list = result! as List<Object?>;

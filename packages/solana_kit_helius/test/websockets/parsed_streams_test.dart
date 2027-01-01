@@ -118,6 +118,183 @@ void main() {
       client.close();
     });
 
+    test(
+      'records a slot delivered after the ack and before subscribe resolves',
+      () async {
+        final channel = _FakeChannel(sync: true);
+        final client = ParsedStreamsClient(
+          apiKey: 'test-key',
+          channelFactory: (_) => channel,
+        );
+
+        final pending = client.parsedTransactionSubscribe(
+          const ParsedTransactionFilter(programs: ['program-1']),
+        );
+        await _flush();
+
+        channel.incoming
+          ..add(jsonEncode({'jsonrpc': '2.0', 'id': 1, 'result': 7}))
+          ..add(
+            jsonEncode({
+              'jsonrpc': '2.0',
+              'method': 'parsedTransactionNotification',
+              'params': {
+                'subscription': 7,
+                'result': {
+                  'context': {'slot': 4},
+                  'value': _fullValue('sig-early', 4),
+                },
+              },
+            }),
+          )
+          ..add(
+            jsonEncode({
+              'jsonrpc': '2.0',
+              'method': 'parsedTransactionNotification',
+              'params': {
+                'subscription': 7,
+                'result': {
+                  'context': {'slot': 9},
+                  'value': _fullValue('sig-later', 9),
+                },
+              },
+            }),
+          );
+
+        final subscription = await pending;
+        final first = await subscription.notifications.first.timeout(
+          const Duration(seconds: 1),
+        );
+        expect(first.contextSlot, 4);
+        client.close();
+      },
+    );
+
+    test('fails an in-flight subscribe when the client closes', () async {
+      final channel = _FakeChannel();
+      final client = ParsedStreamsClient(
+        apiKey: 'test-key',
+        channelFactory: (_) => channel,
+      );
+
+      final pending = client.parsedTransactionSubscribe(
+        const ParsedTransactionFilter(programs: ['program-1']),
+      );
+      await _flush();
+      client.close();
+
+      await expectLater(pending, throwsA(isA<StateError>()));
+    });
+
+    test(
+      'unsubscribes when the consumer overflows before subscribe resolves',
+      () async {
+        final channel = _FakeChannel(sync: true);
+        final client = ParsedStreamsClient(
+          apiKey: 'test-key',
+          channelFactory: (_) => channel,
+        );
+
+        final pending = client.parsedTransactionSubscribe(
+          const ParsedTransactionFilter(programs: ['program-1']),
+        );
+        await _flush();
+
+        channel.incoming.add(
+          jsonEncode({'jsonrpc': '2.0', 'id': 1, 'result': 7}),
+        );
+
+        // The slow-consumer check trips on the 10001st buffered notification.
+        for (var i = 0; i < 10001; i++) {
+          channel.incoming.add(
+            jsonEncode({
+              'jsonrpc': '2.0',
+              'method': 'parsedTransactionNotification',
+              'params': {
+                'subscription': 7,
+                'result': {
+                  'context': {'slot': i + 1},
+                  'value': _fullValue('sig-$i', i + 1),
+                },
+              },
+            }),
+          );
+        }
+
+        final subscription = await pending;
+        await _waitForSent(channel.sink, 2);
+        await _flush();
+
+        final unsubscribeRequests = channel.sink.sent
+            .map(
+              (payload) =>
+                  jsonDecode(payload! as String) as Map<String, Object?>,
+            )
+            .where(
+              (request) => request['method'] == 'parsedTransactionUnsubscribe',
+            )
+            .toList(growable: false);
+        expect(unsubscribeRequests, isNotEmpty);
+
+        for (final unsubscribeRequest in unsubscribeRequests) {
+          expect(unsubscribeRequest['params'], [7]);
+          channel.incoming.add(
+            jsonEncode({
+              'jsonrpc': '2.0',
+              'id': unsubscribeRequest['id'],
+              'error': {'code': -32000, 'message': 'gone'},
+            }),
+          );
+        }
+
+        await _flush();
+        expect(subscription.subscriptionId, 7);
+      },
+    );
+
+    test(
+      'delivers a notification that arrives with the subscribe acknowledgement',
+      () async {
+        final channel = _FakeChannel();
+        final client = ParsedStreamsClient(
+          apiKey: 'test-key',
+          channelFactory: (_) => channel,
+        );
+
+        final pending = client.parsedTransactionSubscribe(
+          const ParsedTransactionFilter(programs: ['program-1']),
+        );
+        await _flush();
+
+        channel.incoming
+          ..add(jsonEncode({'jsonrpc': '2.0', 'id': 1, 'result': 7}))
+          ..add(
+            jsonEncode({
+              'jsonrpc': '2.0',
+              'method': 'parsedTransactionNotification',
+              'params': {
+                'subscription': 7,
+                'result': {
+                  'context': {'slot': 9},
+                  'value': _fullValue('sig-early', 9),
+                },
+              },
+            }),
+          );
+
+        final subscription = await pending;
+        final notification = await subscription.notifications.first.timeout(
+          const Duration(seconds: 1),
+        );
+        expect(notification.contextSlot, 9);
+        expect(
+          (notification.value as ParsedTransactionValue).transaction.signature,
+          'sig-early',
+        );
+        client.close();
+      },
+    );
+
     test('raw details parse raw notifications', () async {
       final channel = _FakeChannel();
       final client = ParsedStreamsClient(
@@ -576,7 +753,10 @@ Map<String, Object?> _fullValue(String signature, int slot) => {
 };
 
 class _FakeChannel implements WebSocketChannel {
-  final incoming = StreamController<Object?>();
+  _FakeChannel({bool sync = false})
+    : incoming = StreamController<Object?>(sync: sync);
+
+  final StreamController<Object?> incoming;
   final readyCompleter = Completer<void>()..complete();
 
   @override

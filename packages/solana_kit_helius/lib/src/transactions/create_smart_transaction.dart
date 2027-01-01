@@ -1,5 +1,7 @@
 import 'dart:math' as math;
+import 'dart:typed_data';
 
+import 'package:solana_kit_addresses/solana_kit_addresses.dart';
 import 'package:solana_kit_helius/src/internal/json_rpc_client.dart';
 import 'package:solana_kit_helius/src/priority_fee/get_priority_fee_estimate.dart';
 import 'package:solana_kit_helius/src/transactions/create_tx_message.dart';
@@ -137,7 +139,14 @@ Future<SmartTransaction> txCreateSmartTransaction(
     txGetComputeUnits(
       rpcClient,
       CreateSmartTransactionInput(
-        instructions: userInstructions,
+        // Match the final size and order. A zero price costs the same CUs,
+        // and the simulation uses the maximum limit so small batches are not
+        // underestimated (upstream v5.0.1 #438).
+        instructions: <Object?>[
+          _setComputeUnitPriceInstruction(0),
+          _setComputeUnitLimitInstruction(maxSmartTransactionComputeUnits),
+          ...userInstructions,
+        ],
         signers: input.signers,
         feePayer: draft.feePayer,
         computeUnitLimit: input.computeUnitLimit,
@@ -217,6 +226,28 @@ const _computeBudgetProgramAddress =
 /// Returns `true` when [instruction] targets the compute budget program.
 bool _isComputeBudgetInstruction(Object? instruction) =>
     _programAddressOf(instruction) == _computeBudgetProgramAddress;
+
+Instruction _setComputeUnitLimitInstruction(int units) {
+  final data = ByteData(5)
+    ..setUint8(0, 2)
+    ..setUint32(1, units, Endian.little);
+
+  return Instruction(
+    programAddress: const Address(_computeBudgetProgramAddress),
+    data: data.buffer.asUint8List(),
+  );
+}
+
+Instruction _setComputeUnitPriceInstruction(int microLamports) {
+  final data = ByteData(9)
+    ..setUint8(0, 3)
+    ..setUint64(1, microLamports, Endian.little);
+
+  return Instruction(
+    programAddress: const Address(_computeBudgetProgramAddress),
+    data: data.buffer.asUint8List(),
+  );
+}
 
 /// Promotes the accounts [signerAddresses] own to signer roles on
 /// [instruction].

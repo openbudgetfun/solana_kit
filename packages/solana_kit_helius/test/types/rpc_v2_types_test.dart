@@ -176,6 +176,7 @@ void main() {
           limit: 50,
           paginationToken: 'page-1',
           commitment: CommitmentLevel.finalized,
+          minContextSlot: 123,
           sortOrder: 'asc',
         );
         const request = GetTransfersByAddressRequest(
@@ -191,6 +192,7 @@ void main() {
           'limit': 50,
           'paginationToken': 'page-1',
           'commitment': 'finalized',
+          'minContextSlot': 123,
           'sortOrder': 'asc',
         };
 

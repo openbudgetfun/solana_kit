@@ -89,6 +89,54 @@ void main() {
       },
     );
 
+    test('encodes project IDs as one path segment', () async {
+      late Uri captured;
+      final client = MockClient((request) async {
+        captured = request.url;
+        return http.Response(
+          jsonEncode({
+            'apiKeys': [
+              {'keyId': 'key-1'},
+            ],
+          }),
+          200,
+        );
+      });
+
+      await developerGetProject(
+        'jwt',
+        '../../v1/x?api-key=attacker#',
+        client: client,
+        baseUrl: 'https://developer.example/v0',
+      );
+
+      expect(captured.pathSegments, [
+        'v0',
+        'projects',
+        '../../v1/x?api-key=attacker#',
+      ]);
+
+      await expectLater(
+        developerGetProject(
+          'jwt',
+          '..',
+          client: client,
+          baseUrl: 'https://developer.example/v0',
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+      await expectLater(
+        developerCreateApiKey(
+          'jwt',
+          '.',
+          'wallet',
+          client: client,
+          baseUrl: 'https://developer.example/v0',
+        ),
+        throwsA(isA<ArgumentError>()),
+      );
+    });
+
     test('rejects empty required response fields', () async {
       final client = MockClient(
         (_) async => http.Response(
