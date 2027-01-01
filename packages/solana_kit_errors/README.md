@@ -204,7 +204,7 @@ void main() {
 
 ### Unwrapping simulation errors
 
-When a transaction simulation fails, the actual error is wrapped in a simulation error. `unwrapSimulationError` gets at the underlying cause.
+When a transaction simulation fails, the actual error is wrapped in a simulation error. `isSimulationError` recognizes those failures, and `unwrapSimulationError` gets at the underlying cause.
 
 ```dart
 import 'package:solana_kit_errors/solana_kit_errors.dart';
@@ -329,6 +329,7 @@ Prefer shared keys such as `address`, `operation`, `methodName`, `path`, `status
 - `getSolanaErrorFromTransactionError(Object)`: converts a Solana RPC transaction error into a `SolanaError`.
 - `getSolanaErrorFromInstructionError(num index, Object)`: converts a Solana RPC instruction error into a `SolanaError`.
 - `getSolanaErrorFromRpcError(RpcEnumErrorConfig, Object)`: low-level converter for RPC enum-style errors.
+- `isSimulationError(Object?)`: returns whether a value is a simulation-failure `SolanaError`.
 - `unwrapSimulationError(Object?)`: extracts the underlying cause from simulation-related errors.
 - `encodeContextObject(Map<String, Object?>)`: encodes a context map to a compact base64 string.
 - `decodeEncodedContext(String)`: decodes a base64-encoded context string back into a map.

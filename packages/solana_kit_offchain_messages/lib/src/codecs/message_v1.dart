@@ -14,7 +14,8 @@ Decoder<OffchainMessageV1> getOffchainMessageV1Decoder() {
   return transformDecoder<List<Object?>, OffchainMessageV1>(
     getTupleDecoder([
       getOffchainMessageV1PreambleDecoder() as Decoder<Object?>,
-      getUtf8Decoder() as Decoder<Object?>,
+      getUtf8Decoder(const Utf8CodecConfig(ignoreBOM: true))
+          as Decoder<Object?>,
     ]),
     (tuple, bytes, offset) {
       final preamble = tuple[0]! as Map<String, Object?>;

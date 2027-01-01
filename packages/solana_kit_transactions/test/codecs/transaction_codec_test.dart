@@ -267,6 +267,39 @@ void main() {
       },
     );
 
+    test('throws when signer addresses are duplicated', () {
+      // Legacy message with two required signatures that both name the same
+      // static address. Decoding would otherwise overwrite the first
+      // signature in the map.
+      final messageBytes = Uint8List.fromList([
+        2, // numRequiredSignatures
+        0, // numReadOnlySignedAccounts
+        0, // numReadOnlyUnsignedAccounts
+        2, // accountCount
+        ...List<int>.filled(32, 1), // duplicated signer address
+        ...List<int>.filled(32, 1),
+        ...List<int>.filled(32, 0), // blockhash
+        0, // instruction count
+      ]);
+      final txBytes = Uint8List.fromList([
+        2,
+        ...List<int>.filled(64, 1),
+        ...List<int>.filled(64, 2),
+        ...messageBytes,
+      ]);
+
+      expect(
+        () => getTransactionDecoder().decode(txBytes),
+        throwsA(
+          isA<SolanaError>().having(
+            (error) => error.code,
+            'code',
+            SolanaErrorCode.transactionMalformedMessageBytes,
+          ),
+        ),
+      );
+    });
+
     test('throws when signer count exceeds static addresses', () {
       // Craft a malformed transaction where the message header claims
       // 5 required signatures but only 2 static addresses exist.

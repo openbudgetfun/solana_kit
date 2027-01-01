@@ -122,6 +122,7 @@ Future<void> waitForTransactionConfirmation({
       TransactionBlockhashLifetime(:final lastValidBlockHeight) =>
         _pollForBlockHeightExceedence(
           rpc: rpc,
+          signature: signature,
           lastValidBlockHeight: lastValidBlockHeight,
           commitment: config.commitment,
           pollInterval: config.pollInterval,
@@ -260,6 +261,7 @@ Future<void> _pollForSignatureConfirmation({
 
 Future<void> _pollForBlockHeightExceedence({
   required Rpc rpc,
+  required Signature signature,
   required BigInt lastValidBlockHeight,
   required Commitment commitment,
   required Duration pollInterval,
@@ -284,10 +286,48 @@ Future<void> _pollForBlockHeightExceedence({
     final epochInfo = _parseEpochInfoResponse(response);
 
     if (epochInfo.blockHeight > lastValidBlockHeight) {
-      throw SolanaError(SolanaErrorCode.blockHeightExceeded, {
+      // A transaction can land in the last block in which its blockhash is
+      // valid. Look up the signature before reporting expiry. Added in
+      // @solana/kit v8.7.0.
+      final expiry = SolanaError(SolanaErrorCode.blockHeightExceeded, {
         'currentBlockHeight': epochInfo.blockHeight,
         'lastValidBlockHeight': lastValidBlockHeight,
       });
+
+      SignatureStatus? status;
+      try {
+        final statusResponse = await rpc
+            .getSignatureStatuses([signature])
+            .send(
+              abortSignal == null
+                  ? null
+                  : RpcSendOptions(abortSignal: abortSignal.future),
+            );
+        final statuses = _parseSignatureStatusesResponse(statusResponse);
+        status = statuses.isNotEmpty ? statuses[0] : null;
+      } on Object {
+        throw expiry;
+      }
+
+      if (status == null) {
+        throw expiry;
+      }
+
+      if (status.confirmationStatus != null &&
+          commitmentComparator(status.confirmationStatus!, commitment) >= 0) {
+        if (status.err != null) {
+          throw getSolanaErrorFromTransactionError(status.err!);
+        }
+        return;
+      }
+
+      // The transaction landed below the requested commitment. Let signature
+      // confirmation settle the race instead of reporting expiry.
+      await _waitUntilStopped(
+        abortSignal: abortSignal,
+        stopSignal: stopSignal,
+      );
+      return;
     }
 
     await _waitForNextPoll(
@@ -346,6 +386,32 @@ Future<void> _pollForNonceInvalidation({
       stopSignal: stopSignal,
     );
   }
+}
+
+Future<void> _waitUntilStopped({
+  required CancellationToken? abortSignal,
+  required CancellationToken stopSignal,
+}) async {
+  if (stopSignal.isCancelled) return;
+  _throwIfAborted(abortSignal);
+
+  final completer = Completer<void>();
+
+  stopSignal.future.then((_) {
+    if (!completer.isCompleted) {
+      completer.complete();
+    }
+  }).ignore();
+
+  abortSignal?.future.then((_) {
+    if (!completer.isCompleted) {
+      completer.completeError(
+        StateError('The operation was aborted: ${abortSignal.reason}'),
+      );
+    }
+  }).ignore();
+
+  await completer.future;
 }
 
 Future<void> _waitForNextPoll(

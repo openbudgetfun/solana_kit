@@ -10,7 +10,9 @@ String getErrorMessage(
   final template = solanaErrorMessages[code];
 
   if (template == null || template.isEmpty) {
-    return 'Solana error #${code.value}';
+    // Upstream v8.7.0 reports unknown codes with this fallback instead of
+    // throwing while the message is being built.
+    return 'Unknown Solana error code: ${code.value}';
   }
 
   return _interpolate(template, context);

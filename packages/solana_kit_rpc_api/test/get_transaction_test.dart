@@ -22,6 +22,17 @@ void main() {
         'maxSupportedTransactionVersion': 0,
       });
     });
+
+    test('serializes instructionDataEncoding', () {
+      const config = GetTransactionConfig(
+        encoding: TransactionEncoding.json,
+        instructionDataEncoding: InstructionDataEncoding.base64,
+      );
+      expect(config.toJson(), {
+        'encoding': 'json',
+        'instructionDataEncoding': 'base64',
+      });
+    });
   });
 
   group('getTransactionParams', () {

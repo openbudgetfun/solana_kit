@@ -89,6 +89,14 @@ extension SolanaRpcSubscriptionsMethods on RpcSubscriptions {
   /// Creates a pending vote notification subscription request.
   ///
   /// This subscription is unstable and may not be available on every node.
+  ///
+  /// Deprecated in @solana/kit v8.7.0. RPC nodes don't send vote
+  /// notifications. Agave 4.5 deprecates `voteSubscribe` and Agave 5.0
+  /// removes it.
+  @Deprecated(
+    'RPC nodes do not send vote notifications. Agave 4.5 deprecates '
+    'voteSubscribe and Agave 5.0 removes it.',
+  )
   PendingRpcSubscriptionsRequest<Object?> voteNotifications() {
     return request('voteNotifications', voteNotificationsParams());
   }

@@ -91,7 +91,7 @@ void main() {
           isA<SolanaError>().having(
             (e) => e.code,
             'code',
-            SolanaErrorCode.transactionMessageSignaturesMismatch,
+            SolanaErrorCode.transactionMalformedMessageBytes,
           ),
         ),
       );

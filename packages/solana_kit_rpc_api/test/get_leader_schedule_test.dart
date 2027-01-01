@@ -24,15 +24,22 @@ void main() {
       expect(json['identity'], '11111111111111111111111111111111');
     });
 
+    test('toJson includes keyByVoteAccount when set', () {
+      const config = GetLeaderScheduleConfig(keyByVoteAccount: true);
+      expect(config.toJson(), {'keyByVoteAccount': true});
+    });
+
     test('toJson includes all fields when all set', () {
       const config = GetLeaderScheduleConfig(
         commitment: Commitment.finalized,
         identity: testAddress,
+        keyByVoteAccount: true,
       );
       final json = config.toJson();
-      expect(json, hasLength(2));
+      expect(json, hasLength(3));
       expect(json['commitment'], 'finalized');
       expect(json['identity'], '11111111111111111111111111111111');
+      expect(json['keyByVoteAccount'], true);
     });
   });
 

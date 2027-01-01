@@ -10,6 +10,7 @@ class GetProgramAccountsConfig {
     this.dataSlice,
     this.filters,
     this.minContextSlot,
+    this.sortResults,
     this.withContext,
   });
 
@@ -24,11 +25,20 @@ class GetProgramAccountsConfig {
   final DataSlice? dataSlice;
 
   /// Limits results to those that match all of these filters.
+  ///
+  /// Use `'tokenAccountState'` to match only initialized SPL Token and
+  /// Token-2022 token accounts. Added in @solana/kit v8.7.0.
   final List<Object>? filters;
 
   /// Prevents accessing stale data by enforcing that the RPC node has
   /// processed transactions up to this slot.
   final Slot? minContextSlot;
+
+  /// Whether to sort the results by account public key.
+  ///
+  /// Pass `false` to let the server skip sorting. Defaults to `true`.
+  /// Added in @solana/kit v8.7.0.
+  final bool? sortResults;
 
   /// Wraps the result in an RpcResponse when `true`.
   final bool? withContext;
@@ -48,9 +58,15 @@ class GetProgramAccountsConfig {
       };
     }
 
-    if (filters != null) json['filters'] = filters;
+    if (filters != null) {
+      json['filters'] = [
+        for (final filter in filters!) serializeProgramAccountFilter(filter),
+      ];
+    }
 
     if (minContextSlot != null) json['minContextSlot'] = minContextSlot;
+
+    if (sortResults != null) json['sortResults'] = sortResults;
 
     if (withContext != null) json['withContext'] = withContext;
 

@@ -51,6 +51,32 @@ void main() {
     );
 
     test(
+      'confirms when the signature lands in the last valid block',
+      () async {
+        final transport = _ScriptedRpcTransport(
+          fallbackResults: {
+            'getSignatureStatuses': _signatureStatusesResponse([
+              const {'confirmationStatus': 'confirmed', 'err': null},
+            ]),
+            'getEpochInfo': _epochInfoResponse(blockHeight: 101),
+          },
+        );
+        final rpc = createSolanaRpcFromTransport(transport.call);
+
+        await waitForTransactionConfirmation(
+          rpc: rpc,
+          signature: const Signature(_signatureValue),
+          transaction: _blockhashTransaction(
+            lastValidBlockHeight: BigInt.from(100),
+          ),
+          config: const RpcTransactionConfirmationConfig(
+            pollInterval: Duration.zero,
+          ),
+        );
+      },
+    );
+
+    test(
       'throws when block height exceeds the last valid block height',
       () async {
         final transport = _ScriptedRpcTransport(

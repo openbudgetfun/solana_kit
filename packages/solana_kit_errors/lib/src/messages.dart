@@ -221,7 +221,7 @@ const Map<SolanaErrorCode, String> solanaErrorMessages = {
   SolanaErrorCode.instructionPlansFailedToExecuteTransactionPlan: 'The provided transaction plan failed to execute. See the transactionPlanResult attribute for more details.',
   SolanaErrorCode.instructionPlansMessageCannotAccommodatePlan: r'The provided message has insufficient capacity to accommodate the next instruction(s) in this plan. Expected at least $numBytesRequired free byte(s), got $numFreeBytes byte(s).',
   SolanaErrorCode.instructionPlansMessagePackerAlreadyComplete: 'No more instructions to pack; the message packer has completed the instruction plan.',
-  SolanaErrorCode.instructionPlansNonDivisibleTransactionPlansNotSupported: 'This transaction plan executor does not support non-divisible sequential plans.',
+  SolanaErrorCode.instructionPlansNonDivisibleTransactionPlansNotSupported: 'This transaction plan executor does not support non-divisible sequential plans. To support them, you may create your own executor such that multi-transaction atomicity is preserved — e.g. by targeting RPCs that support transaction bundles.',
   SolanaErrorCode.instructionPlansUnexpectedInstructionPlan: r'Unexpected instruction plan. Expected $expectedKind plan, got $actualKind plan.',
   SolanaErrorCode.instructionPlansUnexpectedTransactionPlan: r'Unexpected transaction plan. Expected $expectedKind plan, got $actualKind plan.',
   SolanaErrorCode.instructionPlansUnexpectedTransactionPlanResult: r'Unexpected transaction plan result. Expected $expectedKind plan, got $actualKind plan.',
@@ -263,6 +263,8 @@ const Map<SolanaErrorCode, String> solanaErrorMessages = {
   SolanaErrorCode.jsonRpcServerErrorNodeUnhealthy:
       r'Node is unhealthy; behind by $numSlotsBehind slots',
   SolanaErrorCode.jsonRpcServerErrorNoSnapshot: 'No snapshot',
+  SolanaErrorCode.jsonRpcServerErrorLeaderScheduleIdentityNotFound:
+      r'$__serverMessage',
   SolanaErrorCode.jsonRpcServerErrorNoSlotHistory: r'$__serverMessage',
   SolanaErrorCode.jsonRpcServerErrorFilterTransactionNotFound:
       r'$__serverMessage',
@@ -312,7 +314,7 @@ const Map<SolanaErrorCode, String> solanaErrorMessages = {
       'Offchain message envelope must reserve space for at least one signature',
   SolanaErrorCode.offchainMessageNumRequiredSignersCannotBeZero: 'Offchain message must specify the address of at least one required signer',
   SolanaErrorCode.offchainMessageNumSignaturesMismatch: r'The offchain message preamble specifies $numRequiredSignatures required signature(s), got $signaturesLength.',
-  SolanaErrorCode.offchainMessageRestrictedAsciiBodyCharacterOutOfRange: 'The message body provided contains characters whose codes fall outside the allowed range.',
+  SolanaErrorCode.offchainMessageRestrictedAsciiBodyCharacterOutOfRange: r'The message body provided contains characters whose codes fall outside the allowed range. To ensure clear-signing compatibility with hardware wallets, the message may only contain characters in the range [\x20-\x7e].',
   SolanaErrorCode.offchainMessageSignatoriesMustBeSorted: 'The signatories of this offchain message must be listed in lexicographical order',
   SolanaErrorCode.offchainMessageSignatoriesMustBeUnique: 'An address must be listed no more than once among the signatories of an offchain message',
   SolanaErrorCode.offchainMessageSignatureVerificationFailure:

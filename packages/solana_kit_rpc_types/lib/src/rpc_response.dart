@@ -3,23 +3,30 @@ import 'package:solana_kit_rpc_types/src/typed_numbers.dart';
 /// Context information included with every RPC response.
 class RpcResponseContext {
   /// Creates the RPC response context for the supplied [slot].
-  const RpcResponseContext({required this.slot});
+  const RpcResponseContext({required this.slot, this.apiVersion});
 
   /// The slot at which the response was generated.
   final Slot slot;
+
+  /// The software version of the node that served the response, when reported.
+  ///
+  /// Added in @solana/kit v8.7.0.
+  final String? apiVersion;
 
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
       other is RpcResponseContext &&
           runtimeType == other.runtimeType &&
-          slot == other.slot;
+          slot == other.slot &&
+          apiVersion == other.apiVersion;
 
   @override
-  int get hashCode => Object.hash(runtimeType, slot);
+  int get hashCode => Object.hash(runtimeType, slot, apiVersion);
 
   @override
-  String toString() => 'RpcResponseContext(slot: $slot)';
+  String toString() =>
+      'RpcResponseContext(slot: $slot, apiVersion: $apiVersion)';
 }
 
 /// A standard Solana RPC response wrapper containing a [context] and a

@@ -97,12 +97,12 @@ void main() {
       expect(isSolanaRequest(<String, Object?>{}), isFalse);
     });
 
-    test('returns false for a map missing the params key', () {
+    test('returns true when optional parameters are omitted', () {
       final payload = <String, Object?>{
         'jsonrpc': '2.0',
-        'method': 'getBalance',
+        'method': 'getBlockHeight',
       };
-      expect(isSolanaRequest(payload), isFalse);
+      expect(isSolanaRequest(payload), isTrue);
     });
 
     test('returns false for a map with wrong jsonrpc version', () {

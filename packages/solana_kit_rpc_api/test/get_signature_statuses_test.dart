@@ -1,5 +1,6 @@
 import 'package:solana_kit_keys/solana_kit_keys.dart';
 import 'package:solana_kit_rpc_api/solana_kit_rpc_api.dart';
+import 'package:solana_kit_rpc_types/solana_kit_rpc_types.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -30,6 +31,17 @@ void main() {
       final json = config.toJson();
       expect(json, hasLength(1));
       expect(json['searchTransactionHistory'], false);
+    });
+
+    test('toJson includes commitment and minContextSlot when set', () {
+      final config = GetSignatureStatusesConfig(
+        commitment: Commitment.confirmed,
+        minContextSlot: BigInt.from(42),
+      );
+      expect(config.toJson(), {
+        'commitment': 'confirmed',
+        'minContextSlot': BigInt.from(42),
+      });
     });
   });
 

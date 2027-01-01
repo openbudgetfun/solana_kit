@@ -3,6 +3,16 @@ import 'package:test/test.dart';
 
 void main() {
   group('SolanaErrorCode.fromValue (new codes)', () {
+    test(
+      'returns jsonRpcServerErrorLeaderScheduleIdentityNotFound for -32022',
+      () {
+        expect(
+          SolanaErrorCode.fromValue(-32022),
+          SolanaErrorCode.jsonRpcServerErrorLeaderScheduleIdentityNotFound,
+        );
+      },
+    );
+
     test('returns jsonRpcServerErrorNoSlotHistory for -32021', () {
       expect(
         SolanaErrorCode.fromValue(-32021),
@@ -49,6 +59,18 @@ void main() {
   });
 
   group('new code numeric values', () {
+    test(
+      'jsonRpcServerErrorLeaderScheduleIdentityNotFound has value -32022',
+      () {
+        expect(
+          SolanaErrorCode
+              .jsonRpcServerErrorLeaderScheduleIdentityNotFound
+              .value,
+          -32022,
+        );
+      },
+    );
+
     test('jsonRpcServerErrorNoSlotHistory has value -32021', () {
       expect(SolanaErrorCode.jsonRpcServerErrorNoSlotHistory.value, -32021);
     });

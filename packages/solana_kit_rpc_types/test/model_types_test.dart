@@ -47,6 +47,12 @@ void main() {
       expect(memcmpFilter.memcmp, isA<MemcmpFilterBase58>());
       expect(dataSizeFilter.dataSize, BigInt.from(165));
     });
+
+    test('tokenAccountState filter serializes to the RPC string', () {
+      const filter = GetProgramAccountsTokenAccountStateFilter();
+      expect(filter.toJson(), tokenAccountStateFilter);
+      expect(serializeProgramAccountFilter(filter), 'tokenAccountState');
+    });
   });
 
   group('Account info models', () {

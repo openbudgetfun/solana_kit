@@ -7,8 +7,8 @@ description: How this workspace tracks @solana/kit compatibility.
 
 ## Upstream Compatibility
 
-- Latest supported `@solana/kit` version: `8.6.0`
-- This Dart port tracks upstream APIs and behavior through `v8.6.0`.
+- Latest supported `@solana/kit` version: `8.7.0`
+- This Dart port tracks upstream APIs and behavior through `v8.7.0`.
 
 <!-- {/docsUpstreamCompatibilitySection} -->
 
@@ -44,7 +44,7 @@ The upstream clients and IDLs the current release was generated and verified aga
 <!-- dprint-ignore -->
 | Upstream repository                                                                           | Pin                                                       | Dart package(s)                                                                 |
 | --------------------------------------------------------------------------------------------- | --------------------------------------------------------- | ------------------------------------------------------------------------------- |
-| [kit](https://github.com/anza-xyz/kit)                                                        | `v8.6.0`                                                  | `solana_kit`                                                                    |
+| [kit](https://github.com/anza-xyz/kit)                                                        | `v8.7.0`                                                  | `solana_kit`                                                                    |
 | [helius-sdk](https://github.com/helius-labs/helius-sdk)                                       | `v5.0.0`                                                  | `solana_kit_helius`                                                             |
 | [mobile-wallet-adapter](https://github.com/solana-mobile/mobile-wallet-adapter)               | `@solana-mobile/mobile-wallet-adapter-protocol-kit@3.0.3` | `solana_kit_mobile_wallet_adapter`, `solana_kit_mobile_wallet_adapter_protocol` |
 | [system](https://github.com/solana-program/system)                                            | `js@v0.16.0`                                              | `solana_kit_system`                                                             |

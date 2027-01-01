@@ -357,6 +357,17 @@ Future<_MutableTransactionPlan?> _traverseMessagePacker(
       final newCandidate = _MutableSingleTransactionPlan(message: message);
       final newPlan = _MutableSingle(candidate: newCandidate);
       transactionPlans.add(newPlan);
+
+      // Keep sequential packer instructions in the order they were planned.
+      // A later instruction that still fits an earlier message must not jump
+      // ahead of an earlier one. Parallel parents keep the previous packing
+      // behavior because order does not matter there. Added in @solana/kit
+      // v8.7.0.
+      if (context.parent is! ParallelInstructionPlan) {
+        candidates
+          ..clear()
+          ..add(newCandidate);
+      }
     }
   }
 

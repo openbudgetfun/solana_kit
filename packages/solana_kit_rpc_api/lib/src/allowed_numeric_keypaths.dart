@@ -21,6 +21,7 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
       ['signature', 'signature', KEYPATH_WILDCARD],
     ],
     'getBlock': [
+      ['transactions', KEYPATH_WILDCARD, 'meta', 'loadedAccountsDataSize'],
       for (final c in tokenBalancesConfigs) ...[
         [
           'transactions',
@@ -126,6 +127,7 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
       ['value', 'uiAmount'],
     ],
     'getTransactionsForAddress': [
+      ['data', KEYPATH_WILDCARD, 'meta', 'loadedAccountsDataSize'],
       ['data', KEYPATH_WILDCARD, 'transactionIndex'],
       for (final c in tokenBalancesConfigs) ...[
         [
@@ -175,6 +177,8 @@ AllowedNumericKeypaths getAllowedNumericKeypaths() {
       ['data', KEYPATH_WILDCARD, 'version'],
     ],
     'getTransaction': [
+      ['meta', 'loadedAccountsDataSize'],
+      ['transactionIndex'],
       for (final c in tokenBalancesConfigs) ...[
         ['meta', 'preTokenBalances', KEYPATH_WILDCARD, ...c],
         ['meta', 'postTokenBalances', KEYPATH_WILDCARD, ...c],

@@ -30,6 +30,17 @@ void main() {
       expect(json['encoding'], 'base64');
     });
 
+    test('toJson includes dataSlice when set', () {
+      const config = AccountNotificationsConfig(
+        dataSlice: DataSlice(offset: 0, length: 32),
+        encoding: AccountEncoding.base64,
+      );
+      expect(config.toJson(), {
+        'dataSlice': {'offset': 0, 'length': 32},
+        'encoding': 'base64',
+      });
+    });
+
     test('toJson includes all fields when all set', () {
       const config = AccountNotificationsConfig(
         commitment: Commitment.confirmed,

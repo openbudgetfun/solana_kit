@@ -47,6 +47,19 @@ void main() {
     });
 
     test(
+      'getAbortablePromise ignores abort after the future settles',
+      () async {
+        final source = CancellationTokenSource();
+        final result = await getAbortablePromise(
+          Future.value(42),
+          cancellationToken: source.token,
+        );
+        source.cancel(StateError('late abort'));
+        expect(result, 42);
+      },
+    );
+
+    test(
       'getAbortablePromise throws StateError for a non-error reason',
       () async {
         final source = CancellationTokenSource();
