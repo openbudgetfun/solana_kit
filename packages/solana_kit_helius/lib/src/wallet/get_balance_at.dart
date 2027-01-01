@@ -1,3 +1,4 @@
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 import 'package:solana_kit_helius/src/types/wallet_types.dart';
 
@@ -25,7 +26,7 @@ Future<GetBalanceAtResponse> walletGetBalanceAt(
       .map((e) => '${e.key}=${Uri.encodeQueryComponent('${e.value}')}')
       .join('&');
   final result = await restClient.get(
-    '/v0/addresses/${Uri.encodeComponent(request.wallet)}/balance-at?$queryString',
+    '/v0/addresses/${encodeHeliusPathSegment(request.wallet, 'wallet')}/balance-at?$queryString',
   );
 
   return GetBalanceAtResponse.fromJson(result! as Map<String, Object?>);

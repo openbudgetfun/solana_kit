@@ -1,3 +1,4 @@
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 
 /// Calls the Helius delete-webhook endpoint.
@@ -10,6 +11,6 @@ Future<void> webhooksDeleteWebhook(
   String webhookId,
 ) async {
   await restClient.delete(
-    '/v0/webhooks/${Uri.encodeComponent(webhookId)}?api-key=$apiKey',
+    '/v0/webhooks/${encodeHeliusPathSegment(webhookId, 'webhookID')}?api-key=$apiKey',
   );
 }

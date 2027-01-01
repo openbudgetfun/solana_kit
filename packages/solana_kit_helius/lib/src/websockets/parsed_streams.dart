@@ -51,7 +51,7 @@ class ParsedStreamsClient {
   // ignore: cancel_subscriptions
   StreamSubscription<Object?>? _socketSubscription;
   Future<WebSocketChannel>? _connecting;
-  final _pending = <int, Completer<Object?>>{};
+  final _pending = <int, _PendingRpc>{};
   final _subs = <_SubState>{};
   final _byServerId = <int, _SubState>{};
   int _nextId = 1;
@@ -117,7 +117,13 @@ class ParsedStreamsClient {
       rethrow;
     }
 
-    _subs.add(sub);
+    if (sub.active) {
+      _subs.add(sub);
+
+      if (sub.pendingSlot != null) {
+        _recordDelivery(sub.pendingSlot);
+      }
+    }
 
     return ParsedTransactionSubscription(
       notifications: sub.notifications,
@@ -248,8 +254,10 @@ class ParsedStreamsClient {
     _socketSubscription = null;
     _connecting = null;
     unawaited(_failAll());
-    for (final completer in _pending.values) {
-      completer.completeError(StateError('Parsed Streams client closed'));
+    for (final pending in _pending.values) {
+      pending.completer.completeError(
+        StateError('Parsed Streams client closed'),
+      );
     }
     _pending.clear();
     unawaited(socketSubscription?.cancel() ?? Future<void>.value());
@@ -281,8 +289,8 @@ class ParsedStreamsClient {
       'Parsed Streams connection closed (code $code)',
     );
 
-    for (final completer in _pending.values) {
-      completer.completeError(error);
+    for (final pending in _pending.values) {
+      pending.completer.completeError(error);
     }
 
     _pending.clear();
@@ -449,11 +457,15 @@ class ParsedStreamsClient {
     }
   }
 
-  Future<Object?> _request(String method, List<Object?> params) async {
+  Future<Object?> _request(
+    String method,
+    List<Object?> params, {
+    void Function(Object? result)? onAck,
+  }) async {
     final channel = await _connect();
     final id = _nextId++;
     final completer = Completer<Object?>();
-    _pending[id] = completer;
+    _pending[id] = _PendingRpc(completer, onAck);
     final timer = Timer(
       const Duration(milliseconds: _requestTimeoutMs),
       () {
@@ -513,7 +525,15 @@ class ParsedStreamsClient {
   }
 
   Future<void> _subscribe(_SubState sub) async {
-    final result = await _request('parsedTransactionSubscribe', sub.params);
+    final result = await _request(
+      'parsedTransactionSubscribe',
+      sub.params,
+      onAck: (ack) {
+        if (ack is int) {
+          _byServerId[ack] = sub;
+        }
+      },
+    );
 
     if (result is! int) {
       throw ParsedStreamsError(
@@ -527,16 +547,17 @@ class ParsedStreamsClient {
     }
 
     if (!sub.active) {
-      unawaited(
-        _request('parsedTransactionUnsubscribe', [result]).catchError(
-          (Object _) => false,
-        ),
-      );
+      if (_byServerId.remove(result) != null) {
+        unawaited(
+          _request('parsedTransactionUnsubscribe', [result]).catchError(
+            (Object _) => false,
+          ),
+        );
+      }
       return;
     }
 
     sub.serverId = result;
-    _byServerId[result] = sub;
   }
 
   Future<bool> _unsubscribeSub(_SubState sub) async {
@@ -576,16 +597,19 @@ class ParsedStreamsClient {
 
       final sub = _byServerId[subscriptionId];
 
-      if (sub == null) return;
+      if (sub == null || !sub.active) return;
 
+      sub.serverId = subscriptionId;
       final context = result['context'] as Map<String, Object?>?;
       final slot = context?['slot'] as int?;
 
-      if (slot != null && (_lastSlot == null || slot > _lastSlot!)) {
-        _lastSlot = slot;
+      // A close can still reject an initial subscribe and discard its queue.
+      // Resubscribing iterators already have access to their queues.
+      if (_subs.contains(sub)) {
+        _recordDelivery(slot);
+      } else if (slot != null) {
+        sub.pendingSlot = math.max(sub.pendingSlot ?? slot, slot);
       }
-
-      _attempts = 0;
 
       try {
         final value = result['value']! as Map<String, Object?>;
@@ -617,14 +641,14 @@ class ParsedStreamsClient {
 
     if (id is! int) return;
 
-    final completer = _pending.remove(id);
+    final pending = _pending.remove(id);
 
-    if (completer == null) return;
+    if (pending == null) return;
 
     final error = json['error'] as Map<String, Object?>?;
 
     if (error != null) {
-      completer.completeError(
+      pending.completer.completeError(
         ParsedStreamsError(
           error['code'] as int?,
           (error['message'] as String?) ?? 'Parsed Streams RPC error',
@@ -633,8 +657,25 @@ class ParsedStreamsClient {
       return;
     }
 
-    completer.complete(json['result']);
+    final result = json['result'];
+    pending.onAck?.call(result);
+    pending.completer.complete(result);
   }
+
+  void _recordDelivery(int? slot) {
+    if (slot != null && (_lastSlot == null || slot > _lastSlot!)) {
+      _lastSlot = slot;
+    }
+
+    _attempts = 0;
+  }
+}
+
+class _PendingRpc {
+  _PendingRpc(this.completer, this.onAck);
+
+  final Completer<Object?> completer;
+  final void Function(Object? result)? onAck;
 }
 
 class _SubState {
@@ -653,6 +694,7 @@ class _SubState {
         onListen: _flushBuffer,
       );
   int? serverId;
+  int? pendingSlot;
   bool active = true;
   bool _ended = false;
 

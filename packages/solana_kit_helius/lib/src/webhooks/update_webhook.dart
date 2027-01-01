@@ -1,3 +1,4 @@
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 import 'package:solana_kit_helius/src/types/webhook_types.dart';
 
@@ -12,7 +13,7 @@ Future<Webhook> webhooksUpdateWebhook(
   UpdateWebhookRequest request,
 ) async {
   final result = await restClient.put(
-    '/v0/webhooks/${Uri.encodeComponent(request.webhookId)}?api-key=$apiKey',
+    '/v0/webhooks/${encodeHeliusPathSegment(request.webhookId, 'webhookID')}?api-key=$apiKey',
     body: request.toJson(),
   );
 

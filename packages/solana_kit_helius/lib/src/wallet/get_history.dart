@@ -1,3 +1,4 @@
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 import 'package:solana_kit_helius/src/types/enhanced_types.dart';
 import 'package:solana_kit_helius/src/types/wallet_types.dart';
@@ -26,7 +27,7 @@ Future<List<EnhancedTransaction>> walletGetHistory(
   if (request.type != null) queryParams['type'] = request.type!;
 
   final path =
-      '/v0/addresses/${Uri.encodeComponent(request.address)}/transactions?api-key=$apiKey';
+      '/v0/addresses/${encodeHeliusPathSegment(request.address, 'wallet')}/transactions?api-key=$apiKey';
   final result = await restClient.get(
     path,
     queryParameters: queryParams.isNotEmpty ? queryParams : null,

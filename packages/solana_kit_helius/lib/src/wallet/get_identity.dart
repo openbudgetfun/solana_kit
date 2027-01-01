@@ -1,3 +1,4 @@
+import 'package:solana_kit_helius/src/internal/path_segment.dart';
 import 'package:solana_kit_helius/src/internal/rest_client.dart';
 import 'package:solana_kit_helius/src/types/wallet_types.dart';
 
@@ -11,7 +12,7 @@ Future<Identity> walletGetIdentity(
   GetIdentityRequest request,
 ) async {
   final result = await restClient.get(
-    '/v0/addresses/${request.address}/identity?api-key=$apiKey',
+    '/v0/addresses/${encodeHeliusPathSegment(request.address, 'wallet')}/identity?api-key=$apiKey',
   );
 
   return Identity.fromJson(result! as Map<String, Object?>);

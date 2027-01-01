@@ -22,6 +22,7 @@ Future<SmartTransactionResult> txPollTransactionConfirmation(
   final intervalMs = request.intervalMs ?? 5000;
   final commitment = request.commitment?.toJson() ?? 'confirmed';
   final stopwatch = Stopwatch()..start();
+  var lastRead = false;
 
   while (true) {
     // The status read happens before the deadline check, so a transaction
@@ -62,13 +63,17 @@ Future<SmartTransactionResult> txPollTransactionConfirmation(
     // deadline, so the last read lands there rather than up to a full
     // interval past it.
     final remainingMs = timeoutMs - stopwatch.elapsedMilliseconds;
-    if (remainingMs <= 0) {
+
+    // A wait capped at the deadline ends it, even if the timer fires early
+    // (upstream v5.0.1 #434).
+    if (lastRead || remainingMs <= 0) {
       throw SolanaError(SolanaErrorCode.heliusTransactionConfirmationTimeout, {
         'timeoutMs': timeoutMs,
         'signature': request.signature,
       });
     }
 
+    lastRead = remainingMs <= intervalMs;
     await Future<void>.delayed(
       Duration(milliseconds: math.min(intervalMs, remainingMs)),
     );

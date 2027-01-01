@@ -104,6 +104,78 @@ void main() {
     );
 
     test(
+      'simulates with compute budget instructions in their final positions',
+      () async {
+        Map<String, Object?>? simulated;
+        final client = MockClient((request) async {
+          final body = jsonDecode(request.body) as Map<String, Object?>;
+          final method = body['method']! as String;
+
+          if (method == 'simulateTransaction') {
+            simulated =
+                (body['params']! as List<Object?>).first!
+                    as Map<String, Object?>;
+            return http.Response(
+              _simulation(10000),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }
+
+          if (method == 'getPriorityFeeEstimate') {
+            return http.Response(
+              _rpcResult({'priorityFeeEstimate': 1000}),
+              200,
+              headers: {'content-type': 'application/json'},
+            );
+          }
+
+          return http.Response(
+            _rpcResult({
+              'context': {'slot': 1},
+              'value': {'blockhash': 'bh', 'lastValidBlockHeight': 3000},
+            }),
+            200,
+            headers: {'content-type': 'application/json'},
+          );
+        });
+        final helius = createHelius(
+          HeliusConfig(apiKey: 'test-key'),
+          client: client,
+        );
+
+        await helius.transactions.createSmartTransaction(
+          CreateSmartTransactionInput(
+            instructions: <Object?>[
+              Instruction(
+                programAddress: const Address(
+                  '11111111111111111111111111111111',
+                ),
+                data: Uint8List.fromList([1]),
+              ),
+            ],
+            signers: <String>['FeePayer1111111111111111111111111111111111'],
+          ),
+        );
+
+        final instructions = simulated!['instructions']! as List<Object?>;
+        expect(instructions, hasLength(3));
+        expect(
+          (instructions[0]! as Map<String, Object?>)['programAddress'],
+          'ComputeBudget111111111111111111111111111111',
+        );
+        expect(
+          (instructions[1]! as Map<String, Object?>)['programAddress'],
+          'ComputeBudget111111111111111111111111111111',
+        );
+        expect(
+          (instructions[2]! as Map<String, Object?>)['programAddress'],
+          '11111111111111111111111111111111',
+        );
+      },
+    );
+
+    test(
       'simulates before sampling the fee and refreshing the blockhash',
       () async {
         final harness = _client((method) {

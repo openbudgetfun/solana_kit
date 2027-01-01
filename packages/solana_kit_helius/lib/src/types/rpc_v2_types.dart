@@ -816,6 +816,7 @@ class GetTransfersByAddressConfig {
     this.limit,
     this.paginationToken,
     this.commitment,
+    this.minContextSlot,
     this.sortOrder,
   });
 
@@ -849,6 +850,11 @@ class GetTransfersByAddressConfig {
   /// Optional commitment level for the query.
   final CommitmentLevel? commitment;
 
+  /// Optional minimum slot the request can be evaluated at.
+  ///
+  /// Added in helius-sdk v5.0.1.
+  final int? minContextSlot;
+
   /// Optional sort order for the returned transfers.
   final String? sortOrder;
 
@@ -863,6 +869,7 @@ class GetTransfersByAddressConfig {
     if (limit != null) 'limit': limit,
     if (paginationToken != null) 'paginationToken': paginationToken,
     if (commitment != null) 'commitment': commitment!.toJson(),
+    if (minContextSlot != null) 'minContextSlot': minContextSlot,
     if (sortOrder != null) 'sortOrder': sortOrder,
   };
 }

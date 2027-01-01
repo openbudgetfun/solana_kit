@@ -118,6 +118,49 @@ void main() {
       client.close();
     });
 
+    test(
+      'delivers a notification that arrives with the subscribe acknowledgement',
+      () async {
+        final channel = _FakeChannel();
+        final client = ParsedStreamsClient(
+          apiKey: 'test-key',
+          channelFactory: (_) => channel,
+        );
+
+        final pending = client.parsedTransactionSubscribe(
+          const ParsedTransactionFilter(programs: ['program-1']),
+        );
+        await _flush();
+
+        channel.incoming
+          ..add(jsonEncode({'jsonrpc': '2.0', 'id': 1, 'result': 7}))
+          ..add(
+            jsonEncode({
+              'jsonrpc': '2.0',
+              'method': 'parsedTransactionNotification',
+              'params': {
+                'subscription': 7,
+                'result': {
+                  'context': {'slot': 9},
+                  'value': _fullValue('sig-early', 9),
+                },
+              },
+            }),
+          );
+
+        final subscription = await pending;
+        final notification = await subscription.notifications.first.timeout(
+          const Duration(seconds: 1),
+        );
+        expect(notification.contextSlot, 9);
+        expect(
+          (notification.value as ParsedTransactionValue).transaction.signature,
+          'sig-early',
+        );
+        client.close();
+      },
+    );
+
     test('raw details parse raw notifications', () async {
       final channel = _FakeChannel();
       final client = ParsedStreamsClient(
