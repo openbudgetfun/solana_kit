@@ -60,6 +60,21 @@ void main() {
     );
 
     test(
+      'getAbortablePromise rethrows a wrapped future error',
+      () async {
+        final source = CancellationTokenSource();
+        await expectLater(
+          getAbortablePromise(
+            Future<int>.error(StateError('wrapped failure')),
+            cancellationToken: source.token,
+          ),
+          throwsA(isA<StateError>()),
+        );
+        source.cancel(StateError('late abort'));
+      },
+    );
+
+    test(
       'getAbortablePromise throws StateError for a non-error reason',
       () async {
         final source = CancellationTokenSource();

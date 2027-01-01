@@ -1,4 +1,5 @@
 import 'package:solana_kit_errors/src/codes.dart';
+import 'package:solana_kit_errors/src/error_message_overrides.dart';
 import 'package:solana_kit_errors/src/messages.dart';
 
 /// Returns the human-readable error message for the given error [code],
@@ -7,7 +8,7 @@ String getErrorMessage(
   SolanaErrorCode code, [
   Map<String, Object?> context = const {},
 ]) {
-  final template = solanaErrorMessages[code];
+  final template = (debugSolanaErrorMessages ?? solanaErrorMessages)[code];
 
   if (template == null || template.isEmpty) {
     // Upstream v8.7.0 reports unknown codes with this fallback instead of

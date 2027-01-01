@@ -1,4 +1,5 @@
 import 'package:solana_kit_errors/solana_kit_errors.dart';
+import 'package:solana_kit_errors/src/error_message_overrides.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -75,11 +76,39 @@ void main() {
       expect(message, contains('MyAddr'));
     });
 
-    test('returns fallback for code with empty message template', () {
-      // All enum values have non-empty messages, but we can verify the
-      // fallback behavior by testing the function structure.
-      final message = getErrorMessage(SolanaErrorCode.blockHeightExceeded);
-      expect(message, isNotEmpty);
+    test('does not use the unknown-code fallback for defined codes', () {
+      for (final code in SolanaErrorCode.values) {
+        expect(
+          getErrorMessage(code),
+          isNot(startsWith('Unknown Solana error code:')),
+        );
+      }
+    });
+
+    test('returns the unknown-code fallback for a missing template', () {
+      debugSolanaErrorMessages = Map<SolanaErrorCode, String>.from(
+        solanaErrorMessages,
+      )..remove(SolanaErrorCode.blockHeightExceeded);
+      addTearDown(() => debugSolanaErrorMessages = null);
+
+      expect(
+        getErrorMessage(SolanaErrorCode.blockHeightExceeded),
+        'Unknown Solana error code: '
+        '${SolanaErrorCode.blockHeightExceeded.value}',
+      );
+    });
+
+    test('returns the unknown-code fallback for an empty template', () {
+      debugSolanaErrorMessages = Map<SolanaErrorCode, String>.from(
+        solanaErrorMessages,
+      )..[SolanaErrorCode.blockHeightExceeded] = '';
+      addTearDown(() => debugSolanaErrorMessages = null);
+
+      expect(
+        getErrorMessage(SolanaErrorCode.blockHeightExceeded),
+        'Unknown Solana error code: '
+        '${SolanaErrorCode.blockHeightExceeded.value}',
+      );
     });
   });
 }
