@@ -124,6 +124,34 @@ void main() {
         SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure,
       );
       expect(error.context['logs'], isNull);
+      expect(
+        error.context['__serverMessage'],
+        'Transaction simulation failed',
+      );
+    });
+
+    test('preserves the server message when a known code has no data', () {
+      final error = getSolanaErrorFromJsonRpcError({
+        'code': -32005,
+        'message': 'o no',
+      });
+      expect(error.code, SolanaErrorCode.jsonRpcServerErrorNodeUnhealthy);
+      expect(error.context['__serverMessage'], 'o no');
+    });
+
+    test('maps leader schedule identity misses to -32022', () {
+      final error = getSolanaErrorFromJsonRpcError({
+        'code': -32022,
+        'message': 'Node X was not in the leader schedule for specified epoch',
+      });
+      expect(
+        error.code,
+        SolanaErrorCode.jsonRpcServerErrorLeaderScheduleIdentityNotFound,
+      );
+      expect(
+        error.context['__serverMessage'],
+        'Node X was not in the leader schedule for specified epoch',
+      );
     });
 
     test('converts malformed error response', () {

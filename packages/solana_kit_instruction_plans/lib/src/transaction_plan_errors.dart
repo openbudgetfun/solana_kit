@@ -273,12 +273,7 @@ Map<String, Object?> _getMultipleFailuresContext(
   Object unwrappedError,
 })
 _unwrapErrorWithPreflightData(Object error) {
-  const simulationCodes = [
-    SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure,
-    SolanaErrorCode.transactionFailedWhenSimulatingToEstimateComputeLimit,
-  ];
-
-  if (error is SolanaError && simulationCodes.contains(error.code)) {
+  if (error is SolanaError && isSimulationError(error)) {
     final preflightData = <String, Object?>{
       ...error.context,
     }..remove('cause');

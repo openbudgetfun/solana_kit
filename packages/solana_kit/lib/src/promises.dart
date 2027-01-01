@@ -19,18 +19,33 @@ Future<T> getAbortablePromise<T>(
   CancellationToken? cancellationToken,
 }) {
   if (cancellationToken == null) return future;
-  return safeRace([
-    // This future only ever completes when the token is cancelled; otherwise
-    // it idles forever. It comes first so an abort wins even if [future]'s
-    // result is already ready.
-    cancellationToken.future.then((_) {
-      final reason = cancellationToken.reason;
-      if (reason is Error) throw reason;
-      if (reason is Exception) throw reason;
-      throw StateError('Aborted');
-    }),
-    future,
-  ]);
+  final completer = Completer<T>();
+
+  future.then(
+    (value) {
+      if (!completer.isCompleted) completer.complete(value);
+    },
+    onError: (Object error, StackTrace stackTrace) {
+      if (!completer.isCompleted) completer.completeError(error, stackTrace);
+    },
+  );
+
+  cancellationToken.future.then((_) {
+    // Ignore abort after the wrapped future has already settled. Upstream
+    // v8.7.0 removes abort listeners on settlement for the same reason.
+    if (completer.isCompleted) return;
+
+    final reason = cancellationToken.reason;
+    if (reason is Error) {
+      completer.completeError(reason);
+    } else if (reason is Exception) {
+      completer.completeError(reason);
+    } else {
+      completer.completeError(StateError('Aborted'));
+    }
+  }).ignore();
+
+  return completer.future;
 }
 
 /// Races [futures] without leaking unhandled rejections from the losers.

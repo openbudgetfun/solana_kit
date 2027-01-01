@@ -1,8 +1,11 @@
 /// A union of all possible commitment statuses -- each a measure of the
 /// network confirmation and stake levels on a particular block.
 ///
+/// On Alpenglow clusters, including mainnet, `confirmed` is equivalent to
+/// `finalized`.
+///
 /// Read more about the statuses themselves at
-/// https://docs.solana.com/cluster/commitments.
+/// https://solana.com/docs/rpc#configuring-state-commitment.
 enum Commitment {
   /// The node will query the most recent block confirmed by supermajority of
   /// the cluster as having reached maximum lockout, meaning the cluster has

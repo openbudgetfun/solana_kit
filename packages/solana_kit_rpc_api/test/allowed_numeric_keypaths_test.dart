@@ -123,6 +123,14 @@ void main() {
     test('contains getTransaction keypaths', () {
       expect(keypaths, contains('getTransaction'));
       expect(keypaths['getTransaction'], isNotEmpty);
+      expect(
+        keypaths['getTransaction'],
+        contains(equals(['meta', 'loadedAccountsDataSize'])),
+      );
+      expect(
+        keypaths['getTransaction'],
+        contains(equals(['transactionIndex'])),
+      );
     });
 
     test('contains getVersion keypaths', () {

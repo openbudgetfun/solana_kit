@@ -47,6 +47,34 @@ void main() {
     });
 
     test(
+      'getAbortablePromise ignores abort after the future settles',
+      () async {
+        final source = CancellationTokenSource();
+        final result = await getAbortablePromise(
+          Future.value(42),
+          cancellationToken: source.token,
+        );
+        source.cancel(StateError('late abort'));
+        expect(result, 42);
+      },
+    );
+
+    test(
+      'getAbortablePromise rethrows a wrapped future error',
+      () async {
+        final source = CancellationTokenSource();
+        await expectLater(
+          getAbortablePromise(
+            Future<int>.error(StateError('wrapped failure')),
+            cancellationToken: source.token,
+          ),
+          throwsA(isA<StateError>()),
+        );
+        source.cancel(StateError('late abort'));
+      },
+    );
+
+    test(
       'getAbortablePromise throws StateError for a non-error reason',
       () async {
         final source = CancellationTokenSource();

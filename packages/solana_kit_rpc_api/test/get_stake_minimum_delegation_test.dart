@@ -17,6 +17,13 @@ void main() {
       expect(json, hasLength(1));
       expect(json['commitment'], 'processed');
     });
+
+    test('toJson includes minContextSlot when set', () {
+      final config = GetStakeMinimumDelegationConfig(
+        minContextSlot: BigInt.from(9),
+      );
+      expect(config.toJson(), {'minContextSlot': BigInt.from(9)});
+    });
   });
 
   group('getStakeMinimumDelegationParams', () {

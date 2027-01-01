@@ -7,6 +7,7 @@ class GetTransactionConfig {
   const GetTransactionConfig({
     this.commitment,
     this.encoding,
+    this.instructionDataEncoding,
     this.maxSupportedTransactionVersion,
   });
 
@@ -16,6 +17,12 @@ class GetTransactionConfig {
 
   /// Determines how the transaction should be encoded in the response.
   final TransactionEncoding? encoding;
+
+  /// Encoding of raw instruction data for `json` and `jsonParsed`.
+  ///
+  /// Defaults to `'base58'`. Request `'base64'` for a `[data, 'base64']` tuple
+  /// on servers that support this option. Added in @solana/kit v8.7.0.
+  final InstructionDataEncoding? instructionDataEncoding;
 
   /// The newest transaction version the caller wants to receive.
   ///
@@ -29,6 +36,10 @@ class GetTransactionConfig {
     if (commitment != null) json['commitment'] = commitment!.name;
 
     if (encoding != null) json['encoding'] = encoding!.toJson();
+
+    if (instructionDataEncoding != null) {
+      json['instructionDataEncoding'] = instructionDataEncoding!.toJson();
+    }
 
     if (maxSupportedTransactionVersion != null) {
       json['maxSupportedTransactionVersion'] = maxSupportedTransactionVersion;

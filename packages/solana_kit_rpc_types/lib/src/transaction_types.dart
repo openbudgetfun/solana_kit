@@ -325,6 +325,7 @@ class TransactionForAccountsMetaBase {
     this.postTokenBalances,
     this.preTokenBalances,
     this.costUnits,
+    this.loadedAccountsDataSize,
   });
 
   /// Error if transaction failed, `null` if transaction succeeded.
@@ -348,6 +349,12 @@ class TransactionForAccountsMetaBase {
   /// The number of compute units consumed by the transaction, if reported.
   final int? costUnits;
 
+  /// The number of bytes of all accounts loaded by this transaction, when
+  /// reported by the validator.
+  ///
+  /// Added in @solana/kit v8.7.0.
+  final int? loadedAccountsDataSize;
+
   @override
   bool operator ==(Object other) =>
       identical(this, other) ||
@@ -359,7 +366,8 @@ class TransactionForAccountsMetaBase {
           _nullableListEquals(postTokenBalances, other.postTokenBalances) &&
           _listEquals(preBalances, other.preBalances) &&
           _nullableListEquals(preTokenBalances, other.preTokenBalances) &&
-          costUnits == other.costUnits;
+          costUnits == other.costUnits &&
+          loadedAccountsDataSize == other.loadedAccountsDataSize;
 
   @override
   int get hashCode => Object.hash(
@@ -371,6 +379,7 @@ class TransactionForAccountsMetaBase {
     Object.hashAll(preBalances),
     preTokenBalances == null ? null : Object.hashAll(preTokenBalances!),
     costUnits,
+    loadedAccountsDataSize,
   );
 
   @override
@@ -378,7 +387,7 @@ class TransactionForAccountsMetaBase {
       'TransactionForAccountsMetaBase(err: $err, fee: $fee, '
       'postBalances: $postBalances, postTokenBalances: $postTokenBalances, '
       'preBalances: $preBalances, preTokenBalances: $preTokenBalances, '
-      'costUnits: $costUnits)';
+      'costUnits: $costUnits, loadedAccountsDataSize: $loadedAccountsDataSize)';
 }
 
 // ---------------------------------------------------------------------------

@@ -25,8 +25,19 @@ class LogsFilterAll extends LogsFilter {
 }
 
 /// Filter that matches all transactions including vote transactions.
+///
+/// Deprecated in @solana/kit v8.7.0. Pass [LogsFilterAll] instead. Agave 4.5
+/// treats `'allWithVotes'` as `'all'`, and Agave 5.0 rejects it.
+@Deprecated(
+  "Pass LogsFilterAll instead. Agave 4.5 treats 'allWithVotes' as 'all', "
+  'and Agave 5.0 rejects it.',
+)
 class LogsFilterAllWithVotes extends LogsFilter {
   /// Creates a new [LogsFilterAllWithVotes].
+  @Deprecated(
+    "Pass LogsFilterAll instead. Agave 4.5 treats 'allWithVotes' as 'all', "
+    'and Agave 5.0 rejects it.',
+  )
   const LogsFilterAllWithVotes();
 
   @override

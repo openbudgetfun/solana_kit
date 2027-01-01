@@ -30,6 +30,17 @@ void main() {
       expect(json['encoding'], 'base64');
     });
 
+    test('toJson includes dataSlice and tokenAccountState filters', () {
+      const config = ProgramNotificationsConfig(
+        dataSlice: DataSlice(offset: 4, length: 8),
+        filters: [GetProgramAccountsTokenAccountStateFilter()],
+      );
+      expect(config.toJson(), {
+        'dataSlice': {'offset': 4, 'length': 8},
+        'filters': ['tokenAccountState'],
+      });
+    });
+
     test('toJson includes filters when set', () {
       const config = ProgramNotificationsConfig(
         filters: [

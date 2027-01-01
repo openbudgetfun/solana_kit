@@ -19,6 +19,8 @@ class GetMultipleAccountsConfig {
   final AccountEncoding? encoding;
 
   /// Define which slice of the accounts' data to return.
+  ///
+  /// Available for every encoding except `'jsonParsed'`.
   final DataSlice? dataSlice;
 
   /// Prevents accessing stale data by enforcing that the RPC node has

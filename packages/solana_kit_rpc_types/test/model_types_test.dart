@@ -47,6 +47,27 @@ void main() {
       expect(memcmpFilter.memcmp, isA<MemcmpFilterBase58>());
       expect(dataSizeFilter.dataSize, BigInt.from(165));
     });
+
+    test('tokenAccountState filter serializes to the RPC string', () {
+      const filter = GetProgramAccountsTokenAccountStateFilter();
+      expect(filter.toJson(), tokenAccountStateFilter);
+      expect(serializeProgramAccountFilter(filter), 'tokenAccountState');
+    });
+
+    test('tokenAccountState filters compare equal and stringify', () {
+      // Distinct instances are required so equality does not short-circuit on
+      // identical const canonicalization.
+      // ignore: prefer_const_constructors
+      final filter = GetProgramAccountsTokenAccountStateFilter();
+      // ignore: prefer_const_constructors
+      final same = GetProgramAccountsTokenAccountStateFilter();
+
+      expect(filter, equals(filter));
+      expect(filter, equals(same));
+      expect(filter.hashCode, same.hashCode);
+      expect(filter, isNot(equals(tokenAccountStateFilter)));
+      expect(filter.toString(), 'GetProgramAccountsTokenAccountStateFilter()');
+    });
   });
 
   group('Account info models', () {

@@ -21,15 +21,22 @@ void main() {
       expect(json['filter'], 'circulating');
     });
 
+    test('toJson includes sortResults when set', () {
+      const config = GetLargestAccountsConfig(sortResults: false);
+      expect(config.toJson(), {'sortResults': false});
+    });
+
     test('toJson includes all fields when all set', () {
       const config = GetLargestAccountsConfig(
         commitment: Commitment.finalized,
         filter: 'nonCirculating',
+        sortResults: false,
       );
       final json = config.toJson();
-      expect(json, hasLength(2));
+      expect(json, hasLength(3));
       expect(json['commitment'], 'finalized');
       expect(json['filter'], 'nonCirculating');
+      expect(json['sortResults'], false);
     });
   });
 

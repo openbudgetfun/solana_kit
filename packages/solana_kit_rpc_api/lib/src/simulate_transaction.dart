@@ -52,6 +52,7 @@ class SimulateTransactionConfig {
     this.commitment,
     this.encoding,
     this.innerInstructions,
+    this.innerInstructionsEncoding,
     this.minContextSlot,
     this.replaceRecentBlockhash,
     this.sigVerify,
@@ -69,6 +70,12 @@ class SimulateTransactionConfig {
 
   /// If `true` the response will include inner instructions.
   final bool? innerInstructions;
+
+  /// How inner instructions should be encoded: `'json'` or `'jsonParsed'`.
+  ///
+  /// Has no effect unless [innerInstructions] is `true`. Defaults to
+  /// `'jsonParsed'`. Added in @solana/kit v8.7.0.
+  final String? innerInstructionsEncoding;
 
   /// Prevents accessing stale data.
   final Slot? minContextSlot;
@@ -95,6 +102,10 @@ class SimulateTransactionConfig {
       json['innerInstructions'] = innerInstructions;
     }
 
+    if (innerInstructionsEncoding != null) {
+      json['innerInstructionsEncoding'] = innerInstructionsEncoding;
+    }
+
     if (minContextSlot != null) json['minContextSlot'] = minContextSlot;
 
     if (replaceRecentBlockhash != null) {
@@ -115,6 +126,7 @@ class SimulateTransactionConfig {
           commitment == other.commitment &&
           encoding == other.encoding &&
           innerInstructions == other.innerInstructions &&
+          innerInstructionsEncoding == other.innerInstructionsEncoding &&
           minContextSlot == other.minContextSlot &&
           replaceRecentBlockhash == other.replaceRecentBlockhash &&
           sigVerify == other.sigVerify;
@@ -126,6 +138,7 @@ class SimulateTransactionConfig {
     commitment,
     encoding,
     innerInstructions,
+    innerInstructionsEncoding,
     minContextSlot,
     replaceRecentBlockhash,
     sigVerify,
@@ -135,6 +148,7 @@ class SimulateTransactionConfig {
   String toString() =>
       'SimulateTransactionConfig(accounts: $accounts, commitment: $commitment, '
       'encoding: $encoding, innerInstructions: $innerInstructions, '
+      'innerInstructionsEncoding: $innerInstructionsEncoding, '
       'minContextSlot: $minContextSlot, '
       'replaceRecentBlockhash: $replaceRecentBlockhash, sigVerify: $sigVerify)';
 }

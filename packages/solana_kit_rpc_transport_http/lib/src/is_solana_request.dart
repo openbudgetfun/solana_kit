@@ -1,5 +1,3 @@
-import 'package:solana_kit_rpc_spec/solana_kit_rpc_spec.dart';
-
 /// The set of all known Solana RPC method names.
 const _solanaRpcMethods = <String>{
   'getAccountInfo',
@@ -63,8 +61,10 @@ const _solanaRpcMethods = <String>{
 /// known Solana RPC method.
 ///
 /// This checks that:
-/// 1. The payload is a valid JSON-RPC 2.0 payload (via [isJsonRpcPayload]).
+/// 1. The payload is a JSON-RPC 2.0 request with a string `method`.
 /// 2. The `method` field is one of the known Solana RPC method names.
+///
+/// Optional `params` may be omitted.
 ///
 /// ```dart
 /// final payload = {
@@ -75,11 +75,15 @@ const _solanaRpcMethods = <String>{
 /// print(isSolanaRequest(payload)); // true
 /// ```
 bool isSolanaRequest(Object? payload) {
-  if (!isJsonRpcPayload(payload)) {
+  if (payload == null || payload is! Map<String, Object?>) {
     return false;
   }
 
-  final method = (payload! as Map<String, Object?>)['method']! as String;
+  // Optional `params` may be omitted. Lossless integer parsing still applies
+  // to those Solana requests. Added in @solana/kit v8.7.0.
+  if (payload['jsonrpc'] != '2.0' || payload['method'] is! String) {
+    return false;
+  }
 
-  return _solanaRpcMethods.contains(method);
+  return _solanaRpcMethods.contains(payload['method']);
 }

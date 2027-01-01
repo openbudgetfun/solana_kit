@@ -2,6 +2,49 @@ import 'package:solana_kit_errors/solana_kit_errors.dart';
 import 'package:test/test.dart';
 
 void main() {
+  group('isSimulationError', () {
+    test(
+      'recognizes preflight, compute-limit, and resource-limit failures',
+      () {
+        expect(
+          isSimulationError(
+            SolanaError(
+              SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure,
+            ),
+          ),
+          isTrue,
+        );
+        expect(
+          isSimulationError(
+            SolanaError(
+              SolanaErrorCode
+                  .transactionFailedWhenSimulatingToEstimateComputeLimit,
+            ),
+          ),
+          isTrue,
+        );
+        expect(
+          isSimulationError(
+            SolanaError(
+              SolanaErrorCode
+                  .transactionFailedWhenSimulatingToEstimateResourceLimits,
+            ),
+          ),
+          isTrue,
+        );
+      },
+    );
+
+    test('rejects unrelated errors', () {
+      expect(
+        isSimulationError(SolanaError(SolanaErrorCode.blockHeightExceeded)),
+        isFalse,
+      );
+      expect(isSimulationError(Exception('nope')), isFalse);
+      expect(isSimulationError(null), isFalse);
+    });
+  });
+
   group('unwrapSimulationError', () {
     test('unwraps preflight failure error with cause', () {
       final cause = SolanaError(

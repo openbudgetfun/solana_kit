@@ -15,6 +15,11 @@ void main() {
       expect(json, hasLength(1));
       expect(json['commitment'], 'finalized');
     });
+
+    test('toJson includes minContextSlot when set', () {
+      final config = GetBlocksConfig(minContextSlot: BigInt.from(9));
+      expect(config.toJson(), {'minContextSlot': BigInt.from(9)});
+    });
   });
 
   group('getBlocksParams', () {

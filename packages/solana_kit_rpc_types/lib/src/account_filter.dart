@@ -119,6 +119,45 @@ class GetProgramAccountsMemcmpFilter {
   String toString() => 'GetProgramAccountsMemcmpFilter(memcmp: $memcmp)';
 }
 
+/// The RPC filter that matches initialized SPL Token and Token-2022 accounts.
+///
+/// Added in @solana/kit v8.7.0.
+const tokenAccountStateFilter = 'tokenAccountState';
+
+/// A filter that matches accounts that deserialize as an initialized SPL Token
+/// or Token-2022 token account.
+///
+/// Added in @solana/kit v8.7.0.
+class GetProgramAccountsTokenAccountStateFilter {
+  /// Creates a token-account-state filter.
+  const GetProgramAccountsTokenAccountStateFilter();
+
+  /// Serializes this filter to the Solana JSON-RPC wire format.
+  String toJson() => tokenAccountStateFilter;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is GetProgramAccountsTokenAccountStateFilter;
+
+  @override
+  int get hashCode => runtimeType.hashCode;
+
+  @override
+  String toString() => 'GetProgramAccountsTokenAccountStateFilter()';
+}
+
+/// Serializes a program-account filter for JSON-RPC params.
+///
+/// Accepts the typed filter classes, the `'tokenAccountState'` string, and the
+/// raw maps callers already pass today.
+Object serializeProgramAccountFilter(Object filter) {
+  return switch (filter) {
+    final GetProgramAccountsTokenAccountStateFilter typed => typed.toJson(),
+    _ => filter,
+  };
+}
+
 /// A data size filter for getProgramAccounts.
 ///
 /// This filter matches when the account data length is equal to [dataSize].

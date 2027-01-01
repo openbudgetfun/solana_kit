@@ -39,18 +39,27 @@ void main() {
       expect(json['transactionDetails'], 'full');
     });
 
+    test('toJson includes instructionDataEncoding when set', () {
+      const config = GetBlockConfig(
+        instructionDataEncoding: InstructionDataEncoding.base64,
+      );
+      expect(config.toJson(), {'instructionDataEncoding': 'base64'});
+    });
+
     test('toJson includes all fields when all set', () {
       const config = GetBlockConfig(
         commitment: Commitment.confirmed,
         encoding: TransactionEncoding.jsonParsed,
+        instructionDataEncoding: InstructionDataEncoding.base64,
         maxSupportedTransactionVersion: 0,
         rewards: true,
         transactionDetails: 'accounts',
       );
       final json = config.toJson();
-      expect(json, hasLength(5));
+      expect(json, hasLength(6));
       expect(json['commitment'], 'confirmed');
       expect(json['encoding'], 'jsonParsed');
+      expect(json['instructionDataEncoding'], 'base64');
       expect(json['maxSupportedTransactionVersion'], 0);
       expect(json['rewards'], true);
       expect(json['transactionDetails'], 'accounts');

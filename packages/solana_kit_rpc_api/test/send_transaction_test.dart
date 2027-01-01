@@ -153,6 +153,15 @@ void main() {
       final json = config.toJson();
       expect(json['commitment'], 'finalized');
     });
+
+    test('toJson includes recentBlockhash when set', () {
+      const config = RequestAirdropConfig(
+        recentBlockhash: Blockhash('11111111111111111111111111111111'),
+      );
+      expect(config.toJson(), {
+        'recentBlockhash': '11111111111111111111111111111111',
+      });
+    });
   });
 
   group('requestAirdropParams', () {

@@ -74,6 +74,13 @@ enum SolanaErrorCode {
   /// JSON-RPC invalid request.
   jsonRpcInvalidRequest(-32600),
 
+  /// Server error: the requested identity is not in the leader schedule.
+  ///
+  /// Added in @solana/kit v8.7.0. Agave v4.4.0 and later return this from
+  /// `getLeaderSchedule` when the requested identity is missing. Older servers
+  /// return an empty object instead.
+  jsonRpcServerErrorLeaderScheduleIdentityNotFound(-32022),
+
   /// Server error: no slot history available.
   jsonRpcServerErrorNoSlotHistory(-32021),
 

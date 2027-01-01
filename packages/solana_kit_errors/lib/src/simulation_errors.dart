@@ -1,6 +1,29 @@
 import 'package:solana_kit_errors/src/codes.dart';
 import 'package:solana_kit_errors/src/error.dart';
 
+const Set<SolanaErrorCode> _simulationErrorCodes = {
+  SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure,
+  SolanaErrorCode.transactionFailedWhenSimulatingToEstimateComputeLimit,
+  SolanaErrorCode.transactionFailedWhenSimulatingToEstimateResourceLimits,
+};
+
+/// Returns `true` if [error] is a [SolanaError] thrown because a transaction
+/// simulation failed.
+///
+/// The following error codes are considered simulation errors:
+/// - [SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure]
+/// - [SolanaErrorCode.transactionFailedWhenSimulatingToEstimateComputeLimit]
+/// - [SolanaErrorCode.transactionFailedWhenSimulatingToEstimateResourceLimits]
+///
+/// When this returns `true`, the error's [SolanaError.context] holds the
+/// simulation result (for example `logs` and `unitsConsumed`). The underlying
+/// transaction error, if any, is available as `context['cause']`.
+///
+/// Added in @solana/kit v8.7.0.
+bool isSimulationError(Object? error) {
+  return error is SolanaError && _simulationErrorCodes.contains(error.code);
+}
+
 /// Extracts the underlying cause from a simulation-related error.
 ///
 /// When a transaction simulation fails, the error is often wrapped in a
@@ -10,15 +33,12 @@ import 'package:solana_kit_errors/src/error.dart';
 ///
 /// If the provided error is not a simulation-related error, it is returned
 /// unchanged.
+///
+/// See [isSimulationError] for the list of error codes considered simulation
+/// errors.
 Object? unwrapSimulationError(Object? error) {
-  const simulationCodes = [
-    SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure,
-    SolanaErrorCode.transactionFailedWhenSimulatingToEstimateComputeLimit,
-    SolanaErrorCode.transactionFailedWhenSimulatingToEstimateResourceLimits,
-  ];
-
   if (error is SolanaError &&
-      simulationCodes.contains(error.code) &&
+      isSimulationError(error) &&
       error.context.containsKey('cause')) {
     return error.context['cause'];
   }

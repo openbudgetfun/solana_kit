@@ -28,6 +28,20 @@ void main() {
         'withContext': true,
       });
     });
+
+    test('serializes tokenAccountState and sortResults', () {
+      const config = GetProgramAccountsConfig(
+        filters: [
+          GetProgramAccountsTokenAccountStateFilter(),
+          tokenAccountStateFilter,
+        ],
+        sortResults: false,
+      );
+      expect(config.toJson(), {
+        'filters': ['tokenAccountState', 'tokenAccountState'],
+        'sortResults': false,
+      });
+    });
   });
 
   group('getProgramAccountsParams', () {

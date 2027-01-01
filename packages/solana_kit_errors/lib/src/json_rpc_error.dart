@@ -27,16 +27,27 @@ SolanaError getSolanaErrorFromJsonRpcError(Object? putativeErrorResponse) {
 
     if (code ==
         SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure) {
-      final preflightData = data as Map<String, Object?>? ?? {};
-      final err = preflightData['err'];
-      final preflightContext = Map<String, Object?>.from(preflightData)
-        ..remove('err');
-      _addSendTransactionPreflightDefaults(preflightContext);
+      if (data is Map<String, Object?>) {
+        final err = data['err'];
+        final preflightContext = Map<String, Object?>.from(data)..remove('err');
+        _addSendTransactionPreflightDefaults(preflightContext);
 
-      if (err != null) {
-        final cause = getSolanaErrorFromTransactionError(err);
-        preflightContext['cause'] = cause;
+        if (err != null) {
+          final cause = getSolanaErrorFromTransactionError(err);
+          preflightContext['cause'] = cause;
+        }
+
+        return SolanaError(
+          SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure,
+          preflightContext,
+        );
       }
+
+      // Some RPC servers send this code without the simulation result. Report
+      // every simulation field as unavailable, and keep the server message so
+      // it's not lost.
+      final preflightContext = <String, Object?>{'__serverMessage': message};
+      _addSendTransactionPreflightDefaults(preflightContext);
 
       return SolanaError(
         SolanaErrorCode.jsonRpcServerErrorSendTransactionPreflightFailure,
@@ -56,7 +67,9 @@ SolanaError getSolanaErrorFromJsonRpcError(Object? putativeErrorResponse) {
       case SolanaErrorCode.jsonRpcServerErrorBlockCleanedUp:
       case SolanaErrorCode.jsonRpcServerErrorBlockNotAvailable:
       case SolanaErrorCode.jsonRpcServerErrorBlockStatusNotAvailableYet:
+      case SolanaErrorCode.jsonRpcServerErrorFilterTransactionNotFound:
       case SolanaErrorCode.jsonRpcServerErrorKeyExcludedFromSecondaryIndex:
+      case SolanaErrorCode.jsonRpcServerErrorLeaderScheduleIdentityNotFound:
       case SolanaErrorCode.jsonRpcServerErrorLongTermStorageSlotSkipped:
       case SolanaErrorCode.jsonRpcServerErrorSlotSkipped:
       case SolanaErrorCode
@@ -66,6 +79,9 @@ SolanaError getSolanaErrorFromJsonRpcError(Object? putativeErrorResponse) {
       case _:
         if (data is Map<String, Object?>) {
           errorContext = data;
+        } else {
+          // No structured data. Keep the server message so it's not lost.
+          errorContext = {'__serverMessage': message};
         }
     }
 

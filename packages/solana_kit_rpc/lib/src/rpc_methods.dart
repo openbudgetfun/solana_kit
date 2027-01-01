@@ -354,6 +354,7 @@ SolanaRpcResponse<TValue> _parseSolanaRpcResponse<TValue>(
   return SolanaRpcResponse<TValue>(
     context: RpcResponseContext(
       slot: (typedContext['slot'] as Slot?) ?? BigInt.zero,
+      apiVersion: typedContext['apiVersion'] as String?,
     ),
     value: parseValue(typedResponse['value']),
   );

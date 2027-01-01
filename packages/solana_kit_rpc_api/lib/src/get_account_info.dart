@@ -20,7 +20,7 @@ class GetAccountInfoConfig {
 
   /// Define which slice of the account's data to return.
   ///
-  /// Only available for `'base58'`, `'base64'`, and `'base64+zstd'` encodings.
+  /// Available for every encoding except `'jsonParsed'`.
   final DataSlice? dataSlice;
 
   /// Prevents accessing stale data by enforcing that the RPC node has

@@ -6,6 +6,7 @@ class GetBlockConfig {
   const GetBlockConfig({
     this.commitment,
     this.encoding,
+    this.instructionDataEncoding,
     this.maxSupportedTransactionVersion,
     this.rewards,
     this.transactionDetails,
@@ -18,6 +19,12 @@ class GetBlockConfig {
   /// Determines how the transaction property should be encoded.
   /// Defaults to `'json'`.
   final TransactionEncoding? encoding;
+
+  /// Encoding of raw instruction data for `json` and `jsonParsed`.
+  ///
+  /// Defaults to `'base58'`. Request `'base64'` for a `[data, 'base64']` tuple
+  /// on servers that support this option. Added in @solana/kit v8.7.0.
+  final InstructionDataEncoding? instructionDataEncoding;
 
   /// The newest transaction version the caller wants to receive.
   ///
@@ -46,6 +53,10 @@ class GetBlockConfig {
 
     if (encoding != null) json['encoding'] = encoding!.toJson();
 
+    if (instructionDataEncoding != null) {
+      json['instructionDataEncoding'] = instructionDataEncoding!.toJson();
+    }
+
     if (maxSupportedTransactionVersion != null) {
       json['maxSupportedTransactionVersion'] = maxSupportedTransactionVersion;
     }
@@ -66,6 +77,7 @@ class GetBlockConfig {
           runtimeType == other.runtimeType &&
           commitment == other.commitment &&
           encoding == other.encoding &&
+          instructionDataEncoding == other.instructionDataEncoding &&
           maxSupportedTransactionVersion ==
               other.maxSupportedTransactionVersion &&
           rewards == other.rewards &&
@@ -76,6 +88,7 @@ class GetBlockConfig {
     runtimeType,
     commitment,
     encoding,
+    instructionDataEncoding,
     maxSupportedTransactionVersion,
     rewards,
     transactionDetails,
@@ -84,6 +97,7 @@ class GetBlockConfig {
   @override
   String toString() =>
       'GetBlockConfig(commitment: $commitment, encoding: $encoding, '
+      'instructionDataEncoding: $instructionDataEncoding, '
       'maxSupportedTransactionVersion: $maxSupportedTransactionVersion, '
       'rewards: $rewards, transactionDetails: $transactionDetails)';
 }

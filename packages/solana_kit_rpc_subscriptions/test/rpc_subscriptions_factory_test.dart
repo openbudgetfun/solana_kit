@@ -343,6 +343,7 @@ void main() {
           .subscribe(RpcSubscribeOptions(abortSignal: abortSignal));
       await rpc
           .logsNotifications(
+            // ignore: deprecated_member_use
             const LogsFilterAllWithVotes(),
             const LogsNotificationsConfig(commitment: Commitment.confirmed),
           )

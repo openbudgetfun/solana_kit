@@ -51,6 +51,32 @@ void main() {
     );
 
     test(
+      'confirms when the signature lands in the last valid block',
+      () async {
+        final transport = _ScriptedRpcTransport(
+          fallbackResults: {
+            'getSignatureStatuses': _signatureStatusesResponse([
+              const {'confirmationStatus': 'confirmed', 'err': null},
+            ]),
+            'getEpochInfo': _epochInfoResponse(blockHeight: 101),
+          },
+        );
+        final rpc = createSolanaRpcFromTransport(transport.call);
+
+        await waitForTransactionConfirmation(
+          rpc: rpc,
+          signature: const Signature(_signatureValue),
+          transaction: _blockhashTransaction(
+            lastValidBlockHeight: BigInt.from(100),
+          ),
+          config: const RpcTransactionConfirmationConfig(
+            pollInterval: Duration.zero,
+          ),
+        );
+      },
+    );
+
+    test(
       'throws when block height exceeds the last valid block height',
       () async {
         final transport = _ScriptedRpcTransport(
@@ -84,6 +110,219 @@ void main() {
                   'lastValidBlockHeight',
                   BigInt.from(100),
                 ),
+          ),
+        );
+      },
+    );
+
+    test(
+      'looks up the last-valid-block signature with an abort signal',
+      () async {
+        final abortController = CancellationTokenSource();
+        var statusLookups = 0;
+        final transport = _ScriptedRpcTransport(
+          onRequest: (method, _, _) {
+            if (method == 'getSignatureStatuses') {
+              statusLookups += 1;
+
+              if (statusLookups == 1) {
+                return _signatureStatusesResponse([null]);
+              }
+
+              return _signatureStatusesResponse([
+                const {'confirmationStatus': 'confirmed', 'err': null},
+              ]);
+            }
+
+            return _epochInfoResponse(blockHeight: 101);
+          },
+        );
+        final rpc = createSolanaRpcFromTransport(transport.call);
+
+        await waitForTransactionConfirmation(
+          rpc: rpc,
+          signature: const Signature(_signatureValue),
+          transaction: _blockhashTransaction(
+            lastValidBlockHeight: BigInt.from(100),
+          ),
+          config: RpcTransactionConfirmationConfig(
+            abortSignal: abortController.token,
+            pollInterval: const Duration(milliseconds: 200),
+          ),
+        );
+      },
+    );
+
+    test(
+      'throws the landed transaction error when the last valid block fails',
+      () async {
+        var statusLookups = 0;
+        final transport = _ScriptedRpcTransport(
+          onRequest: (method, _, _) {
+            if (method == 'getSignatureStatuses') {
+              statusLookups += 1;
+
+              // Keep signature polling from winning the race so the expiry
+              // lookup is the first confirmation that sees the landed error.
+              if (statusLookups == 1) {
+                return _signatureStatusesResponse([null]);
+              }
+
+              return _signatureStatusesResponse([
+                const {
+                  'confirmationStatus': 'confirmed',
+                  'err': {
+                    'InstructionError': [0, 'Custom'],
+                  },
+                },
+              ]);
+            }
+
+            return _epochInfoResponse(blockHeight: 101);
+          },
+        );
+        final rpc = createSolanaRpcFromTransport(transport.call);
+
+        await expectLater(
+          () => waitForTransactionConfirmation(
+            rpc: rpc,
+            signature: const Signature(_signatureValue),
+            transaction: _blockhashTransaction(
+              lastValidBlockHeight: BigInt.from(100),
+            ),
+            config: const RpcTransactionConfirmationConfig(
+              pollInterval: Duration(milliseconds: 200),
+            ),
+          ),
+          throwsA(
+            isA<SolanaError>().having(
+              (error) => error.code,
+              'code',
+              SolanaErrorCode.instructionErrorCustom,
+            ),
+          ),
+        );
+      },
+    );
+
+    test(
+      'reports expiry when the last-valid-block signature lookup fails',
+      () async {
+        var statusLookups = 0;
+        final transport = _ScriptedRpcTransport(
+          onRequest: (method, _, _) {
+            if (method == 'getSignatureStatuses') {
+              statusLookups += 1;
+
+              if (statusLookups == 1) {
+                return _signatureStatusesResponse([null]);
+              }
+
+              throw StateError('signature status lookup failed');
+            }
+
+            return _epochInfoResponse(blockHeight: 101);
+          },
+        );
+        final rpc = createSolanaRpcFromTransport(transport.call);
+
+        await expectLater(
+          () => waitForTransactionConfirmation(
+            rpc: rpc,
+            signature: const Signature(_signatureValue),
+            transaction: _blockhashTransaction(
+              lastValidBlockHeight: BigInt.from(100),
+            ),
+            config: const RpcTransactionConfirmationConfig(
+              pollInterval: Duration(milliseconds: 200),
+            ),
+          ),
+          throwsA(
+            isA<SolanaError>().having(
+              (error) => error.code,
+              'code',
+              SolanaErrorCode.blockHeightExceeded,
+            ),
+          ),
+        );
+      },
+    );
+
+    test(
+      'waits for signature confirmation after landing below commitment',
+      () async {
+        var statusLookups = 0;
+        final transport = _ScriptedRpcTransport(
+          onRequest: (method, _, _) {
+            if (method == 'getSignatureStatuses') {
+              statusLookups += 1;
+
+              if (statusLookups < 3) {
+                return _signatureStatusesResponse([
+                  const {'confirmationStatus': 'processed', 'err': null},
+                ]);
+              }
+
+              return _signatureStatusesResponse([
+                const {'confirmationStatus': 'confirmed', 'err': null},
+              ]);
+            }
+
+            return _epochInfoResponse(blockHeight: 101);
+          },
+        );
+        final rpc = createSolanaRpcFromTransport(transport.call);
+
+        await waitForTransactionConfirmation(
+          rpc: rpc,
+          signature: const Signature(_signatureValue),
+          transaction: _blockhashTransaction(
+            lastValidBlockHeight: BigInt.from(100),
+          ),
+          config: const RpcTransactionConfirmationConfig(
+            pollInterval: Duration(milliseconds: 80),
+          ),
+        );
+      },
+    );
+
+    test(
+      'aborts while waiting after landing below the requested commitment',
+      () async {
+        final abortController = CancellationTokenSource();
+        final transport = _ScriptedRpcTransport(
+          fallbackResults: {
+            'getSignatureStatuses': _signatureStatusesResponse([
+              const {'confirmationStatus': 'processed', 'err': null},
+            ]),
+            'getEpochInfo': _epochInfoResponse(blockHeight: 101),
+          },
+        );
+        final rpc = createSolanaRpcFromTransport(transport.call);
+
+        Future<void>.delayed(
+          const Duration(milliseconds: 20),
+          () => abortController.cancel('abort after landing'),
+        );
+
+        await expectLater(
+          () => waitForTransactionConfirmation(
+            rpc: rpc,
+            signature: const Signature(_signatureValue),
+            transaction: _blockhashTransaction(
+              lastValidBlockHeight: BigInt.from(100),
+            ),
+            config: RpcTransactionConfirmationConfig(
+              abortSignal: abortController.token,
+              pollInterval: const Duration(milliseconds: 200),
+            ),
+          ),
+          throwsA(
+            isA<StateError>().having(
+              (error) => error.message,
+              'message',
+              contains('abort after landing'),
+            ),
           ),
         );
       },

@@ -6,11 +6,11 @@
       "url": "https://github.com/anza-xyz/kit",
       "ref": {
         "type": "tag",
-        "value": "v8.6.0"
+        "value": "v8.7.0"
       },
-      "notes": "upstream TypeScript source from anza-xyz/kit (v8.6.0)",
+      "notes": "upstream TypeScript source from anza-xyz/kit (v8.7.0)",
       "package": "solana_kit",
-      "checkedCommit": "37301ae0f2e8073039f2ecda1dc5f4d5e87145ac"
+      "checkedCommit": "a2b4711f293156f3acd5099095d2d44b6d0b372f"
     },
     {
       "name": "helius-sdk",

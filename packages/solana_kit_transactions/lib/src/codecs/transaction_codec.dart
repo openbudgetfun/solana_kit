@@ -135,8 +135,12 @@ VariableSizeDecoder<Transaction> getTransactionDecoder() {
         final (message, messageEnd) = getCompiledTransactionMessageDecoder()
             .read(bytes, offset);
         sigCount = message.header.numSignerAccounts;
-        decoded = _getSignerData(sigCount, message.staticAccounts);
         messageBytes = Uint8List.sublistView(bytes, offset, messageEnd);
+        decoded = _getSignerData(
+          sigCount,
+          message.staticAccounts,
+          messageBytes,
+        );
         pos = messageEnd;
       } else {
         final (count, countEnd) = shortU16Dec.read(bytes, offset);
@@ -183,11 +187,21 @@ VariableSizeDecoder<Transaction> getTransactionDecoder() {
       // Combine signer addresses + signatures into the signatures map.
       final signaturesMap = <Address, SignatureBytes?>{};
       for (var i = 0; i < signerAddresses.length; i++) {
+        final signerAddress = signerAddresses[i];
+
+        // A duplicate signer would overwrite the signature of its earlier
+        // occurrence in the map. Added in @solana/kit v8.7.0.
+        if (signaturesMap.containsKey(signerAddress)) {
+          throw SolanaError(SolanaErrorCode.transactionMalformedMessageBytes, {
+            'messageBytes': messageBytes,
+          });
+        }
+
         final sigForAddress = signatures[i];
         if (sigForAddress.every((b) => b == 0)) {
-          signaturesMap[signerAddresses[i]] = null;
+          signaturesMap[signerAddress] = null;
         } else {
-          signaturesMap[signerAddresses[i]] = SignatureBytes(sigForAddress);
+          signaturesMap[signerAddress] = SignatureBytes(sigForAddress);
         }
       }
 
@@ -256,17 +270,25 @@ _SignerData _decodeSignerAddresses(Uint8List messageBytes) {
     pos = addrEnd;
   }
 
-  return _getSignerData(numRequiredSignatures, staticAddresses);
+  return _getSignerData(
+    numRequiredSignatures,
+    staticAddresses,
+    messageBytes,
+  );
 }
 
 _SignerData _getSignerData(
   int numRequiredSignatures,
   List<Address> staticAddresses,
+  Uint8List messageBytes,
 ) {
+  // The header cannot require more signatures than there are static
+  // addresses. Without this check, `sublist` would silently return fewer
+  // signer addresses than `numRequiredSignatures`. Added in @solana/kit
+  // v8.7.0.
   if (numRequiredSignatures > staticAddresses.length) {
-    throw SolanaError(SolanaErrorCode.transactionMessageSignaturesMismatch, {
-      'numRequiredSignatures': numRequiredSignatures,
-      'staticAddressesLength': staticAddresses.length,
+    throw SolanaError(SolanaErrorCode.transactionMalformedMessageBytes, {
+      'messageBytes': messageBytes,
     });
   }
 
