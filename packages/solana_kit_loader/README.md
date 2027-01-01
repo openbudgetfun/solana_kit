@@ -42,6 +42,7 @@ The helpers upload the ELF bytes you supply. They do not rewrite the sBPF versio
 <!-- dprint-ignore -->
 | `solana_kit_loader` version | [`loader-v3`](https://github.com/solana-program/loader-v3)<br />[`loader-v4`](https://github.com/solana-program/loader-v4) | Released                |
 | --------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------------- |
+| _next release_              | `js@v0.8.0`<br />`b49f57575b9b`                                                                                            | _unreleased_            |
 | `0.6.1` – `0.6.3`           | `js@v0.8.0`<br />`76f8ce27d3bc`                                                                                            | 2026-11-01 – 2026-12-11 |
 | `0.6.0`                     | `js@v0.7.0`<br />`76f8ce27d3bc`                                                                                            | 2026-10-12              |
 | `0.5.0`                     | `js@v0.6.1`<br />`5bb854dbd2b6`                                                                                            | 2026-09-21              |

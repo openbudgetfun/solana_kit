@@ -91,7 +91,7 @@ Generated with `codama-renderers-dart` from the Squads-Protocol / v4 Anchor IDL 
 <!-- dprint-ignore -->
 | `solana_kit` version | [`squads-v4`](https://github.com/Squads-Protocol/v4) | Released     |
 | -------------------- | ---------------------------------------------------- | ------------ |
-| _next release_       | `af94153ff77a`                                       | _unreleased_ |
+| _next release_       | `8c41b259aea1`                                       | _unreleased_ |
 | `0.9.0` – `0.9.3`    | `af94153ff77a`                                       | —            |
 
 <!-- upstream-support:end -->
